@@ -264,8 +264,18 @@
     return node;
   }
 
+  /* The demo's markers: the tape's setting, plus any marker a played step
+   * moves (the week, at the end of the week). */
+  function tapeStatus() {
+    var st = JSON.parse(JSON.stringify(S.tape.status));
+    for (var i = 0; i <= S.tape.index; i++) {
+      var ch = Tape.steps[i] && Tape.steps[i].status;
+      if (ch) Object.keys(ch).forEach(function (k) { st[k] = ch[k]; });
+    }
+    return st;
+  }
   function renderStatus() {
-    var st = S.tape.status;
+    var st = tapeStatus();
     var strip = $('#status-strip');
     clear(strip);
     strip.appendChild(el('div', { class: 'brand' }, [
@@ -1599,7 +1609,7 @@
     if (inFleetOrders()) return fleetPalette(head, g);
     var patrol = S.mode === 'patrol' && S.engine;
     var sop = patrol ? S.engine.phase : (S.lastStep ? S.lastStep.sop : null);
-    var week = patrol ? S.engine.turn : S.tape.status.week;
+    var week = patrol ? S.engine.turn : tapeStatus().week;
 
     head.appendChild(el('span', { class: 'grip', text: '⠿', title: 'Drag to move' }));
     var career = patrol && S.engine.career;
@@ -1786,7 +1796,7 @@
       var next = step.next;
       if (!patrol) {
         var ni = S.tape.index + 1, ns = Tape.steps[ni];
-        next = ns ? 'Step ' + (ni + 1) + ': ' + ns.title + '.' : 'End of the example.';
+        next = ns ? 'Step ' + (ni + 1) + ': ' + ns.title + '.' : 'End of the demo.';
       }
       if (next) section('Next', [el('div', { class: 'pal-line', text: next })], 'next');
     }
@@ -4111,6 +4121,26 @@
   function stepTape() {
     var r = Player.next(S.tape, Tape, DICE);
     applyStepResult(r);
+    if (r && S.tape.done && S.mode === 'tape') {
+      /* Leave the last step on screen for a moment, then the end card. */
+      clearTimeout(S.demoEndTimer);
+      S.demoEndTimer = setTimeout(openDemoEnd, SPEEDS[S.speed].step + 1500);
+    }
+  }
+  /* The demo is its own mode: when it ends, watch it again or leave it. A
+   * game started from the menu begins at its own setup, week 1. */
+  function openDemoEnd() {
+    if (S.mode !== 'tape' || !S.tape.done) return;
+    var body = el('div', { class: 'demo-end' }, [
+      el('p', { class: 'lede', text: 'One full week of Silent War, from movement to the end of the week.' }),
+      el('div', { class: 'pal-buttons' }, [
+        el('button', { type: 'button', class: 'helm', id: 'demo-replay', text: '⟲ Replay the demo',
+          onclick: function () { closeOverlay(); resetTape(); } }),
+        el('button', { type: 'button', class: 'helm suggest', id: 'demo-quit', text: 'Back to the start screen',
+          onclick: function () { closeOverlay(); resetTape(); openWelcome('start'); openTitle(); } })
+      ])
+    ]);
+    openSheet('End of the demo', 'USS Spearfish, March 1943, week 2', body);
   }
 
   function seekTo(i) {
@@ -4123,6 +4153,7 @@
   }
 
   function resetTape() {
+    clearTimeout(S.demoEndTimer);
     S.tape = Player.create(Tape);
     S.prevStats = {}; S.flash = {};
     theater.camKey = null; theater.subAt = null;
@@ -4214,6 +4245,7 @@
     state: function () { return S; },
     step: function () { stepTape(); },
     seek: function (i) { seekTo(i); },
+    demoEnd: function () { clearTimeout(S.demoEndTimer); openDemoEnd(); },
     playAll: playAll,
     view: function (id) { go(id, true); },
     rules: function (ref) { openRules(ref); },

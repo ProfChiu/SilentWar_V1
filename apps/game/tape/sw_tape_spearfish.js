@@ -21,8 +21,8 @@
  * The example does not state the marus' tonnage; 5t and 3t are the smallest
  * printed counters carrying the stated 2-0 and 1-0 ratings.
  *
- * Steps 1-6 (movement through the engagement draw) are NOT in the rulebook
- * example. They are constructed to be consistent with its stated situation and
+ * Steps 1-6 (movement through the engagement draw) and 14-19 (withdrawal
+ * through the end of the week) are NOT in the rulebook example. They are constructed to be consistent with its stated situation and
  * are marked `constructed: true`. Every die they use is fixed.
  *
  * KNOWN RULEBOOK INCONSISTENCY, carried deliberately:
@@ -191,7 +191,21 @@
     { id: 's17', sop: '14.8', view: 'combat', constructed: true,
       title: 'Clean-Up',
       narrative: 'Japanese units and Combat Event markers return to their cups; TDC markers go back to the draw pool [14.8]. Nothing italicised was sunk, so nothing leaves the game.',
-      effects: [{ type: 'cleanup' }] }
+      effects: [{ type: 'cleanup' }] },
+
+    /* Steps 18-19 finish the week. Not in the rulebook example: constructed
+     * from [15.0] and [16.0] so the demo ends on a whole week. `status` is
+     * read by the page (the week marker); the tape player ignores it. */
+    { id: 's18', sop: '15.0', view: 'theater', constructed: true,
+      title: 'Transit Movement',
+      narrative: 'Spearfish passed its Endurance check and stays on station in the East China Sea. Transit only moves boats to and from a base [15.0]; nobody is heading home, so nothing moves.',
+      effects: [] },
+
+    { id: 's19', sop: '16.0', view: 'theater', constructed: true,
+      title: 'Conclude Turn',
+      narrative: 'No victory or defeat [16.1]. The counterattack did no damage and Spearfish is not Spotted, so there is no Spotted roll [16.2]. The Week marker advances to week 3 [16.5]: the next week starts with movement again.',
+      status: { week: 3 },
+      effects: [] }
   ];
 
   root.SWTapeSpearfish = {

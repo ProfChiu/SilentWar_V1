@@ -9,6 +9,8 @@
 - Title screen also says it was made with vibe coding (tools: Photoshop / Visual Studio / Claude AI).
 - Map zoom: zooming out stops when the sheet fills the window (no empty bands; Wan's call); the sheet can't be dragged
   past its edges; a Zoom selector (Fill window, 150-600%) in the top button row. map_verify +5 checks.
+- Demo finishes the week: 2 constructed steps, Transit [15.0] and Conclude Turn [16.0] (week marker to 3), then an end card:
+  Replay the demo / Back to the start screen. Demo stays a separate mode; engine files untouched. live_verify 94.
 - Decisions: skipped by ?brief=0 and ?seed= links, like the Welcome; the build number stays 0.15.0.
 - Verified: node --check; unit suites 0 failed; first_hour_verify 55 (3 new title checks), phase9 31, learn 233, 0 console errors.
 - GitHub: private repo ProfChiu/SilentWar_V1 (main + tag v1.0). For the demo: make public, enable Pages, delete repo after.

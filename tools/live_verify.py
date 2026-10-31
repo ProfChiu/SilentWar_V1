@@ -76,7 +76,7 @@ with sync_playwright() as p:
     pg.click("#viewnav .auto-toggle")
     ck(pg.get_attribute("#viewnav .auto-toggle", "aria-pressed") == "true",
        "auto-follow can be turned back on")
-    for _ in range(len(pg.evaluate("window.__swDebug.state().tape ? [] : []")) or 17):
+    for _ in range(30):
         if pg.locator("#transport button.primary[disabled]").count():
             break
         pg.click("#transport button.primary")
@@ -86,7 +86,31 @@ with sync_playwright() as p:
     ck(st["tape"]["done"] is True, "tape played to the end")
     ck(len(st["tape"]["log"]) == 8, f"8 resolution records logged (got {len(st['tape']['log'])})")
     ck(st["tape"]["status"]["shipsSunk"] == 1, "campaign markers advanced on the sunk maru")
-    ck(st["view"] == "combat", f"auto-follow left us in the phase's view (got {st['view']})")
+    ck(st["view"] == "theater", f"auto-follow left us in the last phase's view, the map (got {st['view']})")
+    ck(len(st["tape"]["log"]) == 8 and pg.locator("#transport .pos").inner_text().strip() == "19 / 19",
+       "the demo runs the whole week: 19 steps, ending at Conclude Turn [16.0]")
+    ck("wk 3" in pg.inner_text("#status-strip"), "the week marker advances to week 3 at the end of the week")
+    pg.wait_for_timeout(2500)
+    ck(pg.locator("#overlay.open .demo-end").count() == 1, "the end-of-demo card opens by itself")
+    ck(pg.locator("#demo-replay").count() == 1 and pg.locator("#demo-quit").count() == 1,
+       "...offering Replay the demo and Back to the start screen")
+    pg.click("#demo-replay"); pg.wait_for_timeout(300)
+    st = pg.evaluate("window.__swDebug.state()")
+    ck(st["tape"]["index"] == -1 and pg.locator("#overlay.open").count() == 0, "Replay rewinds the demo to its first step")
+    ck("wk 2" in pg.inner_text("#status-strip"), "...and the week marker is back at week 2")
+    pg.evaluate("window.__swDebug.demoEnd()"); pg.wait_for_timeout(100)
+    ck(pg.locator("#overlay.open .demo-end").count() == 0, "the end card only shows once the demo has ended")
+    for _ in range(30):
+        if pg.locator("#transport button.primary[disabled]").count():
+            break
+        pg.click("#transport button.primary")
+        pg.wait_for_timeout(60)
+    pg.evaluate("window.__swDebug.demoEnd()"); pg.wait_for_timeout(200)
+    pg.click("#demo-quit"); pg.wait_for_timeout(300)
+    ck(pg.locator("#titlescreen").count() == 1 and pg.evaluate("window.__swDebug.state().tape.index") == -1,
+       "Back to the start screen shows the title screen, the demo rewound")
+    pg.keyboard.press("Enter"); pg.wait_for_timeout(150)
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
 
     # --- 4. Combat view renders counter art in the right slots ---
     pg.evaluate("window.__swDebug.seek(11)")   # after both attacks

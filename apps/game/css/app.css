@@ -1006,3 +1006,5 @@ body { display: flex; flex-direction: column; }
 .zoom-pick { display: flex; align-items: center; gap: 5px; margin: 0 4px; font-size: 11px; color: var(--text-dim); }
 .zoom-pick select { background: var(--ink); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
   font-size: 11px; padding: 3px 4px; }
+.sheet:has(.demo-end) { max-width: 560px; }
+.demo-end .lede { margin: 4px 0 14px; }
