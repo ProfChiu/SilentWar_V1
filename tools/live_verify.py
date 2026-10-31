@@ -110,7 +110,13 @@ with sync_playwright() as p:
     ck(pg.locator("#overlay.open [data-welcome='start'][aria-pressed='true']").count() == 1
        and pg.evaluate("window.__swDebug.state().tape.index") == -1,
        "Main menu opens the menu at Play, the demo rewound")
-    pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+    ck(pg.locator("#titlescreen").count() == 1 and pg.evaluate("document.body.classList.contains('idle')")
+       and not pg.locator("#palette").is_visible(),
+       "closing the menu without choosing goes to the title screen, not into the demo; no demo controls behind it")
+    pg.click("#ts-demo"); pg.wait_for_timeout(300)
+    ck(pg.locator("#demo-banner").is_visible() and "Watch only" in pg.inner_text("#demo-banner"),
+       "the demo carries a DEMO, watch-only banner")
     # Exit demo, mid-way, while it plays itself
     for _ in range(5): pg.click("#transport button.primary"); pg.wait_for_timeout(60)
     pg.click("#transport button[title='Play to the end']"); pg.wait_for_timeout(100)
@@ -118,7 +124,10 @@ with sync_playwright() as p:
     st = pg.evaluate("window.__swDebug.state()")
     ck(st["tape"]["index"] == -1 and not st["playing"] and pg.locator("#overlay.open [data-start='bootcamp']").count() == 1,
        "Exit demo stops it mid-way (even while playing) and opens the menu at Play")
-    pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
+    pg.click("#overlay.open [data-start='patrol']"); pg.wait_for_timeout(500)
+    ck(pg.locator("#demo-banner").count() == 0 and not pg.evaluate("document.body.classList.contains('idle')")
+       and pg.evaluate("window.__swDebug.state().mode") == "patrol", "A patrol from the menu is the live game: no demo banner")
+    pg.goto(URL); pg.wait_for_timeout(800)
 
     # --- 4. Combat view renders counter art in the right slots ---
     pg.evaluate("window.__swDebug.seek(11)")   # after both attacks

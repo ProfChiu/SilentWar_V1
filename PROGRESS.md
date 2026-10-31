@@ -14,6 +14,8 @@
 - Title screen: Enter replaced by three named ways in (Wan felt lost): Play -> menu at Play; Watch the demo; About the game.
 - Demo: an "Exit demo" button beside its play controls stops it anywhere and opens the menu at Play; the end card's
   second button now goes there too (Main menu: play the game).
+- Play vs demo confusion fixed: at launch nothing runs (map dimmed, no controls) until Wan picks; closing the menu
+  without a choice returns to the title; the demo wears a DEMO / watch-only banner with "Play the game".
 - Decisions: skipped by ?brief=0 and ?seed= links, like the Welcome; the build number stays 0.15.0.
 - Verified: node --check; unit suites 0 failed; first_hour_verify 55 (3 new title checks), phase9 31, learn 233, 0 console errors.
 - GitHub: private repo ProfChiu/SilentWar_V1 (main + tag v1.0). For the demo: make public, enable Pages, delete repo after.

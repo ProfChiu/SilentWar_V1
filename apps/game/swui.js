@@ -2237,7 +2237,19 @@
     ov.classList.add('open');
     ov.onclick = function (e) { if (e.target === ov) closeOverlay(); };
   }
-  function closeOverlay() { $('#overlay').classList.remove('open'); }
+  function closeOverlay() {
+    $('#overlay').classList.remove('open');
+    /* Nothing chosen yet (idle): closing the menu goes back to the title
+     * screen, never into the demo. Checked after the click has run, so a
+     * choice that closes the menu and starts a game is not caught by it. */
+    if (isIdle()) setTimeout(function () {
+      if (isIdle() && !$('#overlay').classList.contains('open') && !$('#titlescreen')) openTitle();
+    }, 0);
+  }
+  /* Idle: no game and no demo chosen. The map stays as a dimmed backdrop; the
+   * controls, panels and the demo are hidden until the player picks one. */
+  function isIdle() { return document.body.classList.contains('idle'); }
+  function setIdle(on) { document.body.classList.toggle('idle', !!on); }
 
   function openCharts() {
     var g = el('div', { class: 'chart-gallery' });
@@ -3265,7 +3277,11 @@
     function about() { close(); openWelcome('war'); }
     function onKey(e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); play(); }
-      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Escape') {
+        e.preventDefault(); e.stopPropagation();
+        /* Idle with nothing behind the title: Esc opens the menu, not an empty screen. */
+        if (isIdle() && !$('#overlay').classList.contains('open')) play(); else close();
+      }
     }
     var node = el('div', { id: 'titlescreen', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Title screen' }, [
       el('div', { class: 'ts-card' }, [
@@ -4084,6 +4100,7 @@
   }
 
   function useTape() {
+    setIdle(false);
     S.lesson = null;
     S.mode = 'tape';
     S.engine = null;
@@ -4144,6 +4161,7 @@
   function exitDemo() {
     S.playing = false;
     resetTape();
+    setIdle(true);
     openWelcome('start');
   }
   /* The demo is its own mode: when it ends, watch it again or leave it. A
@@ -4218,6 +4236,19 @@
     renderSide();
     renderTransport();
     renderPalette();
+    if (S.mode === 'patrol') setIdle(false);
+    renderDemoBanner();
+  }
+  /* While the demo plays, a banner says so: watch only, and the way out. */
+  function renderDemoBanner() {
+    var old = $('#demo-banner');
+    if (old) old.remove();
+    if (S.mode !== 'tape' || isIdle()) return;
+    $('#stage').appendChild(el('div', { id: 'demo-banner' }, [
+      el('b', { text: 'DEMO' }),
+      el('span', { text: 'Watch only: the rulebook\'s worked example, one week, step by step.' }),
+      el('button', { type: 'button', onclick: exitDemo, text: 'Play the game →' })
+    ]));
   }
 
   /* ---------------- keys ---------------- */
@@ -4225,6 +4256,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (e.key === 'Escape') { closeOverlay(); return; }
+      if (isIdle()) return;
       if (e.key === 'Backspace') { e.preventDefault(); back(); return; }
       if (e.key === ' ') { e.preventDefault(); if (!S.tape.done) stepTape(); return; }
       var v = Layout.views.filter(function (x) { return x.key === e.key; })[0];
@@ -4252,6 +4284,7 @@
      * the war, a returning player at "Start here" (Resume first). A ?seed=
      * link asks for that game, so it goes straight to it. */
     if (param('brief') !== '0' && urlSeed() === null) {
+      setIdle(true);
       openWelcome(store('sw.briefed') ? 'start' : 'war');
       openTitle();
     }
