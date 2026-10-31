@@ -12,7 +12,7 @@
   patrol test seed 99 -> 101 (99 now goes home on turn 1); 5,000-patrol sweep 0 problems; all 15 soak baselines
   re-recorded (old in baselines/archive/pre_boxmix; fleet_1_10_opt was already stale before the fix); live 103,
   first_hour 59, learn 231, map 43, career 28, campaign 28, phase9 31, ux 45, parity 6/6; 0 console errors.
-- Next: copy the fixed sw_cups.js / sw_ships.js / sw_lessons.js into SIlentWar_V2 when its engine is copied; push (ask first).
+- Next: SIlentWar_V2/apps/v2 still has the old sw_cups.js / sw_ships.js: port the fix there (its own session); push (ask first).
 
 ## 2026-10-31 (cont.) — War Mix setup audit [3.1] (no code changes)
 
