@@ -12,6 +12,8 @@
 - Demo finishes the week: 2 constructed steps, Transit [15.0] and Conclude Turn [16.0] (week marker to 3), then an end card:
   Replay the demo / Back to the start screen. Demo stays a separate mode; engine files untouched. live_verify 94.
 - Title screen: Enter replaced by three named ways in (Wan felt lost): Play -> menu at Play; Watch the demo; About the game.
+- Demo: an "Exit demo" button beside its play controls stops it anywhere and opens the menu at Play; the end card's
+  second button now goes there too (Main menu: play the game).
 - Decisions: skipped by ?brief=0 and ?seed= links, like the Welcome; the build number stays 0.15.0.
 - Verified: node --check; unit suites 0 failed; first_hour_verify 55 (3 new title checks), phase9 31, learn 233, 0 console errors.
 - GitHub: private repo ProfChiu/SilentWar_V1 (main + tag v1.0). For the demo: make public, enable Pages, delete repo after.

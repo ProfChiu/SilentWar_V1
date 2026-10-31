@@ -93,7 +93,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(2500)
     ck(pg.locator("#overlay.open .demo-end").count() == 1, "the end-of-demo card opens by itself")
     ck(pg.locator("#demo-replay").count() == 1 and pg.locator("#demo-quit").count() == 1,
-       "...offering Replay the demo and Back to the start screen")
+       "...offering Replay the demo and Main menu")
     pg.click("#demo-replay"); pg.wait_for_timeout(300)
     st = pg.evaluate("window.__swDebug.state()")
     ck(st["tape"]["index"] == -1 and pg.locator("#overlay.open").count() == 0, "Replay rewinds the demo to its first step")
@@ -107,9 +107,17 @@ with sync_playwright() as p:
         pg.wait_for_timeout(60)
     pg.evaluate("window.__swDebug.demoEnd()"); pg.wait_for_timeout(200)
     pg.click("#demo-quit"); pg.wait_for_timeout(300)
-    ck(pg.locator("#titlescreen").count() == 1 and pg.evaluate("window.__swDebug.state().tape.index") == -1,
-       "Back to the start screen shows the title screen, the demo rewound")
-    pg.keyboard.press("Enter"); pg.wait_for_timeout(150)
+    ck(pg.locator("#overlay.open [data-welcome='start'][aria-pressed='true']").count() == 1
+       and pg.evaluate("window.__swDebug.state().tape.index") == -1,
+       "Main menu opens the menu at Play, the demo rewound")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
+    # Exit demo, mid-way, while it plays itself
+    for _ in range(5): pg.click("#transport button.primary"); pg.wait_for_timeout(60)
+    pg.click("#transport button[title='Play to the end']"); pg.wait_for_timeout(100)
+    pg.click("#demo-exit"); pg.wait_for_timeout(1500)
+    st = pg.evaluate("window.__swDebug.state()")
+    ck(st["tape"]["index"] == -1 and not st["playing"] and pg.locator("#overlay.open [data-start='bootcamp']").count() == 1,
+       "Exit demo stops it mid-way (even while playing) and opens the menu at Play")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
 
     # --- 4. Combat view renders counter art in the right slots ---

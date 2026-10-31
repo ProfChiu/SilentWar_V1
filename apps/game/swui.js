@@ -4109,6 +4109,8 @@
     t.appendChild(el('button', {
       type: 'button', title: 'Play to the end', text: '▶▶', disabled: atEnd ? 'disabled' : null,
       onclick: playAll }));
+    t.appendChild(el('button', { type: 'button', id: 'demo-exit', class: 'exit', title: 'Stop the demo and go to the main menu to play',
+      text: '✕ Exit demo', onclick: exitDemo }));
     t.appendChild(el('div', { class: 'pos',
       text: Math.max(0, S.tape.index + 1) + ' / ' + Tape.steps.length }));
     t.appendChild(el('div', { class: 'title', text: S.lastStep ? S.lastStep.title : Tape.title }));
@@ -4138,6 +4140,12 @@
       S.demoEndTimer = setTimeout(openDemoEnd, SPEEDS[S.speed].step + 1500);
     }
   }
+  /* Stop the demo wherever it is and open the main menu at Play. */
+  function exitDemo() {
+    S.playing = false;
+    resetTape();
+    openWelcome('start');
+  }
   /* The demo is its own mode: when it ends, watch it again or leave it. A
    * game started from the menu begins at its own setup, week 1. */
   function openDemoEnd() {
@@ -4147,8 +4155,8 @@
       el('div', { class: 'pal-buttons' }, [
         el('button', { type: 'button', class: 'helm', id: 'demo-replay', text: '⟲ Replay the demo',
           onclick: function () { closeOverlay(); resetTape(); } }),
-        el('button', { type: 'button', class: 'helm suggest', id: 'demo-quit', text: 'Back to the start screen',
-          onclick: function () { closeOverlay(); resetTape(); openWelcome('start'); openTitle(); } })
+        el('button', { type: 'button', class: 'helm suggest', id: 'demo-quit', text: 'Main menu: play the game',
+          onclick: function () { closeOverlay(); exitDemo(); } })
       ])
     ]);
     openSheet('End of the demo', 'USS Spearfish, March 1943, week 2', body);
