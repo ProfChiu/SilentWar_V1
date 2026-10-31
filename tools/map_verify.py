@@ -79,6 +79,8 @@ with sync_playwright() as p:
     ck(m["w"] >= 70, f"the marker is large enough to see ({m['w']:.0f}px wide)")
     ck("SPEARFISH" in pg.inner_text("#sub-marker").upper(), "the marker names the boat")
     k0 = pg.evaluate("window.__swDebug.state().view")
+    # past the opening (setup and the voyage out) to the patrol week's start
+    pg.evaluate("window.__swDebug.seek(12)"); pg.wait_for_timeout(1300)
     for i in range(3):
         pg.click("#palette #transport button.primary"); pg.wait_for_timeout(1300)
     ck(pg.evaluate("window.__swDebug.state().view") == "theater", "the search roll resolves on the map, not in another view")

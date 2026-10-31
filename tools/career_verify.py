@@ -83,6 +83,7 @@ with sync_playwright() as p:
     pg.click("#viewnav button[data-view='theater']"); pg.wait_for_timeout(300)
     hs = pg.locator(f"#theater-world .hotspot[data-area='{dest}']")
     ck(hs.count() == 1 and "legal-move" in (hs.get_attribute("class") or ""), f"{dest} glows on the map as a legal destination")
+    pg.click(".map-controls button:has-text('Fit')"); pg.wait_for_timeout(300)   # the camera may be anywhere
     hs.click(force=True); pg.wait_for_timeout(300); settle(pg)
     e = pg.evaluate("(() => { const e = window.__swDebug.patrol(); return { atSea: e.career.atSea, phase: e.phase, n: e.career.current && e.career.current.n }; })()")
     ck(e["atSea"] and e["n"] == 1, f"clicking the map sailed patrol 1 ({e})")

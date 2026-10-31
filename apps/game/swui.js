@@ -339,6 +339,7 @@
     clear(bc);
     var sopId = S.lastStep ? S.lastStep.sop : '12.0';
     var found = Sop.find(sopId);
+    if (sopId === '3.0') { bc.appendChild(el('span', { class: 'seg-name', text: 'Setting up the game [3.0]' })); return; }
     if (!found) { bc.appendChild(el('span', { text: 'Sequence of Play [4.0]' })); return; }
 
     bc.appendChild(el('span', { class: 'seg-name', text: found.segmentLabel }));
@@ -696,6 +697,11 @@
     } else {
       log = S.tape.log;
       sub = Tape.submarine;
+      /* The demo's opening weeks are sailed Transit side up [15.1]. */
+      if (tapeStatus().side === 'transit' && sub.artTransit) {
+        sub = { name: sub.name, art: sub.artTransit };
+        cues.chips.push({ t: 'TRANSIT', k: 'warn' });
+      }
     }
     cues.sub = sub;
     var aac = lastRec(log, 'Area Activity');
@@ -1306,6 +1312,13 @@
       }));
     });
     wrap.appendChild(picker);
+    var mix = S.mode === 'tape' && S.lastStep && S.lastStep.warMix;
+    if (mix) {
+      wrap.appendChild(el('div', { class: 'warmix' }, mix.map(function (c) {
+        return el('div', { class: 'warmix-cup' }, [el('b', { text: 'Cup ' + c.cup }),
+          el('span', { class: 'n', text: c.pieces + ' pieces' }), el('span', { text: c.note })]);
+      })));
+    }
     var cb = Layout.cupBoards.filter(function (c) { return c.id === S.selectedCups; })[0];
     wrap.appendChild(el('img', { src: cb.image, alt: cb.label,
       style: 'max-width:100%;border:1px solid var(--line);border-radius:4px;' }));
@@ -1625,7 +1638,7 @@
     head.appendChild(el('span', { class: 'grip', text: '⠿', title: 'Drag to move' }));
     var career = patrol && S.engine.career;
     head.appendChild(el('span', { class: 'ttl', text: career ? War.label(S.engine.career.date) + ' · ' + (S.lesson ? 'Lesson' : S.fleet ? S.engine.career.boat.replace('USS ', '') + '\'s fight' : S.engine.patrolGame ? 'Patrol Game' : 'Career')
-      : 'Week ' + week + ' · ' + (S.lesson ? 'Lesson' : patrol ? 'Patrol' : 'Demo') }));
+      : (!patrol && sop === '3.0' ? 'Setting up' : 'Week ' + week) + ' · ' + (S.lesson ? 'Lesson' : patrol ? 'Patrol' : 'Demo') }));
     head.appendChild(el('span', { class: 'grow' }));
     head.appendChild(el('button', { type: 'button', class: 'fold',
       text: pal.classList.contains('collapsed') ? 'Guide ▸' : 'Guide ▾',
@@ -1645,7 +1658,7 @@
     var over = patrol && S.engine.done;
     var weekLog = patrol ? S.engine.log.filter(function (r) { return r.turn === S.engine.turn; }) : S.tape.log;
     var fought = weekLog.some(function (r) { return String(r.table).indexOf('Engagement') === 0; });
-    var seen = patrol ? (S.visited[S.engine.turn] || {}) : Tape.steps.slice(0, S.tape.index + 1)
+    var seen = patrol ? (S.visited[S.engine.turn] || {}) : tapeWeekSteps()
       .reduce(function (m, st) { m[st.sop.split('.')[0] + '.0'] = true; return m; }, {});
     var list = el('ol', { class: 'pal-week' });
     WEEKLIST.forEach(function (ph, i) {
@@ -1810,7 +1823,21 @@
         next = ns ? 'Step ' + (ni + 1) + ': ' + ns.title + '.' : 'End of the demo.';
       }
       if (next) section('Next', [el('div', { class: 'pal-line', text: next })], 'next');
+    } else if (!patrol && S.lastStep && !over) {
+      /* Setup [3.0] and Prep for Operations [11.0] have no guide entry. */
+      var nj = S.tape.index + 1, nt = Tape.steps[nj];
+      section('Next', [el('div', { class: 'pal-line', text: nt ? 'Step ' + (nj + 1) + ': ' + nt.title + '.' : 'End of the demo.' })], 'next');
     }
+  }
+  /* The demo steps played so far this week: those after the last week change. */
+  function tapeWeekSteps() {
+    var out = [];
+    for (var i = S.tape.index; i >= 0; i--) {
+      var st = Tape.steps[i];
+      if (st.status && st.status.week && i < S.tape.index) break;
+      if (st.sop !== '3.0') out.unshift(st);
+    }
+    return out;
   }
 
   /* ---------------- side panel ---------------- */
@@ -4180,7 +4207,7 @@
   function openDemoEnd() {
     if (S.mode !== 'tape' || !S.tape.done) return;
     var body = el('div', { class: 'demo-end' }, [
-      el('p', { class: 'lede', text: 'One full week of Silent War, from movement to the end of the week.' }),
+      el('p', { class: 'lede', text: 'Silent War from the beginning: setup, two weeks at sea, then a full week of patrol and combat.' }),
       el('div', { class: 'pal-buttons' }, [
         el('button', { type: 'button', class: 'helm', id: 'demo-replay', text: '⟲ Replay the demo',
           onclick: function () { closeOverlay(); resetTape(); } }),
@@ -4188,7 +4215,7 @@
           onclick: function () { closeOverlay(); exitDemo(); } })
       ])
     ]);
-    openSheet('End of the demo', 'USS Spearfish, March 1943, week 2', body);
+    openSheet('End of the demo', 'USS Spearfish, March 1943, weeks 1-3', body);
   }
 
   function seekTo(i) {
@@ -4257,9 +4284,20 @@
     if (S.mode !== 'tape' || isIdle()) return;
     $('#stage').appendChild(el('div', { id: 'demo-banner' }, [
       el('b', { text: 'DEMO' }),
-      el('span', { text: 'Watch only: the rulebook\'s worked example, one week, step by step.' }),
+      el('span', { text: 'Watch only: from setup to the rulebook\'s worked example.' }),
+      S.tape.index < patrolStart() ? el('button', { type: 'button', id: 'demo-skip', class: 'skip', onclick: skipToPatrol,
+        title: 'Jump past setup and the voyage out', text: 'Skip to the patrol ⏭' }) : null,
       el('button', { type: 'button', onclick: exitDemo, text: 'Play the game →' })
     ]));
+  }
+  function patrolStart() {
+    for (var i = 0; i < Tape.steps.length; i++) if (Tape.steps[i].id === Tape.patrolStartsAt) return i;
+    return -1;
+  }
+  /* Land on the patrol's first step, as if the opening had played. */
+  function skipToPatrol() {
+    theater.subAt = null; theater.camKey = null;
+    seekTo(patrolStart());
   }
 
   /* ---------------- keys ---------------- */

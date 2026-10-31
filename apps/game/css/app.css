@@ -1033,3 +1033,10 @@ body.idle #demo-banner { display: none; }
 #demo-banner b { letter-spacing: .14em; }
 #demo-banner button { background: #1a1206; color: var(--accent-2); border: 0; border-radius: 15px; padding: 5px 12px;
   font-size: 12px; font-weight: 700; cursor: pointer; }
+#demo-banner button.skip { background: transparent; color: #1a1206; border: 1.5px solid #1a1206; }
+/* The demo's setup: the War Mix cups as they are filled [3.1]. */
+.warmix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; max-width: 1100px; }
+.warmix-cup { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--ink-2); color: var(--text-dim); font-size: 13px; }
+.warmix-cup b { color: var(--accent-2); font-size: 16px; }
+.warmix-cup .n { color: var(--text); font-weight: 700; }

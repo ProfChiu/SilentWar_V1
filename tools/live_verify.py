@@ -76,7 +76,7 @@ with sync_playwright() as p:
     pg.click("#viewnav .auto-toggle")
     ck(pg.get_attribute("#viewnav .auto-toggle", "aria-pressed") == "true",
        "auto-follow can be turned back on")
-    for _ in range(30):
+    for _ in range(45):
         if pg.locator("#transport button.primary[disabled]").count():
             break
         pg.click("#transport button.primary")
@@ -84,12 +84,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     st = pg.evaluate("window.__swDebug.state()")
     ck(st["tape"]["done"] is True, "tape played to the end")
-    ck(len(st["tape"]["log"]) == 8, f"8 resolution records logged (got {len(st['tape']['log'])})")
+    ck(len(st["tape"]["log"]) == 10, f"10 resolution records logged (got {len(st['tape']['log'])})")
     ck(st["tape"]["status"]["shipsSunk"] == 1, "campaign markers advanced on the sunk maru")
     ck(st["view"] == "theater", f"auto-follow left us in the last phase's view, the map (got {st['view']})")
-    ck(len(st["tape"]["log"]) == 8 and pg.locator("#transport .pos").inner_text().strip() == "19 / 19",
-       "the demo runs the whole week: 19 steps, ending at Conclude Turn [16.0]")
-    ck("wk 3" in pg.inner_text("#status-strip"), "the week marker advances to week 3 at the end of the week")
+    ck(len(st["tape"]["log"]) == 10 and pg.locator("#transport .pos").inner_text().strip() == "32 / 32",
+       "the demo runs from setup to the end of the patrol week: 32 steps, ending at Conclude Turn [16.0]")
+    ck("wk 4" in pg.inner_text("#status-strip"), "the week marker advances to week 4 at the end of the patrol week")
     pg.wait_for_timeout(2500)
     ck(pg.locator("#overlay.open .demo-end").count() == 1, "the end-of-demo card opens by itself")
     ck(pg.locator("#demo-replay").count() == 1 and pg.locator("#demo-quit").count() == 1,
@@ -97,10 +97,10 @@ with sync_playwright() as p:
     pg.click("#demo-replay"); pg.wait_for_timeout(300)
     st = pg.evaluate("window.__swDebug.state()")
     ck(st["tape"]["index"] == -1 and pg.locator("#overlay.open").count() == 0, "Replay rewinds the demo to its first step")
-    ck("wk 2" in pg.inner_text("#status-strip"), "...and the week marker is back at week 2")
+    ck("wk 1" in pg.inner_text("#status-strip"), "...and the week marker is back at week 1")
     pg.evaluate("window.__swDebug.demoEnd()"); pg.wait_for_timeout(100)
     ck(pg.locator("#overlay.open .demo-end").count() == 0, "the end card only shows once the demo has ended")
-    for _ in range(30):
+    for _ in range(45):
         if pg.locator("#transport button.primary[disabled]").count():
             break
         pg.click("#transport button.primary")
@@ -117,6 +117,26 @@ with sync_playwright() as p:
     pg.click("#ts-demo"); pg.wait_for_timeout(300)
     ck(pg.locator("#demo-banner").is_visible() and "Watch only" in pg.inner_text("#demo-banner"),
        "the demo carries a DEMO, watch-only banner")
+    # The beginning of the game: setup, then the voyage out; skippable
+    pg.click("#transport button.primary"); pg.wait_for_timeout(200)
+    ck("Setting up the game [3.0]" in pg.inner_text("#breadcrumb") and "setting up" in pg.inner_text("#pal-head").lower(),
+       "the demo opens on setup [3.0]")
+    pg.click("#transport button.primary"); pg.wait_for_timeout(300)
+    ck(pg.evaluate("window.__swDebug.state().view") == "cups" and pg.locator(".warmix-cup").count() == 4,
+       "filling the War Mix shows the four cups [3.1]")
+    ck(pg.locator("#sub-marker img[src*='transit']").count() == 1 and "TRANSIT" in pg.inner_text("#sub-marker"),
+       "Spearfish sails the opening weeks Transit side up")
+    pg.click("#demo-skip"); pg.wait_for_timeout(400)
+    st = pg.evaluate("window.__swDebug.state()")
+    ck(st["tape"]["index"] == 12 and "wk 3" in pg.inner_text("#status-strip") and pg.locator("#demo-skip").count() == 0
+       and pg.locator("#sub-marker img[src*='transit']").count() == 0,
+       "Skip to the patrol lands on week 3's Prep for Operations, Patrol side up, and the skip button goes")
+    pg.click("#transport button.primary"); pg.wait_for_timeout(200)
+    ck(pg.evaluate("window.__swDebug.state().tape.index") == 13 and "Patrol Movement" in pg.inner_text("#transport .title"),
+       "...and the next step is the patrol's Patrol Movement [12.0]")
+    pg.click("#demo-exit"); pg.wait_for_timeout(600)
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+    pg.click("#ts-demo"); pg.wait_for_timeout(300)
     # Exit demo, mid-way, while it plays itself
     for _ in range(5): pg.click("#transport button.primary"); pg.wait_for_timeout(60)
     pg.click("#transport button[title='Play to the end']"); pg.wait_for_timeout(100)
@@ -130,7 +150,7 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(800)
 
     # --- 4. Combat view renders counter art in the right slots ---
-    pg.evaluate("window.__swDebug.seek(11)")   # after both attacks
+    pg.evaluate("window.__swDebug.seek(24)")   # after both attacks (13 opening steps + 11)
     pg.wait_for_timeout(300)
     pg.evaluate("window.__swDebug.view('combat')")
     pg.wait_for_timeout(300)
@@ -156,7 +176,7 @@ with sync_playwright() as p:
     ck("unrevealed" in side, "side panel reports unrevealed counters without valuing them")
 
     # --- 6. ledger renders the rulebook's own arithmetic ---
-    pg.evaluate("window.__swDebug.seek(9)")    # the first attack
+    pg.evaluate("window.__swDebug.seek(22)")    # the first attack (13 opening steps + 9)
     pg.wait_for_timeout(300)
     led = pg.inner_text("#side .ledger")
     ck("= +3" in led and "= +2" in led, "attacker and target totals shown")

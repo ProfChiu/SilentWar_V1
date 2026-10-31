@@ -20,6 +20,13 @@ var st = P.create(tape);
 t.eq(st.index, -1, 'starts before the first step');
 t.eq(st.units.length, 4, 'four Japanese units on the tape');
 t.eq(P.revealedUnits(st).length, 0, 'nothing revealed at the start');
+t.eq(st.board.opArea.id, 'pearl', 'the demo begins at Pearl Harbor');
+function at(id) { for (var i = 0; i < tape.steps.length; i++) if (tape.steps[i].id === id) return i; return -1; }
+t.eq(tape.steps[0].sop, '3.0', 'the demo opens on setup [3.0]');
+t.ok(at(tape.patrolStartsAt) > 0 && at(tape.patrolStartsAt) === at('s1') - 1, 'Skip to the patrol lands just before Patrol Movement');
+t.ok(tape.steps.slice(0, at('s1')).every(function (s) { return s.constructed; }), 'setup and the voyage out are marked constructed');
+t.eq(tape.steps.filter(function (s) { return s.status && s.status.week; }).map(function (s) { return s.status.week; }), [2, 3, 4],
+  'three weeks end in turn: the voyage out, then the patrol week');
 
 var steps = [];
 while (!st.done) { var r = P.next(st, tape, opts); if (r) steps.push(r); }
@@ -40,7 +47,7 @@ t.eq(st.status.shipsSunk, 1, 'ships sunk advanced by one');
 t.eq(st.status.tonnageSunk, 3, 'tonnage sunk advanced by the target size');
 
 /* Roll log: every table lookup emitted a record. */
-t.eq(st.log.length, 8, 'eight resolution records logged: AAC, contact, engagement, 2 attacks, ART, counterattack, endurance');
+t.eq(st.log.length, 10, 'ten resolution records logged: 2 Transit Events, AAC, contact, engagement, 2 attacks, ART, counterattack, endurance');
 t.ok(st.log.every(function (r) { return r.ruleRef && r.table && r.context; }),
   'every record carries context, table and a rule reference');
 t.ok(st.log.every(function (r) { return r.stepId && r.sop && r.submarine; }),
@@ -59,15 +66,34 @@ t.eq(ca.target, 1, "counterattack consults the '1' line (rulebook)");
 
 /* Fog holds all the way through: at the reveal step, 4 of 14 are face up. */
 var mid = P.create(tape);
-for (var i = 0; i <= 6; i++) P.next(mid, tape, opts);   // through step s7, the reveal
+for (var i = 0; i <= at('s7'); i++) P.next(mid, tape, opts);   // through step s7, the reveal
 var sum = F.summarize(mid.units);
 t.eq(sum.revealedCount, 4, 'four units revealed by Tactical 4');
 t.eq(F.assertNoLeak(sum, mid.units), [], 'no hidden value leaked mid-tape');
 
 /* seek() replays deterministically — same tape, same state. */
-var a = P.create(tape); P.seek(a, tape, 10, opts);
-var b = P.create(tape); P.seek(b, tape, 10, opts);
-t.eq(JSON.stringify(a), JSON.stringify(b), 'deterministic: seek to 10 twice is identical');
-t.ok(a.status.shipsSunk === 0, 'at step 10 nothing is sunk yet');
+var a = P.create(tape); P.seek(a, tape, at('s10'), opts);
+var b = P.create(tape); P.seek(b, tape, at('s10'), opts);
+t.eq(JSON.stringify(a), JSON.stringify(b), 'deterministic: seek to s10 twice is identical');
+t.ok(a.status.shipsSunk === 0, 'at step s10 nothing is sunk yet');
+
+/* The voyage out, checked against the engine's own route and Transit Events. */
+var Tr = require('../apps/game/rules/sw_transit.js').SWTransit;
+var Camp = require('../apps/game/data/sw_campaign.js').SWCampaignData;
+var active = Object.keys(Camp.bases);
+var l1 = Tr.leg('pearl', 'east_china_sea', tape.submarine.speed, tape.submarine.range, active, 'W2');
+var l2 = Tr.leg('marshalls', 'east_china_sea', tape.submarine.speed, tape.submarine.range, active, 'W2');
+t.eq(l1.path, ['pearl', 'hawaiian', 'marshalls'], 'week 1: speed 2 out of Pearl reaches the Marshalls [15.1]');
+t.eq(l2.path, ['marshalls', 'marianas', 'east_china_sea'], 'week 2: the Marianas, then the East China Sea [15.11]');
+[['w1c', ['hawaiian', 'marshalls']], ['w2c', ['marianas', 'east_china_sea']]].forEach(function (c) {
+  var rec = tape.steps[at(c[0])].record;
+  var die = rec.die;
+  var eng = Tr.check({ areas: c[1], warPeriod: 'W2', transitSide: true, why: 'Transit Movement' },
+    { rollDie: function () { return die; } }).records[0];
+  t.eq([rec.target, rec.modifiedDie, rec.result], [eng.target, eng.modifiedDie, eng.result],
+    c[0] + ': the tape\'s Transit Event matches the engine [19.1]');
+});
+var end = P.create(tape); P.seek(end, tape, at('w2c'), opts);
+t.eq(end.board.opArea, { id: 'east_china_sea', section: 'done' }, 'arrives in the East China Sea, Done section');
 
 t.done();

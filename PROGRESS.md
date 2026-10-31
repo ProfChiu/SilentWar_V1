@@ -1,5 +1,19 @@
 # Silent War — Progress
 
+## 2026-10-30 (cont.) — the demo starts at the beginning of the game
+
+- Accomplished: the demo now opens on setup [3.0] (scenario, War Mix cups A-D on the Cups view, markers, Spearfish at
+  Pearl in Ready for Sea, Transit side up), sails two weeks to the East China Sea (Pearl > Hawaiian > Marshalls,
+  then Marianas > East China Sea, a Transit Event check each week [19.1]), then plays the worked example as week 3.
+  32 steps (was 19). A "Skip to the patrol" button on the DEMO banner jumps to week 3's Prep for Operations.
+- Decisions (Wan): setup and sailing out, not the campaign phases 5.0-10.0 ([4.0] skips them in a patrol); skip
+  button yes. Route and both Transit Event rolls come from the engine's own SWTransit (unit-tested); engine untouched.
+- Verified: node --check; 15 unit suites 0 failed (tapeplayer 39); live 103, first_hour 59, phase9 31, learn 233,
+  map 43, career 28, campaign 28; 0 console errors. map/career suites adjusted for the new opening (seek; Fit first).
+- Notes: test screenshots in the project root were regenerated (not committed). The roll ledger prints "need = or <"
+  for Transit Event checks, which succeed on = or > (existing, also in the live game).
+- Next: push the local commits (ask first); for the workshop make the repo public + Pages, private again after; v2 Gate 0.
+
 ## 2026-10-30 — v1 made demo-ready for the workshop (build 0.15.0)
 
 - Accomplished: title screen (Compass Games cover and credit, "For private use only", "Made with vibe coding" tools line,
