@@ -998,7 +998,10 @@ body { display: flex; flex-direction: column; }
 .ts-private { border-left-color: var(--accent); }
 .ts-private h2 { color: var(--accent-2); }
 .ts-dim { color: var(--text-dim); }
-.ts-go { margin-top: 8px; font-size: 16px; padding: 10px 26px; }
+.ts-ways { gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.ts-ways .ts-go { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 16px; text-align: left; }
+.ts-ways .ts-go b { font-size: 16px; }
+.ts-ways .ts-go span { font-size: 11px; font-weight: 400; opacity: .85; }
 .ts-foot { margin-top: 14px; color: var(--text-dim); font: 12px var(--mono); }
 .ts-vibe { border-left-color: var(--ok); }
 

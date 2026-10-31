@@ -3252,7 +3252,7 @@
 
   /* ---------------- the title screen ----------------
    * Shown in front of the Welcome on every launch: the original publisher's
-   * credit and the private-use notice. Any key or the button dismisses it. */
+   * credit and the private-use notice, and three named ways in. Enter = Play. */
   function openTitle() {
     var T = window.SWIntro.title, old = document.getElementById('titlescreen');
     if (old) old.remove();
@@ -3260,8 +3260,12 @@
       document.removeEventListener('keydown', onKey, true);
       node.remove();
     }
+    function play() { close(); openWelcome('start'); }
+    function demo() { close(); closeOverlay(); useTape(); }
+    function about() { close(); openWelcome('war'); }
     function onKey(e) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); play(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
     }
     var node = el('div', { id: 'titlescreen', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Title screen' }, [
       el('div', { class: 'ts-card' }, [
@@ -3276,14 +3280,21 @@
             el('h2', { text: T.privacy.head }), el('p', { text: T.privacy.text })]),
           el('section', { class: 'ts-box ts-vibe' }, [
             el('h2', { text: T.vibe.head }), el('p', { text: T.vibe.text })]),
-          el('div', { class: 'pal-buttons' }, [el('button', { type: 'button', class: 'helm suggest ts-go', text: 'Enter →', onclick: close })]),
+          el('div', { class: 'pal-buttons ts-ways' }, [
+            el('button', { type: 'button', class: 'helm suggest ts-go', id: 'ts-play', onclick: play },
+              [el('b', { text: '▶ Play' }), el('span', { text: 'Boot camp, a patrol, a career or a campaign' })]),
+            el('button', { type: 'button', class: 'helm ts-go', id: 'ts-demo', onclick: demo },
+              [el('b', { text: 'Watch the demo' }), el('span', { text: 'One week of play, step by step' })]),
+            el('button', { type: 'button', class: 'helm ts-go', id: 'ts-about', onclick: about },
+              [el('b', { text: 'About the game' }), el('span', { text: 'The real war and what you decide' })])
+          ]),
           el('div', { class: 'ts-foot', text: 'Version 1 · build ' + (window.SW_VERSION || '') + ' · ' + T.updated })
         ])
       ])
     ]);
     document.addEventListener('keydown', onKey, true);
     document.body.appendChild(node);
-    node.querySelector('.ts-go').focus();
+    node.querySelector('#ts-play').focus();
   }
 
   /* ---------------- briefing and "read your boat" ---------------- */

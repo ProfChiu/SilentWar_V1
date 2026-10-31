@@ -69,8 +69,19 @@ with sync_playwright() as p:
     ck("private use only" in ts.lower(), "...and says this edition is for private use only")
     ck("vibe coding" in ts.lower(), "...and that it was made with vibe coding")
     pg.screenshot(path=os.path.join(OUT, "fh0_title.png"))
-    pg.click("#titlescreen .ts-go"); pg.wait_for_timeout(200)
-    ck(pg.locator("#titlescreen").count() == 0, "Enter dismisses the title screen, the Welcome is behind it")
+    ck([pg.locator(f"#titlescreen #{i}").count() for i in ("ts-play", "ts-demo", "ts-about")] == [1, 1, 1],
+       "the title screen names three ways in: Play, Watch the demo, About the game")
+    pg.click("#ts-demo"); pg.wait_for_timeout(300)
+    ck(pg.locator("#titlescreen").count() == 0 and pg.locator("#overlay.open").count() == 0
+       and pg.evaluate("window.__swDebug.state().mode") == "tape", "Watch the demo goes straight to the demo, nothing in front of it")
+    pg.evaluate("window.__swDebug.title()"); pg.wait_for_timeout(150)
+    pg.click("#ts-about"); pg.wait_for_timeout(200)
+    ck(pg.locator("#overlay.open [data-welcome='war'][aria-pressed='true']").count() == 1, "About the game opens the menu at The war")
+    pg.evaluate("window.__swDebug.title()"); pg.wait_for_timeout(150)
+    pg.click("#ts-play"); pg.wait_for_timeout(200)
+    ck(pg.locator("#titlescreen").count() == 0 and pg.locator("#overlay.open [data-welcome='start'][aria-pressed='true']").count() == 1
+       and pg.locator("#overlay.open [data-start='bootcamp']").count() == 1,
+       "Play opens the menu at Play: boot camp, a patrol, a career, scenarios")
 
     # ---------------- first visit: the briefing ----------------
     ck(pg.locator("#overlay.open .welcome").count() == 1, "a first visit opens the Welcome by itself")
