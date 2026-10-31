@@ -1,5 +1,46 @@
 # Silent War — Progress
 
+## 2026-10-31 (cont. 2) — War Mix fixed: the cups hold the box's own counters [3.11]
+
+- Accomplished: sw_ships.js now records the box's copies of each counter in the mixed rows (Vassal count, 5 sets / 5);
+  sw_cups.build deals those copies without replacement. W1 cups now hold exactly 2 ASW-3 DD 2t (was ~7).
+- Effect (Rising Sun, careful captain, 50 seeds): in command after Jan/Apr/Jul/Oct 10/4/3/1 (was 8/1/0/0); 20-seed
+  soak boats lost median 6 (was 10). Still the book's hard campaign.
+- Decisions (Wan): book rules stay the default (no Historical pace by default). Local commits need no approval;
+  GitHub still asks (added to the global CLAUDE.md).
+- Verified: node --check; 15 unit suites 0 failed (phase3 956 incl. 4 new box tests); lessons rebuilt (build_lessons.js);
+  patrol test seed 99 -> 101 (99 now goes home on turn 1); 5,000-patrol sweep 0 problems; all 15 soak baselines
+  re-recorded (old in baselines/archive/pre_boxmix; fleet_1_10_opt was already stale before the fix); live 103,
+  first_hour 59, learn 231, map 43, career 28, campaign 28, phase9 31, ux 45, parity 6/6; 0 console errors.
+- Next: copy the fixed sw_cups.js / sw_ships.js / sw_lessons.js into SIlentWar_V2 when its engine is copied; push (ask first).
+
+## 2026-10-31 (cont.) — War Mix setup audit [3.1] (no code changes)
+
+- Checked: the War Mix Table data (sw_ships.js) against the printed chart (Source/Charts/page_063): every cell of W1-W4
+  and 1932 matches; cup totals 22/18/21/35 = 96 etc. tie out.
+- FOUND: sw_cups.build fills a multi-type row by picking a counter TYPE at random for each slot (with replacement), not
+  by shuffling the box's actual counters. Box (Vassal save, 5 prebuilt sets): DD 2t = 6-1 x6, 6-2 x3, 6-3 x1, 7-1 x6,
+  7-2 x3, 7-3 x1; game gives ~3.3 of each, so ASW-3 destroyers ~7 instead of 2 (mean ASW 2.0 vs 1.5). M 6t or less
+  and M 7t or more are likewise flattened (small M average 3.3k t vs 2.7k t); CV 15t can come out as two of one counter.
+- Next: Wan to decide whether to fix (engine change: every soak baseline re-records; v2 shares the engine).
+
+## 2026-10-31 — does good play survive The Rising Sun? (no code changes)
+
+- Accomplished: 250 campaigns, 5 captain strategies, longevity measured at each [31.12] check. Shipped careful captain:
+  8/50 keep command past Jan 1942, 1 past Apr, 0 past Jul. Best variant (no transit-time weight, no lie-low): 13/4/3/0.
+  No strategy reached Oct 1942. With the Historical pace house rule (--pace) 20 seeds: 9 of 20 reach a verdict (2 Substantial Victory), 11 relieved, median 584k t.
+- Why: dice, not decisions. First 8 weeks per campaign: Endurance sends 64% of boats home after one week; 70% of shots miss.
+- Decisions: none; the captain's tuning and the default rules were left as they are.
+- Next: Wan to pick the campaign default (book rules as the challenge / pace house rule on / relax longevity); scripts in scratchpad.
+
+## 2026-10-30 (cont. 2) — full-game check (no code changes)
+
+- Accomplished: played The Rising Sun campaign headless with the careful captain, 20 seeds: all relieved of command
+  [31.12] (19 in early 1942, 1 later), median 80k t, 0 problems, baseline 20/20 identical. One patrol (seed 1017)
+  played in the real page with animation running: returned after 6 turns, 1 ship sunk (3k t), identical to headless,
+  1.00 press per decision, 0 console errors.
+- Next: the campaign calibration (docs/17) is still open; the AI captain can't survive the Jan 1942 90k t check.
+
 ## 2026-10-30 (cont.) — the demo starts at the beginning of the game
 
 - Accomplished: the demo now opens on setup [3.0] (scenario, War Mix cups A-D on the Cups view, markers, Spearfish at

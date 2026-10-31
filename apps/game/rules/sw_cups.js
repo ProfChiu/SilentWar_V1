@@ -88,12 +88,27 @@
       if (!mix) throw new Error('sw_cups: unknown War Period ' + period);
       var members = piecesForRow(row.id);
       if (pieceOk) { var some = members.filter(pieceOk); if (some.length) members = some; }
+      /* [3.11] a category with several types distributes the box's own
+       * counters randomly: a bag of every copy, drawn without replacement.
+       * A filtered row that runs short (pieceOk) refills from its types. */
+      function fill() {
+        var b = [];
+        members.forEach(function (id) {
+          var n = Ships.box[id];
+          if (!n) throw new Error('sw_cups: no box count for ' + id);
+          for (var j = 0; j < n; j++) b.push(id);
+        });
+        return b;
+      }
+      var bag = members.length > 1 ? fill() : null;
       ['A', 'B', 'C', 'D'].forEach(function (cup, i) {
         for (var k = 0; k < mix[i]; k++) {
-          /* [3.11] a category with several types distributes randomly; with a
-           * single type the choice is degenerate and no die is spent. */
-          var pieceId = members.length === 1 ? members[0]
-                      : members[pickIndex(members.length, opts)];
+          /* with a single type the choice is degenerate and no die is spent */
+          var pieceId = members[0];
+          if (bag) {
+            if (!bag.length) bag = fill();
+            pieceId = bag.splice(pickIndex(bag.length, opts), 1)[0];
+          }
           cups[cup].push({ uid: row.id + '#' + (seq++), row: row.id, piece: pieceId, cup: cup });
         }
       });

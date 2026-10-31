@@ -94,7 +94,7 @@
    "Aiming: points against defence + escorts + TDC [14.14-14.15]",
    "The Attack Results Table and the counterattack [14.15D, 14.2]"
   ],
-  "seed": 1592,
+  "seed": 1143,
   "start": 2,
   "tryAt": 6,
   "steps": [
@@ -143,13 +143,13 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#73",
+      "unit": "m6minus#66",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "dd2t#28",
+      "unit": "event#0",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      }
@@ -162,7 +162,7 @@
     "actions": [
      {
       "type": "unflip",
-      "unit": "dd2t#28",
+      "unit": "dd2t#33",
       "rule": "14.12",
       "label": "Radar: turn it back face down (reveal another instead)"
      }
@@ -171,17 +171,11 @@
    {
     "turn": 1,
     "phase": "14.13",
-    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
      {
       "type": "tdc",
-      "unit": "m6minus#73",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd2t#28",
+      "unit": "m6minus#66",
       "label": "Place a TDC marker",
       "rule": "14.13"
      }
@@ -190,44 +184,44 @@
    {
     "turn": 1,
     "phase": "14.14",
-    "why": "Aim. The captain puts 1 on maru 1,000 t (hit 30%, sink 18%) and 5 on maru 1,000 t (hit 60%, sink 36%).",
+    "why": "Aim. The captain puts 1 on a face-down ship (hit 20%) and 5 on maru 1,000 t (hit 50%, sink 30%).",
     "actions": [
      {
       "type": "target",
-      "unit": "m6minus#73",
+      "unit": "dd2t#33",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "target",
-      "unit": "m6minus#79",
+      "unit": "m6minus#66",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#79",
+      "unit": "m6minus#66",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#79",
+      "unit": "m6minus#66",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#79",
+      "unit": "m6minus#66",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#79",
+      "unit": "m6minus#66",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -257,9 +251,9 @@
    "Re-Attack: TDC markers improve, the counterattack is +1 [14.4, 14.2C2]",
    "Reading the odds before you commit"
   ],
-  "seed": 1248,
-  "start": 6,
-  "tryAt": 7,
+  "seed": 2437,
+  "start": 5,
+  "tryAt": 6,
   "steps": [
    {
     "turn": 1,
@@ -306,13 +300,13 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#69",
+      "unit": "h6#5",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
@@ -326,59 +320,40 @@
    },
    {
     "turn": 1,
-    "phase": "14.13",
-    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#69",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 1,
     "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 2,000 t (hit 50%, sink 30%).",
+    "why": "Aim. The captain puts 6 on AF 5,000 t (hit 20%, sink 10%).",
     "actions": [
      {
-      "type": "target",
-      "unit": "m6minus#77",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -388,7 +363,7 @@
    {
     "turn": 1,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 20%, sunk 0%.",
     "actions": [
      {
       "type": "fire",
@@ -400,7 +375,7 @@
    {
     "turn": 1,
     "phase": "14.3",
-    "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
     "actions": [
      {
       "type": "reattack",
@@ -423,59 +398,40 @@
    },
    {
     "turn": 1,
-    "phase": "14.13",
-    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#69",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 1,
     "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 2,000 t (hit 30%, sink 18%).",
+    "why": "Aim. The captain puts 6 on AF 5,000 t (hit 20%, sink 10%).",
     "actions": [
      {
-      "type": "target",
-      "unit": "m6minus#77",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#77",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -485,7 +441,7 @@
    {
     "turn": 1,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 70%, damaged 20%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 50%, damaged 27%, sunk 3%.",
     "actions": [
      {
       "type": "fire",
@@ -497,7 +453,7 @@
    {
     "turn": 1,
     "phase": "14.3",
-    "why": "Withdraw: going again risks too much (sunk 3%, damaged 27%, and the boat is already damaged).",
+    "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%, and the boat is already damaged).",
     "actions": [
      {
       "type": "withdraw",
@@ -517,8 +473,8 @@
    "Return To Base and Transit at Speed [15.0]",
    "Ending a patrol at base [16.0]"
   ],
-  "seed": 7,
-  "start": 0,
+  "seed": 1,
+  "start": 25,
   "tryAt": null,
   "steps": [
    {
@@ -547,7 +503,515 @@
     ]
    },
    {
+    "turn": 1,
+    "phase": "14.11",
+    "why": "Column A: it reaches 7 of the 7 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "h6#5",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#27",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#27",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Reveal 3 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#65",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#78",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#79",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "dd2t#27",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#78",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#79",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 3,000 t (hit 40%, sink 24%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#79",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.3",
+    "why": "Re-Attack: 7 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.4",
+    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column A",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#27",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "dd2t#27",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#78",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#79",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 3,000 t (hit 60%, sink 36%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#79",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#79",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 27%, sunk 3%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.3",
+    "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%, and the boat is already damaged).",
+    "actions": [
+     {
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
+     }
+    ]
+   },
+   {
     "turn": 2,
+    "phase": "12.0",
+    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.11",
+    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.12",
+    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#73",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#71",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#72",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m7plus#56",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.12",
+    "why": "Nothing left to reveal.",
+    "actions": [
+     {
+      "type": "done_reveal",
+      "label": "Proceed to TDC placement",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#73",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#71",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#72",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m7plus#56",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 10,000 t (hit 60%, sink 24%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m7plus#56",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#56",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#56",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#56",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#56",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#56",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "phase": "14.3",
+    "why": "Withdraw: going again risks too much (sunk 0%, damaged 0%, and the boat is already damaged).",
+    "actions": [
+     {
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "12.0",
+    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 4,
     "phase": "15.0",
     "why": "Heading home (RTB) at Speed 2: South China Sea 1 is the base.",
     "actions": [
@@ -571,7 +1035,7 @@
    "Why a face-down escort is safer than a revealed one [14.15B2, 14.2A1]",
    "Another counter must be revealed in its place [14.12]"
   ],
-  "seed": 3212,
+  "seed": 60,
   "start": 2,
   "tryAt": 4,
   "steps": [
@@ -620,13 +1084,13 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "event#0",
+      "unit": "h6#5",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "h6#5",
+      "unit": "dd2t#28",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      }
@@ -635,11 +1099,11 @@
    {
     "turn": 1,
     "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (1) to your targets' defence or to the counterattack; reveal another counter instead.",
     "actions": [
      {
       "type": "unflip",
-      "unit": "dd2t#30",
+      "unit": "dd2t#28",
       "rule": "14.12",
       "label": "Radar: turn it back face down (reveal another instead)"
      }
@@ -647,40 +1111,59 @@
    },
    {
     "turn": 1,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on a face-down ship (hit 40%).",
+    "phase": "14.13",
+    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
      {
+      "type": "tdc",
+      "unit": "dd2t#28",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 5,000 t (hit 30%, sink 15%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#88",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
       "type": "points",
-      "unit": "dd2t#30",
+      "unit": "m6minus#88",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd2t#30",
+      "unit": "m6minus#88",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd2t#30",
+      "unit": "m6minus#88",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd2t#30",
+      "unit": "m6minus#88",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd2t#30",
+      "unit": "m6minus#88",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -710,8 +1193,8 @@
    "The ten Events and what each changes [19.2]",
    "\"The results of the Event supersede the rules\" [19.2]"
   ],
-  "seed": 1664,
-  "start": 38,
+  "seed": 802,
+  "start": 2,
   "tryAt": null,
   "steps": [
    {
@@ -742,717 +1225,6 @@
    {
     "turn": 1,
     "phase": "14.11",
-    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place in column A",
-      "rule": "14.11"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "m7plus#53",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "dd1t#48",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 1,000 t back face down. A face-down escort adds no ASW (0.5) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd1t#48",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "event#0",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "h8#4",
-      "label": "Reveal a counter in B",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.13",
-    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m7plus#53",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd1t#48",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 20,000 t (hit 10%, sink 3%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m7plus#53",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#53",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#53",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#53",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#53",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#53",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.3",
-    "why": "Re-Attack: 5 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "label": "Conduct a Re-Attack round",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.4",
-    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column A",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 1,000 t back face down. A face-down escort adds no ASW (0.5) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd1t#48",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.13",
-    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m7plus#53",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd1t#48",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on AO 10,000 t (hit 20%, sink 8%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m7plus#56",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#56",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#56",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#56",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#56",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#56",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 27%, sunk 3%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.3",
-    "why": "Re-Attack: 5 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "rule": "14.41",
-      "label": "Try a second Re-Attack (Super Skipper roll: 1 or less)"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "12.0",
-    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.11",
-    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place in column A",
-      "rule": "14.11"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.12",
-    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "m6minus#76",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m6minus#74",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m6minus#73",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "dd2t#30",
-      "label": "Reveal a counter in B",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#30",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#76",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#74",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#73",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd2t#30",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 5,000 t (hit 80%, sink 40%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#76",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#76",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#76",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#76",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#76",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#76",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.3",
-    "why": "Re-Attack: 4 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "label": "Conduct a Re-Attack round",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.4",
-    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column A",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#30",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.13",
-    "why": "Place 3 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#74",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#73",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd2t#30",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 5,000 t (hit 30%, sink 15%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#74",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.3",
-    "why": "Re-Attack: 4 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "rule": "14.41",
-      "label": "Try a second Re-Attack (Super Skipper roll: 1 or less)"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.4",
-    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column A",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#30",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.13",
-    "why": "Place 3 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#74",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#73",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd2t#30",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 5,000 t (hit 50%, sink 25%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#74",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#74",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 3,
-    "phase": "12.0",
-    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 3,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 3,
-    "phase": "14.11",
     "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
     "actions": [
      {
@@ -1464,7 +1236,7 @@
     ]
    },
    {
-    "turn": 3,
+    "turn": 1,
     "phase": "14.12",
     "why": "Reveal 3 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
     "actions": [
@@ -1476,7 +1248,7 @@
      },
      {
       "type": "reveal",
-      "unit": "m6minus#71",
+      "unit": "m6minus#63",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
@@ -1489,7 +1261,7 @@
     ]
    },
    {
-    "turn": 3,
+    "turn": 1,
     "phase": "14.13",
     "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
@@ -1502,9 +1274,9 @@
     ]
    },
    {
-    "turn": 3,
+    "turn": 1,
     "phase": "14.14",
-    "why": "Surface gunnery: shell the biggest merchant in your column (maru 5,000 t). The boat will be Spotted [19.2].",
+    "why": "Surface gunnery: shell the biggest merchant in your column (AF 5,000 t). The boat will be Spotted [19.2].",
     "actions": [
      {
       "type": "gunnery",
@@ -1515,7 +1287,7 @@
     ]
    },
    {
-    "turn": 3,
+    "turn": 1,
     "phase": "14.3",
     "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
     "actions": [
@@ -1577,8 +1349,8 @@
    "How a boat is lost [14.2]",
    "Why concentrating escorts in reach is dangerous"
   ],
-  "seed": 127,
-  "start": 18,
+  "seed": 539,
+  "start": 16,
   "tryAt": null,
   "steps": [
    {
@@ -1609,12 +1381,12 @@
    {
     "turn": 1,
     "phase": "14.11",
-    "why": "Column C: it reaches 6 of the 7 counters (its own column and the ones beside it).",
+    "why": "Column B: it reaches 12 of the 12 counters (its own column and the ones beside it).",
     "actions": [
      {
       "type": "place",
-      "column": "C",
-      "label": "Place in column C",
+      "column": "B",
+      "label": "Place in column B",
       "rule": "14.11"
      }
     ]
@@ -1626,167 +1398,27 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#84",
-      "label": "Reveal a counter in B",
+      "unit": "m6minus#63",
+      "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m6minus#86",
-      "label": "Reveal a counter in B",
+      "unit": "m6minus#71",
+      "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "cl5t#22",
-      "label": "Reveal a counter in C",
+      "unit": "m6minus#66",
+      "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "dd2t#40",
-      "label": "Reveal a counter in C",
+      "unit": "m6minus#74",
+      "label": "Reveal a counter in A",
       "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (1) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#40",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.12",
-    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "ca15t#18",
-      "label": "Reveal a counter in D",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#84",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#86",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "dd2t#40",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "bb35t#14",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 1 on a face-down ship (hit 40%) and 5 on maru 2,000 t (hit 30%, sink 18%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "dd2t#40",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "target",
-      "unit": "m6minus#84",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#84",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#84",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#84",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#84",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.3",
-    "why": "Re-Attack: 4 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (10%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "label": "Conduct a Re-Attack round",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "14.4",
-    "why": "Stay in column C: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column C",
-      "rule": "14.4"
      }
     ]
    },
@@ -1809,25 +1441,25 @@
     "actions": [
      {
       "type": "tdc",
-      "unit": "m6minus#84",
+      "unit": "m6minus#63",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m6minus#86",
+      "unit": "m6minus#71",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "bb35t#14",
+      "unit": "m6minus#66",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "label": "Place a TDC marker",
       "rule": "14.13"
      }
@@ -1836,45 +1468,45 @@
    {
     "turn": 1,
     "phase": "14.14",
-    "why": "Aim. The captain puts 6 on CL 5,000 t (hit 50%, sink 25%).",
+    "why": "Aim. The captain puts 6 on AO 5,000 t (hit 70%, sink 35%).",
     "actions": [
      {
       "type": "target",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "cl5t#22",
+      "unit": "m6minus#74",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -1884,7 +1516,7 @@
    {
     "turn": 1,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
     "actions": [
      {
       "type": "fire",
@@ -1896,12 +1528,81 @@
    {
     "turn": 1,
     "phase": "14.3",
-    "why": "Withdraw: going again risks too much (sunk 0%, damaged 20%, and the boat is already damaged).",
+    "why": "Re-Attack: 11 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.4",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column B",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "h8#4",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#35",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (1) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#35",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#40",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 1,
+    "phase": "14.12",
+    "why": "A Diligent Escort has damaged the boat: withdraw now, before the fight gets worse [14.12].",
     "actions": [
      {
       "type": "withdraw",
-      "label": "Withdraw from combat",
-      "rule": "14.3"
+      "label": "Withdraw: the boat is damaged [14.12]",
+      "rule": "14.12"
      }
     ]
    },
@@ -1969,7 +1670,7 @@
   ],
   "seed": 1,
   "career": "s38",
-  "start": 11,
+  "start": 69,
   "tryAt": null,
   "steps": [
    {
@@ -2029,13 +1730,13 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#78",
+      "unit": "h6#5",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m7plus#53",
+      "unit": "dd2t#27",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      }
@@ -2048,61 +1749,22 @@
     "actions": [
      {
       "type": "tdc",
-      "unit": "m6minus#78",
+      "unit": "m6minus#65",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m7plus#53",
+      "unit": "m6minus#80",
       "label": "Place a TDC marker",
       "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 3 on maru 5,000 t (hit 30%, sink 15%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#78",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
      }
     ]
    },
    {
     "turn": 2,
     "phase": "14.3",
-    "why": "Withdraw: going again risks too much (sunk 3%, damaged 27%, and the boat is already damaged).",
+    "why": "Withdraw: going again risks too much (sunk 9%, damaged 41%).",
     "actions": [
      {
       "type": "withdraw",
@@ -2136,9 +1798,181 @@
     ]
    },
    {
+    "turn": 3,
+    "phase": "14.11",
+    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#66",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#70",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#66",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#70",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 3 on maru 3,000 t (hit 40%, sink 24%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#70",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#70",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#70",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.3",
+    "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.4",
+    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column A",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#66",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#70",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 3 on maru 3,000 t (hit 40%, sink 24%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#70",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#70",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#70",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 70%, damaged 20%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
     "turn": 4,
     "phase": "15.0",
-    "why": "Head for Pearl Harbor: the nearest base, and the best repair yard for a damaged boat [15.2].",
+    "why": "Head for Pearl Harbor: the nearest base [15.2].",
     "actions": [
      {
       "type": "rtb_to",
@@ -2151,6 +1985,432 @@
    {
     "turn": 6,
     "phase": "base",
+    "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Pearl Harbor.",
+    "actions": [
+     {
+      "type": "sail",
+      "area": "sea_of_japan",
+      "rule": "15.1",
+      "label": "Sail for Sea of Japan (2 weeks out)"
+     }
+    ]
+   },
+   {
+    "turn": 7,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.11",
+      "label": "Continue to Sea of Japan (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "12.0",
+    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.11",
+    "why": "Column B: it reaches 12 of the 12 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "B",
+      "label": "Place in column B",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#67",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#64",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#67",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#64",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.3",
+    "why": "Re-Attack: 12 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.4",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column B",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#32",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#30",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 8,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#67",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#64",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 9,
+    "phase": "15.0",
+    "why": "Head for Dutch Harbor: the nearest base [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "dutch_harbor",
+      "rule": "15.2",
+      "label": "Return to Dutch Harbor (2 weeks)"
+     }
+    ]
+   },
+   {
+    "turn": 10,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.2",
+      "label": "Continue home to Dutch Harbor (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "base",
+    "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Dutch Harbor.",
+    "actions": [
+     {
+      "type": "sail",
+      "area": "sea_of_japan",
+      "rule": "15.1",
+      "label": "Sail for Sea of Japan (2 weeks out)"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.11",
+      "label": "Continue to Sea of Japan (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "12.0",
+    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.11",
+    "why": "Column C: it reaches 10 of the 12 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "C",
+      "label": "Place in column C",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#80",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#85",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#80",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#85",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 3 on maru 3,000 t (hit 10%, sink 6%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#80",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#80",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#80",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 20%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.3",
+    "why": "Re-Attack: 12 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.4",
+    "why": "Stay in column C: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column C",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#35",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "diligent#51",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#80",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#85",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 15,
+    "phase": "15.0",
+    "why": "Head for Midway Island: the nearest base [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "midway",
+      "rule": "15.2",
+      "label": "Return to Midway Island (in port this week)"
+     }
+    ]
+   },
+   {
+    "turn": 16,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.2",
+      "label": "Continue home to Midway Island (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 17,
+    "phase": "15.0",
+    "why": "Head for Pearl Harbor: the nearest base, and the best repair yard for a damaged boat [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "pearl",
+      "rule": "15.2",
+      "label": "Return to Pearl Harbor (in port this week)"
+     }
+    ]
+   },
+   {
+    "turn": 18,
+    "phase": "base",
     "why": "Sail for Solomons: busy water (a search there finds ships 90% of the time) within a short run from Pearl Harbor.",
     "actions": [
      {
@@ -2158,6 +2418,319 @@
       "area": "solomons",
       "rule": "15.1",
       "label": "Sail for Solomons (on station next week)"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "12.0",
+    "why": "Stay in Solomons: nowhere in reach is busier (contact 90% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.11",
+    "why": "Column B: it reaches 12 of the 14 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "B",
+      "label": "Place in column B",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#65",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#72",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#72",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.3",
+    "why": "Re-Attack: 14 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.4",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column B",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#28",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd1t#47",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 19,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#72",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 20,
+    "phase": "12.0",
+    "why": "Stay in Solomons: nowhere in reach is busier (contact 90% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 20,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "12.0",
+    "why": "Stay in Solomons: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.11",
+    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 2 allows 2 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#67",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#74",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#67",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#74",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 3 on maru 2,000 t (hit 40%, sink 24%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#67",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 21,
+    "phase": "14.3",
+    "why": "Withdraw: going again risks too much (sunk 3%, damaged 27%, and the boat is already damaged).",
+    "actions": [
+     {
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
+     }
+    ]
+   },
+   {
+    "turn": 22,
+    "phase": "15.0",
+    "why": "Head for Pearl Harbor: the nearest base, and the best repair yard for a damaged boat [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "pearl",
+      "rule": "15.2",
+      "label": "Return to Pearl Harbor (in port this week)"
+     }
+    ]
+   },
+   {
+    "turn": 27,
+    "phase": "base",
+    "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Pearl Harbor.",
+    "actions": [
+     {
+      "type": "sail",
+      "area": "sea_of_japan",
+      "rule": "15.1",
+      "label": "Sail for Sea of Japan (2 weeks out)"
      }
     ]
    }
@@ -2215,32 +2788,20 @@
    "No Endurance roll; then home [20.5]"
   ],
   "seed": 2,
-  "career": "rasher",
-  "start": 51,
+  "career": "wahoo",
+  "start": 18,
   "tryAt": null,
   "steps": [
    {
     "turn": 1,
     "phase": "base",
-    "why": "Form a wolfpack: three boats find more, and share the escorts' attention [24.0].",
-    "actions": [
-     {
-      "type": "form_pack",
-      "rule": "24.1",
-      "label": "Form a wolfpack for this patrol: your boat and two more [24.1]"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "base",
-    "why": "Sail for Yellow Sea: busy water (a search there finds ships 90% of the time) within a short run from Fremantle.",
+    "why": "Sail for East China Sea, where Dudley W. \"Mush\" Morton went on the real patrol [32.13].",
     "actions": [
      {
       "type": "sail",
-      "area": "yellow_sea",
+      "area": "east_china_sea",
       "rule": "15.1",
-      "label": "Sail for Yellow Sea (3 weeks out)"
+      "label": "Sail for East China Sea (2 weeks out)"
      }
     ]
    },
@@ -2252,26 +2813,14 @@
      {
       "type": "transit_on",
       "rule": "15.11",
-      "label": "Continue to Yellow Sea"
+      "label": "Continue to East China Sea (arrives this week)"
      }
     ]
    },
    {
     "turn": 3,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.11",
-      "label": "Continue to Yellow Sea (arrives this week)"
-     }
-    ]
-   },
-   {
-    "turn": 4,
     "phase": "12.0",
-    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
+    "why": "Stay in East China Sea: nowhere in reach is busier (contact 90% here).",
     "actions": [
      {
       "type": "stay",
@@ -2281,73 +2830,35 @@
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "13.1",
-    "why": "Group: contact is likely anyway (90%), and a group pack attacks with every boat [24.31].",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
     "actions": [
      {
       "type": "search",
-      "label": "Search as a Group pack: one roll [24.31]",
-      "rule": "24.31"
+      "label": "Search for contacts",
+      "rule": "13.2"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.11",
-    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place USS Rasher (SS-269) in column A",
-      "rule": "24.5"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.11",
-    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place USS Haddock in column A",
-      "rule": "24.5"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.11",
-    "why": "Column B: it reaches 5 of the 5 counters (its own column and the ones beside it).",
+    "why": "Column B: it reaches 15 of the 15 counters (its own column and the ones beside it).",
     "actions": [
      {
       "type": "place",
       "column": "B",
-      "label": "Place USS Guavina in column B",
-      "rule": "24.5"
+      "label": "Place in column B",
+      "rule": "14.11"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.12",
     "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
     "actions": [
-     {
-      "type": "reveal",
-      "unit": "m6minus#71",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m7plus#52",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
      {
       "type": "reveal",
       "unit": "m6minus#68",
@@ -2356,14 +2867,26 @@
      },
      {
       "type": "reveal",
-      "unit": "cl5t#21",
-      "label": "Reveal a counter in B",
+      "unit": "m6minus#72",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#78",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#75",
+      "label": "Reveal a counter in A",
       "rule": "14.12"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.12",
     "why": "Nothing left to reveal.",
     "actions": [
@@ -2375,22 +2898,10 @@
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.13",
     "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#71",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m7plus#52",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
      {
       "type": "tdc",
       "unit": "m6minus#68",
@@ -2399,382 +2910,73 @@
      },
      {
       "type": "tdc",
-      "unit": "de1t#46",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 7 on maru 10,000 t (hit 70%, sink 42%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m7plus#52",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.12",
-    "why": "Radar: turn the DE 1,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "de1t#46",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 7 on maru 10,000 t (hit 70%, sink 42%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m7plus#52",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m7plus#52",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 7 on CL 5,000 t (hit 60%, sink 42%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "cl5t#21",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "cl5t#21",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.3",
-    "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
-    "actions": [
-     {
-      "type": "reattack",
-      "label": "Wolfpack Re-Attack: each boat rolls its Tactical or less [24.55]",
-      "rule": "24.55"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "12.0",
-    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.11",
-    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place in column A",
-      "rule": "14.11"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.12",
-    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "dd2t#27",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (1) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#27",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.12",
-    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "m6minus#67",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.13",
-    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "dd2t#27",
+      "unit": "m6minus#72",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m6minus#67",
+      "unit": "m6minus#78",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#75",
       "label": "Place a TDC marker",
       "rule": "14.13"
      }
     ]
    },
    {
-    "turn": 5,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 70%, sink 56%).",
+    "why": "Aim. The captain puts 7 on maru 5,000 t (hit 70%, sink 35%).",
     "actions": [
      {
       "type": "target",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#67",
+      "unit": "m6minus#72",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -2782,9 +2984,9 @@
     ]
    },
    {
-    "turn": 5,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 90%, damaged 0%, sunk 0%.",
     "actions": [
      {
       "type": "fire",
@@ -2794,9 +2996,9 @@
     ]
    },
    {
-    "turn": 5,
+    "turn": 3,
     "phase": "14.3",
-    "why": "Re-Attack: 2 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "why": "Re-Attack: 15 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (10%). The TDC markers improve by one.",
     "actions": [
      {
       "type": "reattack",
@@ -2806,283 +3008,148 @@
     ]
    },
    {
-    "turn": 5,
+    "turn": 3,
     "phase": "14.4",
-    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
     "actions": [
      {
       "type": "stay_column",
-      "label": "Stay in column A",
+      "label": "Stay in column B",
       "rule": "14.4"
      }
     ]
    },
    {
-    "turn": 5,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (1) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd2t#27",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.13",
-    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "dd2t#27",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#67",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 50%, sink 50%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#67",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#67",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 70%, damaged 20%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "12.0",
-    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "14.11",
-    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place in column A",
-      "rule": "14.11"
-     }
-    ]
-   },
-   {
-    "turn": 6,
+    "turn": 3,
     "phase": "14.12",
     "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
     "actions": [
      {
       "type": "reveal",
-      "unit": "m7plus#52",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "de1t#45",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "14.12",
-    "why": "Radar: turn the DE 1,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "de1t#45",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "14.12",
-    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "m6minus#65",
-      "label": "Reveal a counter in A",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m7plus#55",
+      "unit": "izumo#17",
       "label": "Reveal a counter in B",
       "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd1t#50",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
      }
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 1,000 t back face down. A face-down escort adds no ASW (0.5) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd1t#50",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "cl5t#22",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "diligent#51",
+      "label": "Reveal a counter in C",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
     "phase": "14.13",
     "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
      {
       "type": "tdc",
-      "unit": "m7plus#52",
+      "unit": "m6minus#68",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "de1t#45",
+      "unit": "m6minus#72",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m6minus#65",
+      "unit": "m6minus#78",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "label": "Place a TDC marker",
       "rule": "14.13"
      }
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Aim. The captain puts 1 on maru 3,000 t (hit 40%, sink 32%) and 6 on AF 9,000 t (hit 40%, sink 28%).",
+    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 30%, sink 18%).",
     "actions": [
      {
       "type": "target",
-      "unit": "m6minus#65",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "target",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m7plus#55",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -3090,9 +3157,9 @@
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 30%, damaged 41%, sunk 9%.",
     "actions": [
      {
       "type": "fire",
@@ -3102,115 +3169,29 @@
     ]
    },
    {
-    "turn": 6,
-    "phase": "14.3",
-    "why": "Withdraw: going again risks too much (sunk 0%, damaged 0%, and the boat is already damaged).",
-    "actions": [
-     {
-      "type": "withdraw",
-      "label": "Withdraw from combat",
-      "rule": "14.3"
-     }
-    ]
-   },
-   {
-    "turn": 7,
+    "turn": 4,
     "phase": "12.0",
-    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 7,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 8,
-    "phase": "15.0",
-    "why": "Head for Majuro: the nearest base [15.2].",
-    "actions": [
-     {
-      "type": "rtb_to",
-      "base": "majuro",
-      "rule": "15.2",
-      "label": "Return to Majuro (2 weeks)"
-     }
-    ]
-   },
-   {
-    "turn": 26,
-    "phase": "base",
-    "why": "Form a wolfpack: three boats find more, and share the escorts' attention [24.0].",
-    "actions": [
-     {
-      "type": "form_pack",
-      "rule": "24.1",
-      "label": "Form a wolfpack for this patrol: your boat and two more [24.1]"
-     }
-    ]
-   },
-   {
-    "turn": 26,
-    "phase": "base",
-    "why": "Sail for Yellow Sea: busy water (a search there finds ships 80% of the time) within a short run from Pearl Harbor.",
-    "actions": [
-     {
-      "type": "sail",
-      "area": "yellow_sea",
-      "rule": "15.1",
-      "label": "Sail for Yellow Sea (3 weeks out)"
-     }
-    ]
-   },
-   {
-    "turn": 27,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.11",
-      "label": "Continue to Yellow Sea"
-     }
-    ]
-   },
-   {
-    "turn": 28,
-    "phase": "12.0",
-    "why": "Orders: Special Mission: Support B-29 raids on Japan. The boat goes where the War Event sends it [5.0].",
+    "why": "Orders: Torpedo Shortage. The boat goes where the War Event sends it [5.0].",
     "actions": [
      {
       "type": "enter_smz",
-      "smz": "inland_sea",
-      "via": "empire_pacific",
-      "rule": "12.1",
-      "label": "Special Mission: enter Inland Sea & Tokyo Bay by way of Empire Pacific"
+      "smz": "formosa",
+      "via": "east_china_sea",
+      "rule": "20.3",
+      "label": "Special Mission: enter Formosa"
      }
     ]
    },
    {
-    "turn": 29,
+    "turn": 5,
     "phase": "15.0",
-    "why": "Head for Midway Island: the nearest base [15.2].",
+    "why": "Head for Pearl Harbor: the nearest base [15.2].",
     "actions": [
      {
       "type": "rtb_to",
-      "base": "midway",
+      "base": "pearl",
       "rule": "15.2",
-      "label": "Return to Midway Island (in port this week)"
+      "label": "Return to Pearl Harbor (2 weeks)"
      }
     ]
    }
@@ -3227,8 +3208,8 @@
   ],
   "seed": 1,
   "career": "sculpin",
-  "start": 44,
-  "tryAt": 45,
+  "start": 52,
+  "tryAt": 53,
   "steps": [
    {
     "turn": 1,
@@ -3287,25 +3268,25 @@
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#78",
+      "unit": "h6#5",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m7plus#53",
+      "unit": "dd2t#27",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m6minus#75",
+      "unit": "m6minus#65",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m6minus#79",
+      "unit": "m6minus#80",
       "label": "Reveal a counter in B",
       "rule": "14.12"
      }
@@ -3314,250 +3295,44 @@
    {
     "turn": 2,
     "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "why": "Place 3 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
      {
       "type": "tdc",
-      "unit": "m6minus#78",
+      "unit": "m6minus#65",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m7plus#53",
+      "unit": "m6minus#80",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
      {
       "type": "tdc",
-      "unit": "m6minus#75",
+      "unit": "m6minus#83",
       "label": "Place a TDC marker",
       "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#79",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 5,000 t (hit 60%, sink 30%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#78",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#78",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 90%, damaged 0%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
      }
     ]
    },
    {
     "turn": 2,
     "phase": "14.3",
-    "why": "Re-Attack: 5 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (10%). The TDC markers improve by one.",
+    "why": "Withdraw: going again risks too much (sunk 9%, damaged 41%).",
     "actions": [
      {
-      "type": "reattack",
-      "label": "Conduct a Re-Attack round",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.4",
-    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column A",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#78",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m7plus#53",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#75",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#79",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 1 on maru 2,000 t (hit 30%, sink 18%) and 5 on AO 5,000 t (hit 50%, sink 25%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#75",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "target",
-      "unit": "m6minus#79",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#79",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#79",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#79",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#79",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 2,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
      }
     ]
    },
    {
     "turn": 3,
-    "phase": "15.0",
-    "why": "Head for Pearl Harbor: the nearest base [15.2].",
-    "actions": [
-     {
-      "type": "rtb_to",
-      "base": "pearl",
-      "rule": "15.2",
-      "label": "Return to Pearl Harbor (in port this week)"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "base",
-    "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Pearl Harbor.",
-    "actions": [
-     {
-      "type": "sail",
-      "area": "sea_of_japan",
-      "rule": "15.1",
-      "label": "Sail for Sea of Japan (2 weeks out)"
-     }
-    ]
-   },
-   {
-    "turn": 5,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.11",
-      "label": "Continue to Sea of Japan (arrives this week)"
-     }
-    ]
-   },
-   {
-    "turn": 6,
     "phase": "12.0",
-    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
+    "why": "Stay in Solomons: nowhere in reach is busier (contact 90% here).",
     "actions": [
      {
       "type": "stay",
@@ -3567,9 +3342,9 @@
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
     "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 90%.",
     "actions": [
      {
       "type": "search",
@@ -3579,7 +3354,7 @@
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
     "phase": "14.11",
     "why": "Column B: it reaches 12 of the 12 counters (its own column and the ones beside it).",
     "actions": [
@@ -3592,13 +3367,25 @@
     ]
    },
    {
-    "turn": 6,
+    "turn": 3,
     "phase": "14.12",
     "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
     "actions": [
      {
       "type": "reveal",
-      "unit": "m6minus#70",
+      "unit": "m6minus#75",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd1t#47",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#71",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
@@ -3607,26 +3394,191 @@
       "unit": "h6#5",
       "label": "Reveal a counter in A",
       "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#75",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
      },
      {
+      "type": "tdc",
+      "unit": "m6minus#71",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#74",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "cv10t#8",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 3,000 t (hit 10%, sink 6%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#75",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#75",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 20%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.3",
+    "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%, and the boat is already damaged).",
+    "actions": [
+     {
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "12.0",
+    "why": "Stay in Solomons: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.11",
+    "why": "Column A: it reaches 9 of the 9 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.12",
+    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
       "type": "reveal",
-      "unit": "m6minus#76",
+      "unit": "m7plus#53",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      },
      {
       "type": "reveal",
-      "unit": "m6minus#63",
+      "unit": "m6minus#70",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#71",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#75",
       "label": "Reveal a counter in A",
       "rule": "14.12"
      }
     ]
    },
    {
-    "turn": 6,
+    "turn": 4,
     "phase": "14.13",
     "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
+     {
+      "type": "tdc",
+      "unit": "m7plus#53",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
      {
       "type": "tdc",
       "unit": "m6minus#70",
@@ -3635,13 +3587,7 @@
      },
      {
       "type": "tdc",
-      "unit": "m6minus#76",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#63",
+      "unit": "m6minus#71",
       "label": "Place a TDC marker",
       "rule": "14.13"
      },
@@ -3654,47 +3600,47 @@
     ]
    },
    {
-    "turn": 6,
+    "turn": 4,
     "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 1,000 t (hit 40%, sink 24%).",
+    "why": "Aim. The captain puts 6 on maru 3,000 t (hit 40%, sink 24%).",
     "actions": [
      {
       "type": "target",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "label": "Target this ship",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "m6minus#76",
+      "unit": "m6minus#70",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -3702,228 +3648,7 @@
     ]
    },
    {
-    "turn": 6,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 20%, sunk 0%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 6,
-    "phase": "14.3",
-    "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%).",
-    "actions": [
-     {
-      "type": "withdraw",
-      "label": "Withdraw from combat",
-      "rule": "14.3"
-     }
-    ]
-   },
-   {
-    "turn": 7,
-    "phase": "15.0",
-    "why": "Head for Dutch Harbor: the nearest base [15.2].",
-    "actions": [
-     {
-      "type": "rtb_to",
-      "base": "dutch_harbor",
-      "rule": "15.2",
-      "label": "Return to Dutch Harbor (2 weeks)"
-     }
-    ]
-   },
-   {
-    "turn": 8,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.2",
-      "label": "Continue home to Dutch Harbor (arrives this week)"
-     }
-    ]
-   },
-   {
-    "turn": 10,
-    "phase": "base",
-    "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Dutch Harbor.",
-    "actions": [
-     {
-      "type": "sail",
-      "area": "sea_of_japan",
-      "rule": "15.1",
-      "label": "Sail for Sea of Japan (2 weeks out)"
-     }
-    ]
-   },
-   {
-    "turn": 11,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.11",
-      "label": "Continue to Sea of Japan (arrives this week)"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "12.0",
-    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
-    "actions": [
-     {
-      "type": "stay",
-      "label": "Remain on station",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "13.1",
-    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search for contacts",
-      "rule": "13.2"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.11",
-    "why": "Column C: it reaches 10 of the 12 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "C",
-      "label": "Place in column C",
-      "rule": "14.11"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.12",
-    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "m6minus#88",
-      "label": "Reveal a counter in B",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m6minus#82",
-      "label": "Reveal a counter in B",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "m6minus#85",
-      "label": "Reveal a counter in B",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "cl5t#22",
-      "label": "Reveal a counter in C",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#88",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#82",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#85",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m7plus#58",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 3,000 t (hit 70%, sink 42%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#88",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#88",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#88",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#88",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#88",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#88",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 12,
+    "turn": 4,
     "phase": "14.14",
     "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
     "actions": [
@@ -3935,178 +3660,19 @@
     ]
    },
    {
-    "turn": 12,
+    "turn": 4,
     "phase": "14.3",
-    "why": "Re-Attack: 10 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
+    "why": "Withdraw: going again risks too much (sunk 0%, damaged 20%, and the boat is already damaged).",
     "actions": [
      {
-      "type": "reattack",
-      "label": "Conduct a Re-Attack round",
-      "rule": "14.4"
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
      }
     ]
    },
    {
-    "turn": 12,
-    "phase": "14.4",
-    "why": "Stay in column C: no neighbouring column reaches more ships [14.4].",
-    "actions": [
-     {
-      "type": "stay_column",
-      "label": "Stay in column C",
-      "rule": "14.4"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.12",
-    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
-    "actions": [
-     {
-      "type": "reveal",
-      "unit": "cl5t#21",
-      "label": "Reveal a counter in C",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "cl5t#26",
-      "label": "Reveal a counter in D",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "dd2t#42",
-      "label": "Reveal a counter in D",
-      "rule": "14.12"
-     },
-     {
-      "type": "reveal",
-      "unit": "bb36t#13",
-      "label": "Reveal a counter in D",
-      "rule": "14.12"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.13",
-    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
-    "actions": [
-     {
-      "type": "tdc",
-      "unit": "m6minus#82",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m6minus#85",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "m7plus#58",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     },
-     {
-      "type": "tdc",
-      "unit": "bb36t#13",
-      "label": "Place a TDC marker",
-      "rule": "14.13"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 6 on maru 2,000 t (hit 30%, sink 18%).",
-    "actions": [
-     {
-      "type": "target",
-      "unit": "m6minus#85",
-      "label": "Target this ship",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#85",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#85",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#85",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#85",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     },
-     {
-      "type": "points",
-      "unit": "m6minus#85",
-      "delta": 1,
-      "label": "Add an attack point",
-      "rule": "14.14"
-     }
-    ]
-   },
-   {
-    "turn": 12,
-    "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 20%, damaged 41%, sunk 19%.",
-    "actions": [
-     {
-      "type": "fire",
-      "label": "Fire",
-      "rule": "14.15"
-     }
-    ]
-   },
-   {
-    "turn": 13,
-    "phase": "15.0",
-    "why": "Head for Midway Island: the nearest base [15.2].",
-    "actions": [
-     {
-      "type": "rtb_to",
-      "base": "midway",
-      "rule": "15.2",
-      "label": "Return to Midway Island (in port this week)"
-     }
-    ]
-   },
-   {
-    "turn": 14,
-    "phase": "15.0",
-    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
-    "actions": [
-     {
-      "type": "transit_on",
-      "rule": "15.2",
-      "label": "Continue home to Midway Island (arrives this week)"
-     }
-    ]
-   },
-   {
-    "turn": 15,
+    "turn": 5,
     "phase": "15.0",
     "why": "Head for Pearl Harbor: the nearest base, and the best repair yard for a damaged boat [15.2].",
     "actions": [
@@ -4119,7 +3685,7 @@
     ]
    },
    {
-    "turn": 16,
+    "turn": 11,
     "phase": "base",
     "why": "Sail for Sea of Japan: busy water (a search there finds ships 100% of the time) within a short run from Pearl Harbor.",
     "actions": [
@@ -4128,6 +3694,580 @@
       "area": "sea_of_japan",
       "rule": "15.1",
       "label": "Sail for Sea of Japan (2 weeks out)"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.11",
+      "label": "Continue to Sea of Japan (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "12.0",
+    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.11",
+    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.12",
+    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#64",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m7plus#53",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#64",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m7plus#53",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 20,000 t (hit 30%, sink 9%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m7plus#53",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#53",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#53",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#53",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#53",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m7plus#53",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.3",
+    "why": "Re-Attack: 3 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.4",
+    "why": "Stay in column A: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column A",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.13",
+    "why": "Place 2 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#64",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m7plus#53",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on AO 5,000 t (hit 30%, sink 15%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#88",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#88",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#88",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#88",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#88",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#88",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 13,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 70%, damaged 20%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "12.0",
+    "why": "Stay in Sea of Japan: nowhere in reach is busier (contact 100% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 100%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.11",
+    "why": "Column B: it reaches 12 of the 14 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "B",
+      "label": "Place in column B",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.12",
+    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#70",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#28",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#77",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#65",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#70",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#77",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#67",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on AO 5,000 t (hit 20%, sink 10%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#77",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#77",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#77",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#77",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#77",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#77",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 60%, damaged 20%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.3",
+    "why": "Re-Attack: 13 ships still afloat and little chance of losing the boat (sunk 3%), though it may be damaged (27%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.4",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column B",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.12",
+    "why": "Reveal 3 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "h8#4",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#32",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#67",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#70",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#77",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#67",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 6 on maru 2,000 t (hit 10%, sink 6%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#67",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#67",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 14,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 0%, damaged 38%, sunk 32%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 15,
+    "phase": "15.0",
+    "why": "Head for Dutch Harbor: the nearest base [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "dutch_harbor",
+      "rule": "15.2",
+      "label": "Return to Dutch Harbor (2 weeks)"
+     }
+    ]
+   },
+   {
+    "turn": 16,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.2",
+      "label": "Continue home to Dutch Harbor (arrives this week)"
      }
     ]
    },
@@ -4156,33 +4296,21 @@
    "One boat at a time, with its own escort level [24.53-24.54]",
    "The pack's Re-Attack: every boat rolls to join in [24.55]"
   ],
-  "seed": 14,
-  "career": "tang",
-  "start": 6,
+  "seed": 13,
+  "career": "harder",
+  "start": 37,
   "tryAt": null,
   "steps": [
    {
     "turn": 1,
     "phase": "base",
-    "why": "Form a wolfpack: three boats find more, and share the escorts' attention [24.0].",
-    "actions": [
-     {
-      "type": "form_pack",
-      "rule": "24.1",
-      "label": "Form a wolfpack for this patrol: your boat and two more [24.1]"
-     }
-    ]
-   },
-   {
-    "turn": 1,
-    "phase": "base",
-    "why": "Sail for East China Sea, where Richard H. O'Kane went on the real patrol [32.15].",
+    "why": "Sail for Empire Pacific, where Samuel D. Dealey went on the real patrol [32.14].",
     "actions": [
      {
       "type": "sail",
-      "area": "east_china_sea",
+      "area": "empire_pacific",
       "rule": "15.1",
-      "label": "Sail for East China Sea (2 weeks out)"
+      "label": "Sail for Empire Pacific (2 weeks out)"
      }
     ]
    },
@@ -4194,39 +4322,14 @@
      {
       "type": "transit_on",
       "rule": "15.11",
-      "label": "Continue to East China Sea (arrives this week)"
+      "label": "Continue to Empire Pacific (arrives this week)"
      }
     ]
    },
    {
     "turn": 3,
     "phase": "12.0",
-    "why": "Move to Yellow Sea: a search there finds ships 90% of the time, against 70% in East China Sea.",
-    "actions": [
-     {
-      "type": "move",
-      "area": "yellow_sea",
-      "label": "Move to yellow_sea",
-      "rule": "12.0"
-     }
-    ]
-   },
-   {
-    "turn": 3,
-    "phase": "13.1",
-    "why": "Group: contact is likely anyway (90%), and a group pack attacks with every boat [24.31].",
-    "actions": [
-     {
-      "type": "search",
-      "label": "Search as a Group pack: one roll [24.31]",
-      "rule": "24.31"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "12.0",
-    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
+    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
     "actions": [
      {
       "type": "stay",
@@ -4236,60 +4339,60 @@
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "13.1",
-    "why": "Group: contact is likely anyway (90%), and a group pack attacks with every boat [24.31].",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
     "actions": [
      {
       "type": "search",
-      "label": "Search as a Group pack: one roll [24.31]",
-      "rule": "24.31"
+      "label": "Search for contacts",
+      "rule": "13.2"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.11",
-    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place USS Tang (SS-306) in column A",
-      "rule": "24.5"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.11",
-    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
-    "actions": [
-     {
-      "type": "place",
-      "column": "A",
-      "label": "Place USS Lapon in column A",
-      "rule": "24.5"
-     }
-    ]
-   },
-   {
-    "turn": 4,
-    "phase": "14.11",
-    "why": "Column B: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "why": "Column B: it reaches 9 of the 9 counters (its own column and the ones beside it).",
     "actions": [
      {
       "type": "place",
       "column": "B",
-      "label": "Place USS Raton in column B",
-      "rule": "24.5"
+      "label": "Place in column B",
+      "rule": "14.11"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.12",
-    "why": "Reveal 2 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#27",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#27",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Reveal 4 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
     "actions": [
      {
       "type": "reveal",
@@ -4299,42 +4402,59 @@
      },
      {
       "type": "reveal",
-      "unit": "dd1t#41",
+      "unit": "dd2t#26",
       "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#65",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#28",
+      "label": "Reveal a counter in B",
       "rule": "14.12"
      }
     ]
    },
    {
-    "turn": 4,
-    "phase": "14.12",
-    "why": "Radar: turn the DD 1,000 t back face down. A face-down escort adds no ASW (0.5) to your targets' defence or to the counterattack; reveal another counter instead.",
-    "actions": [
-     {
-      "type": "unflip",
-      "unit": "dd1t#41",
-      "rule": "14.12",
-      "label": "Radar: turn it back face down (reveal another instead)"
-     }
-    ]
-   },
-   {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.13",
-    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
     "actions": [
      {
       "type": "tdc",
+      "unit": "dd2t#27",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
       "unit": "m6minus#62",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m7plus#55",
       "label": "Place a TDC marker",
       "rule": "14.13"
      }
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Aim. The captain puts 7 on maru 1,000 t (hit 50%, sink 40%).",
+    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 60%, sink 42%).",
     "actions": [
      {
       "type": "target",
@@ -4387,9 +4507,170 @@
     ]
    },
    {
-    "turn": 4,
+    "turn": 3,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.3",
+    "why": "Re-Attack: 7 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
+    "actions": [
+     {
+      "type": "reattack",
+      "label": "Conduct a Re-Attack round",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.4",
+    "why": "Stay in column B: no neighbouring column reaches more ships [14.4].",
+    "actions": [
+     {
+      "type": "stay_column",
+      "label": "Stay in column B",
+      "rule": "14.4"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "dd2t#27",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#27",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.12",
+    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "h8#4",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "dd2t#27",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#62",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m7plus#55",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 20%, sink 14%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#65",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#65",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 30%, damaged 41%, sunk 9%.",
     "actions": [
      {
       "type": "fire",
@@ -4400,47 +4681,172 @@
    },
    {
     "turn": 4,
-    "phase": "14.14",
-    "why": "Aim. The captain puts 7 on a face-down ship (hit 50%).",
+    "phase": "12.0",
+    "why": "Stay in Empire Pacific: nowhere in reach is busier (contact 80% here).",
     "actions": [
      {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "13.1",
+    "why": "Search: a sub earns its keep by finding convoys. Contact chance here 80%.",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search for contacts",
+      "rule": "13.2"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.11",
+    "why": "Column A: it reaches 5 of the 5 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place in column A",
+      "rule": "14.11"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.12",
+    "why": "Reveal 3 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "m6minus#65",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#62",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "de1t#45",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.12",
+    "why": "Radar: turn the DE 1,000 t back face down. A face-down escort adds no ASW (2) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "de1t#45",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.12",
+    "why": "Reveal 1 counter. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "diligent#49",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.13",
+    "why": "Place 4 firing solutions. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#65",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#62",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "de1t#45",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     },
+     {
+      "type": "tdc",
+      "unit": "m6minus#75",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 7 on maru 2,000 t (hit 30%, sink 21%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#65",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
      },
      {
       "type": "points",
-      "unit": "dd1t#41",
+      "unit": "m6minus#65",
       "delta": 1,
       "label": "Add an attack point",
       "rule": "14.14"
@@ -4450,7 +4856,7 @@
    {
     "turn": 4,
     "phase": "14.14",
-    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 100%, damaged 0%, sunk 0%.",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 50%, damaged 27%, sunk 3%.",
     "actions": [
      {
       "type": "fire",
@@ -4462,7 +4868,348 @@
    {
     "turn": 4,
     "phase": "14.3",
-    "why": "Re-Attack: 1 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (0%). The TDC markers improve by one.",
+    "why": "Withdraw: going again risks too much (sunk 23%, damaged 27%, and the boat is already damaged).",
+    "actions": [
+     {
+      "type": "withdraw",
+      "label": "Withdraw from combat",
+      "rule": "14.3"
+     }
+    ]
+   },
+   {
+    "turn": 5,
+    "phase": "15.0",
+    "why": "Head for Midway Island: the nearest base [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "midway",
+      "rule": "15.2",
+      "label": "Return to Midway Island (in port this week)"
+     }
+    ]
+   },
+   {
+    "turn": 6,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.2",
+      "label": "Continue home to Midway Island (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 7,
+    "phase": "15.0",
+    "why": "Head for Pearl Harbor: the nearest base, and the best repair yard for a damaged boat [15.2].",
+    "actions": [
+     {
+      "type": "rtb_to",
+      "base": "pearl",
+      "rule": "15.2",
+      "label": "Return to Pearl Harbor (in port this week)"
+     }
+    ]
+   },
+   {
+    "turn": 9,
+    "phase": "base",
+    "why": "Form a wolfpack: three boats find more, and share the escorts' attention [24.0].",
+    "actions": [
+     {
+      "type": "form_pack",
+      "rule": "24.1",
+      "label": "Form a wolfpack for this patrol: your boat and two more [24.1]"
+     }
+    ]
+   },
+   {
+    "turn": 9,
+    "phase": "base",
+    "why": "Sail for Yellow Sea: busy water (a search there finds ships 90% of the time) within a short run from Pearl Harbor.",
+    "actions": [
+     {
+      "type": "sail",
+      "area": "yellow_sea",
+      "rule": "15.1",
+      "label": "Sail for Yellow Sea (3 weeks out)"
+     }
+    ]
+   },
+   {
+    "turn": 10,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.11",
+      "label": "Continue to Yellow Sea"
+     }
+    ]
+   },
+   {
+    "turn": 11,
+    "phase": "15.0",
+    "why": "Keep going at full Speed: every week in transit is a week not hunting [15.0].",
+    "actions": [
+     {
+      "type": "transit_on",
+      "rule": "15.11",
+      "label": "Continue to Yellow Sea (arrives this week)"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "12.0",
+    "why": "Stay in Yellow Sea: nowhere in reach is busier (contact 90% here).",
+    "actions": [
+     {
+      "type": "stay",
+      "label": "Remain on station",
+      "rule": "12.0"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "13.1",
+    "why": "Group: contact is likely anyway (90%), and a group pack attacks with every boat [24.31].",
+    "actions": [
+     {
+      "type": "search",
+      "label": "Search as a Group pack: one roll [24.31]",
+      "rule": "24.31"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.11",
+    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place USS Harder (SS-257) in column A",
+      "rule": "24.5"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.11",
+    "why": "Column A: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "A",
+      "label": "Place USS Tinosa in column A",
+      "rule": "24.5"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.11",
+    "why": "Column B: it reaches 3 of the 3 counters (its own column and the ones beside it).",
+    "actions": [
+     {
+      "type": "place",
+      "column": "B",
+      "label": "Place USS Cisco in column B",
+      "rule": "24.5"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.12",
+    "why": "Reveal 3 counters. Tactical 4 allows 4 this round. Seeing the ships shows what is worth a torpedo, though each escort revealed adds its ASW.",
+    "actions": [
+     {
+      "type": "reveal",
+      "unit": "h6#5",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "m6minus#71",
+      "label": "Reveal a counter in A",
+      "rule": "14.12"
+     },
+     {
+      "type": "reveal",
+      "unit": "dd2t#29",
+      "label": "Reveal a counter in B",
+      "rule": "14.12"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.12",
+    "why": "Radar: turn the DD 2,000 t back face down. A face-down escort adds no ASW (3) to your targets' defence or to the counterattack; reveal another counter instead.",
+    "actions": [
+     {
+      "type": "unflip",
+      "unit": "dd2t#29",
+      "rule": "14.12",
+      "label": "Radar: turn it back face down (reveal another instead)"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.13",
+    "why": "Place 1 firing solution. The captain prefers cargo to escorts. The markers are face down: good or bad shows when they turn over.",
+    "actions": [
+     {
+      "type": "tdc",
+      "unit": "m6minus#71",
+      "label": "Place a TDC marker",
+      "rule": "14.13"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 7 on maru 3,000 t (hit 30%, sink 21%).",
+    "actions": [
+     {
+      "type": "target",
+      "unit": "m6minus#71",
+      "label": "Target this ship",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "m6minus#71",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.14",
+    "why": "Aim. The captain puts 7 on a face-down ship (hit 60%).",
+    "actions": [
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     },
+     {
+      "type": "points",
+      "unit": "dd2t#29",
+      "delta": 1,
+      "label": "Add an attack point",
+      "rule": "14.14"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.14",
+    "why": "Fire. Each attack rolls against the need shown; a hit rolls again on the Attack Results Table. Then the escorts answer: no damage 80%, damaged 10%, sunk 0%.",
+    "actions": [
+     {
+      "type": "fire",
+      "label": "Fire",
+      "rule": "14.15"
+     }
+    ]
+   },
+   {
+    "turn": 12,
+    "phase": "14.3",
+    "why": "Re-Attack: 1 ships still afloat and little chance of losing the boat (sunk 0%), though it may be damaged (20%). The TDC markers improve by one.",
     "actions": [
      {
       "type": "reattack",
@@ -4609,7 +5356,7 @@
   "types": [
    "fire"
   ],
-  "seed": 5003,
+  "seed": 5018,
   "prefix": [
    {
     "type": "move",
@@ -4624,32 +5371,32 @@
    },
    {
     "type": "place",
-    "column": "B",
-    "label": "Place in column B",
+    "column": "C",
+    "label": "Place in column C",
     "rule": "14.11"
    },
    {
     "type": "reveal",
-    "unit": "m6minus#70",
-    "label": "Reveal a counter in A",
+    "unit": "m6minus#80",
+    "label": "Reveal a counter in B",
     "rule": "14.12"
    },
    {
     "type": "reveal",
-    "unit": "m7plus#53",
-    "label": "Reveal a counter in A",
+    "unit": "izumo#17",
+    "label": "Reveal a counter in B",
     "rule": "14.12"
    },
    {
     "type": "reveal",
-    "unit": "m6minus#76",
-    "label": "Reveal a counter in A",
+    "unit": "m7plus#57",
+    "label": "Reveal a counter in C",
     "rule": "14.12"
    },
    {
     "type": "reveal",
-    "unit": "m6minus#77",
-    "label": "Reveal a counter in A",
+    "unit": "bb32t#10",
+    "label": "Reveal a counter in C",
     "rule": "14.12"
    },
    {
@@ -4659,25 +5406,116 @@
    },
    {
     "type": "tdc",
-    "unit": "m6minus#70",
+    "unit": "m6minus#80",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "m7plus#53",
+    "unit": "izumo#17",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "m6minus#76",
+    "unit": "m7plus#57",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "m6minus#77",
+    "unit": "bb32t#10",
+    "label": "Place a TDC marker",
+    "rule": "14.13"
+   },
+   {
+    "type": "target",
+    "unit": "m7plus#57",
+    "label": "Target this ship",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m7plus#57",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m7plus#57",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m7plus#57",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m7plus#57",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m7plus#57",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "fire",
+    "label": "Fire",
+    "rule": "14.15"
+   },
+   {
+    "type": "reattack",
+    "label": "Conduct a Re-Attack round",
+    "rule": "14.4"
+   },
+   {
+    "type": "stay_column",
+    "label": "Stay in column C",
+    "rule": "14.4"
+   },
+   {
+    "type": "reveal",
+    "unit": "m6minus#96",
+    "label": "Reveal a counter in D",
+    "rule": "14.12"
+   },
+   {
+    "type": "done_reveal",
+    "label": "Proceed to TDC placement",
+    "rule": "14.13"
+   },
+   {
+    "type": "tdc",
+    "unit": "m6minus#80",
+    "label": "Place a TDC marker",
+    "rule": "14.13"
+   },
+   {
+    "type": "tdc",
+    "unit": "izumo#17",
+    "label": "Place a TDC marker",
+    "rule": "14.13"
+   },
+   {
+    "type": "tdc",
+    "unit": "m7plus#57",
+    "label": "Place a TDC marker",
+    "rule": "14.13"
+   },
+   {
+    "type": "tdc",
+    "unit": "bb32t#10",
     "label": "Place a TDC marker",
     "rule": "14.13"
    }
@@ -4685,11 +5523,11 @@
   "captain": {
    "action": {
     "type": "target",
-    "unit": "m6minus#77",
+    "unit": "m7plus#57",
     "label": "Target this ship",
     "rule": "14.14"
    },
-   "why": "Fire: 6 on maru 3,000 t (hit 60%, sink 36%)."
+   "why": "Fire: 6 on AF 9,000 t (hit 60%, sink 30%)."
   }
  },
  {
@@ -4701,7 +5539,7 @@
    "reattack",
    "withdraw"
   ],
-  "seed": 5004,
+  "seed": 5005,
   "prefix": [
    {
     "type": "move",
@@ -4722,27 +5560,21 @@
    },
    {
     "type": "reveal",
-    "unit": "m6minus#69",
+    "unit": "m6minus#65",
     "label": "Reveal a counter in A",
     "rule": "14.12"
    },
    {
     "type": "reveal",
-    "unit": "m6minus#78",
+    "unit": "m6minus#77",
     "label": "Reveal a counter in A",
     "rule": "14.12"
    },
    {
     "type": "reveal",
-    "unit": "dd1t#47",
+    "unit": "m6minus#70",
     "label": "Reveal a counter in A",
     "rule": "14.12"
-   },
-   {
-    "type": "unflip",
-    "unit": "dd1t#47",
-    "rule": "14.12",
-    "label": "Radar: turn it back face down (reveal another instead)"
    },
    {
     "type": "reveal",
@@ -4751,26 +5583,25 @@
     "rule": "14.12"
    },
    {
-    "type": "reveal",
-    "unit": "m6minus#80",
-    "label": "Reveal a counter in B",
-    "rule": "14.12"
+    "type": "done_reveal",
+    "label": "Proceed to TDC placement",
+    "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "m6minus#69",
+    "unit": "m6minus#65",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "m6minus#78",
+    "unit": "m6minus#77",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "dd1t#47",
+    "unit": "m6minus#70",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
@@ -4787,35 +5618,36 @@
     "rule": "14.14"
    },
    {
-    "type": "target",
-    "unit": "m6minus#69",
-    "label": "Target this ship",
-    "rule": "14.14"
-   },
-   {
     "type": "points",
-    "unit": "m6minus#69",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#69",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#69",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#69",
+    "unit": "m6minus#64",
+    "delta": 1,
+    "label": "Add an attack point",
+    "rule": "14.14"
+   },
+   {
+    "type": "points",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
@@ -4837,31 +5669,49 @@
    },
    {
     "type": "reveal",
-    "unit": "dd1t#47",
+    "unit": "h6#5",
     "label": "Reveal a counter in A",
     "rule": "14.12"
    },
    {
+    "type": "reveal",
+    "unit": "dd2t#30",
+    "label": "Reveal a counter in B",
+    "rule": "14.12"
+   },
+   {
     "type": "unflip",
-    "unit": "dd1t#47",
+    "unit": "dd2t#30",
     "rule": "14.12",
     "label": "Radar: turn it back face down (reveal another instead)"
    },
    {
     "type": "reveal",
-    "unit": "dd2t#32",
+    "unit": "dd1t#49",
     "label": "Reveal a counter in B",
     "rule": "14.12"
    },
    {
+    "type": "reveal",
+    "unit": "dd2t#40",
+    "label": "Reveal a counter in C",
+    "rule": "14.12"
+   },
+   {
     "type": "tdc",
-    "unit": "m6minus#78",
+    "unit": "m6minus#65",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
    {
     "type": "tdc",
-    "unit": "dd1t#47",
+    "unit": "m6minus#77",
+    "label": "Place a TDC marker",
+    "rule": "14.13"
+   },
+   {
+    "type": "tdc",
+    "unit": "m6minus#70",
     "label": "Place a TDC marker",
     "rule": "14.13"
    },
@@ -4872,48 +5722,42 @@
     "rule": "14.13"
    },
    {
-    "type": "tdc",
-    "unit": "m6minus#80",
-    "label": "Place a TDC marker",
-    "rule": "14.13"
-   },
-   {
     "type": "target",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "label": "Target this ship",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
    },
    {
     "type": "points",
-    "unit": "m6minus#80",
+    "unit": "m6minus#64",
     "delta": 1,
     "label": "Add an attack point",
     "rule": "14.14"
@@ -4930,7 +5774,7 @@
     "label": "Withdraw from combat",
     "rule": "14.3"
    },
-   "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%, and the boat is already damaged)."
+   "why": "Withdraw: going again risks too much (sunk 13%, damaged 27%)."
   }
  }
 ];

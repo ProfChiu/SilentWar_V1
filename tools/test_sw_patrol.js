@@ -152,7 +152,7 @@ t.ok(JSON.stringify(playAll(7).log) !== JSON.stringify(playAll(11).log),
 /* ---- several turns in a row ---- */
 var camp = P.create(setup());
 var turns = 0;
-var cd = dice(99);
+var cd = dice(101);   // a seed whose patrol stays out (99 went home on turn 1 after the [3.11] box-counter fix)
 while (!camp.done && turns < 12) {
   if (camp.phase === '16.0') { P.apply(camp, { type: 'end_turn' }, cd); turns += 1; continue; }
   var o = P.legalActions(camp);

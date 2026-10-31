@@ -150,13 +150,27 @@
     { id: 'm6minus', label: 'M 6t or less', total: 35, mix: { W1: [16, 7, 6, 6, 0], W2: [16, 10, 6, 3, 0], W3: [10, 8, 6, 4, 7], W4: [10, 8, 7, 1, 9], Y32: [16, 10, 7, 2, 0] } }
   ];
 
-  var PERIOD_TOTALS = { W1: [22, 18, 21, 35], W2: [23, 24, 25, 26],
+  /* [3.11] Copies of each counter in the box, for the rows that mix counter
+   * types (every other row is one type, its copies the row's total). The
+   * rulebook has no counter manifest: counted from the Vassal module's
+   * Campaign 1&2 start, which holds five prebuilt War Mix sets (one per chart
+   * column), divided by five. Each row sums to the chart's total. */
+  var BOX = {
+    'cv15t40': 1, 'cv15t50': 1,
+    'dd2t61': 6, 'dd2t62': 3, 'dd2t63': 1, 'dd2t71': 6, 'dd2t72': 3, 'dd2t73': 1,
+    'm8t30': 1, 'm10t30': 2, 'm15t30': 1, 'm20t40': 1, 'ao8t30': 2, 'ao10t30': 1, 'ao15t40': 1, 'af9t30': 1,
+    'm1t10': 2, 'm1t20': 9, 'm2t10': 2, 'm2t20': 3, 'm3t10': 2, 'm3t20': 7, 'm3t30': 1,
+    'm5t10': 1, 'm5t20': 4, 'm5t30': 1, 'ao5t20': 2, 'af5t30': 1
+  };
+
+  var PERIOD_TOTALS ={ W1: [22, 18, 21, 35], W2: [23, 24, 25, 26],
                         W3: [20, 25, 24, 21], W4: [18, 22, 22, 17],
                         Y32: [21, 18, 21, 20] };
 
   root.SWShips = {
     pieces: PIECES,
     warMix: WAR_MIX,
+    box: BOX,
     /* Printed on the chart; the tests re-derive these from `warMix` so a typo
      * in either one shows up as a mismatch. */
     printedCupTotals: PERIOD_TOTALS,

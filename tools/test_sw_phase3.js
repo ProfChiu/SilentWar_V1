@@ -202,6 +202,31 @@ S.warMix.forEach(function (r) {
       '[3.1] ' + r.id + '/' + p + ' distributes exactly its ' + r.total + ' piece(s)');
   });
 });
+/* [3.11] The cups hold the box's own counters: a row of several counter types
+ * deals its copies without replacement, never more of one type than the box has. */
+var Cups = require('../apps/game/rules/sw_cups.js').SWCups;
+var Dice = require('../apps/game/rules/sw_dice.js').SWDice;
+S.warMix.forEach(function (r) {
+  var ids = Cups.piecesForRow(r.id);
+  if (ids.length < 2) return;
+  t.eq(ids.reduce(function (n, id) { return n + (S.box[id] || 0); }, 0), r.total,
+    '[3.11] ' + r.id + ': the box copies sum to the chart total ' + r.total);
+});
+t.eq(S.box['dd2t63'] + S.box['dd2t73'], 2, 'the box has two ASW-3 DD 2t (Vassal count)');
+var overBox = 0, w1Exact = true;
+['W1', 'W2', 'W3', 'W4', 'Y32'].forEach(function (p) {
+  for (var seed = 1; seed <= 40; seed++) {
+    var cups = Cups.build(p, Dice.seeded(seed)), got = {};
+    ['A', 'B', 'C', 'D'].forEach(function (k) { cups[k].forEach(function (u) { got[u.piece] = (got[u.piece] || 0) + 1; }); });
+    Object.keys(S.box).forEach(function (id) {
+      if ((got[id] || 0) > S.box[id]) overBox++;
+      if (p === 'W1' && (got[id] || 0) !== S.box[id]) w1Exact = false;
+    });
+  }
+});
+t.eq(overBox, 0, '[3.11] no build ever deals more copies of a counter than the box holds (200 builds)');
+t.ok(w1Exact, '[3.11] War Period 1 uses every mixed-row counter, so its cups hold exactly the box\'s copies');
+
 /* RULEBOOK FIXTURE [3.12]: nine pieces carry printed Entry Dates. */
 t.eq(S.datedPieceCount(), 9, '[3.12] nine pieces have printed entry dates');
 

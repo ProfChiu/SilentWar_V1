@@ -1,13 +1,13 @@
 [
  {
   "seed": 1000,
-  "outcome": "lost",
-  "turns": 2,
+  "outcome": "returned",
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 24,
-  "draws": 211,
-  "hash": "b782e15d"
+  "rolls": 13,
+  "draws": 161,
+  "hash": "fee609e0"
  },
  {
   "seed": 1001,
@@ -15,9 +15,9 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 159,
-  "hash": "0cd652d2"
+  "rolls": 20,
+  "draws": 148,
+  "hash": "e65c6aa3"
  },
  {
   "seed": 1002,
@@ -26,8 +26,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 12,
-  "draws": 159,
-  "hash": "f3909abe"
+  "draws": 157,
+  "hash": "2ce47da5"
  },
  {
   "seed": 1003,
@@ -35,9 +35,9 @@
   "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 13,
-  "draws": 154,
-  "hash": "58237ace"
+  "rolls": 12,
+  "draws": 134,
+  "hash": "40ff890d"
  },
  {
   "seed": 1004,
@@ -46,28 +46,28 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 8,
-  "draws": 142,
-  "hash": "b05dd33c"
+  "draws": 131,
+  "hash": "d69a147b"
  },
  {
   "seed": 1005,
-  "outcome": "lost",
-  "turns": 1,
+  "outcome": "returned",
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 9,
-  "draws": 153,
-  "hash": "78ef1864"
+  "rolls": 12,
+  "draws": 172,
+  "hash": "e74627df"
  },
  {
   "seed": 1006,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 8,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 196,
-  "hash": "ba77ab94"
+  "rolls": 38,
+  "draws": 258,
+  "hash": "32bbba3e"
  },
  {
   "seed": 1007,
@@ -76,8 +76,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 8,
-  "draws": 160,
-  "hash": "7e634b87"
+  "draws": 156,
+  "hash": "b6911153"
  },
  {
   "seed": 1008,
@@ -95,19 +95,19 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 173,
-  "hash": "996e43e0"
+  "rolls": 9,
+  "draws": 152,
+  "hash": "1980d1f8"
  },
  {
   "seed": 1010,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 156,
-  "hash": "2d976717"
+  "rolls": 8,
+  "draws": 141,
+  "hash": "c6b8ae42"
  },
  {
   "seed": 1011,
@@ -126,8 +126,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 150,
-  "hash": "7c60022f"
+  "draws": 148,
+  "hash": "f01b5bd6"
  },
  {
   "seed": 1013,
@@ -152,12 +152,12 @@
  {
   "seed": 1015,
   "outcome": "returned",
-  "turns": 9,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 35,
-  "draws": 252,
-  "hash": "c598e5c4"
+  "rolls": 8,
+  "draws": 132,
+  "hash": "1a17feb7"
  },
  {
   "seed": 1016,
@@ -166,28 +166,28 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 8,
-  "draws": 170,
-  "hash": "53e340b1"
+  "draws": 167,
+  "hash": "49f93e71"
  },
  {
   "seed": 1017,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 1,
-  "tonnageSunk": 3,
-  "rolls": 26,
-  "draws": 196,
-  "hash": "bd95d10a"
+  "turns": 5,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 21,
+  "draws": 177,
+  "hash": "1769e77f"
  },
  {
   "seed": 1018,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 174,
-  "hash": "03ef4fa7"
+  "rolls": 13,
+  "draws": 184,
+  "hash": "8a15fbff"
  },
  {
   "seed": 1019,
@@ -205,29 +205,29 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 15,
-  "draws": 190,
-  "hash": "1153d7e4"
+  "rolls": 21,
+  "draws": 198,
+  "hash": "7680475b"
  },
  {
   "seed": 1021,
   "outcome": "returned",
   "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 262,
-  "hash": "5563420a"
+  "shipsSunk": 2,
+  "tonnageSunk": 4,
+  "rolls": 17,
+  "draws": 214,
+  "hash": "267d5736"
  },
  {
   "seed": 1022,
-  "outcome": "lost",
-  "turns": 1,
+  "outcome": "returned",
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 169,
-  "hash": "f773c38c"
+  "rolls": 16,
+  "draws": 168,
+  "hash": "06d91d11"
  },
  {
   "seed": 1023,
@@ -235,29 +235,29 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 6,
-  "draws": 144,
-  "hash": "8856e1c4"
+  "rolls": 9,
+  "draws": 141,
+  "hash": "b6dd58c0"
  },
  {
   "seed": 1024,
   "outcome": "returned",
   "turns": 4,
-  "shipsSunk": 2,
-  "tonnageSunk": 8,
-  "rolls": 30,
-  "draws": 196,
-  "hash": "2d25b5c4"
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 18,
+  "draws": 170,
+  "hash": "b7ad8bc0"
  },
  {
   "seed": 1025,
   "outcome": "returned",
-  "turns": 2,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 179,
-  "hash": "29fbedf5"
+  "rolls": 20,
+  "draws": 216,
+  "hash": "6c3ea70b"
  },
  {
   "seed": 1026,
@@ -272,12 +272,12 @@
  {
   "seed": 1027,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 6,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 167,
-  "hash": "a0a38bc8"
+  "rolls": 18,
+  "draws": 199,
+  "hash": "01954fb7"
  },
  {
   "seed": 1028,
@@ -292,12 +292,12 @@
  {
   "seed": 1029,
   "outcome": "returned",
-  "turns": 2,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 142,
-  "hash": "8cd7fb95"
+  "turns": 7,
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 42,
+  "draws": 275,
+  "hash": "180d363b"
  },
  {
   "seed": 1030,
@@ -306,78 +306,78 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
-  "draws": 135,
-  "hash": "75da5706"
+  "draws": 126,
+  "hash": "d8f23240"
  },
  {
   "seed": 1031,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 255,
-  "hash": "e9a04d25"
+  "rolls": 8,
+  "draws": 164,
+  "hash": "3b501e79"
  },
  {
   "seed": 1032,
   "outcome": "returned",
-  "turns": 2,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 183,
-  "hash": "256978ba"
+  "turns": 5,
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 21,
+  "draws": 184,
+  "hash": "f21258e3"
  },
  {
   "seed": 1033,
   "outcome": "returned",
-  "turns": 8,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 30,
-  "draws": 232,
-  "hash": "1681fd01"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 6,
+  "draws": 147,
+  "hash": "d3171e3a"
  },
  {
   "seed": 1034,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 18,
-  "draws": 203,
-  "hash": "61c6f6e5"
+  "rolls": 10,
+  "draws": 165,
+  "hash": "7fb72a9f"
  },
  {
   "seed": 1035,
-  "outcome": "lost",
-  "turns": 1,
-  "shipsSunk": 1,
-  "tonnageSunk": 3,
-  "rolls": 10,
-  "draws": 155,
-  "hash": "09f26f43"
+  "outcome": "returned",
+  "turns": 4,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 14,
+  "draws": 171,
+  "hash": "4dbbc7c7"
  },
  {
   "seed": 1036,
-  "outcome": "returned",
-  "turns": 3,
+  "outcome": "lost",
+  "turns": 1,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 11,
-  "draws": 180,
-  "hash": "b16f8a2f"
+  "draws": 170,
+  "hash": "8abbdeb5"
  },
  {
   "seed": 1037,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 9,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 158,
-  "hash": "0125c0f4"
+  "rolls": 39,
+  "draws": 267,
+  "hash": "dcac076d"
  },
  {
   "seed": 1038,
@@ -395,79 +395,79 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 162,
-  "hash": "fa1f58c8"
+  "rolls": 14,
+  "draws": 158,
+  "hash": "39565825"
  },
  {
   "seed": 1040,
   "outcome": "returned",
-  "turns": 7,
-  "shipsSunk": 1,
-  "tonnageSunk": 3,
-  "rolls": 44,
-  "draws": 301,
-  "hash": "bc7ab878"
- },
- {
-  "seed": 1041,
-  "outcome": "returned",
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 145,
-  "hash": "2d8b58bd"
+  "rolls": 20,
+  "draws": 161,
+  "hash": "9eac36bd"
  },
  {
-  "seed": 1042,
+  "seed": 1041,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 5,
-  "draws": 147,
-  "hash": "1dad29aa"
+  "draws": 122,
+  "hash": "efe0f1dd"
+ },
+ {
+  "seed": 1042,
+  "outcome": "returned",
+  "turns": 5,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 8,
+  "draws": 136,
+  "hash": "05fbe589"
  },
  {
   "seed": 1043,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 6,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 164,
-  "hash": "72ac79d2"
+  "rolls": 23,
+  "draws": 233,
+  "hash": "b8a2d179"
  },
  {
   "seed": 1044,
+  "outcome": "returned",
+  "turns": 7,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 9,
+  "draws": 118,
+  "hash": "3f75c244"
+ },
+ {
+  "seed": 1045,
+  "outcome": "returned",
+  "turns": 10,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 68,
+  "draws": 302,
+  "hash": "da1b6de5"
+ },
+ {
+  "seed": 1046,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 5,
   "draws": 126,
-  "hash": "ee44aa4b"
- },
- {
-  "seed": 1045,
-  "outcome": "lost",
-  "turns": 1,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 144,
-  "hash": "3fc191af"
- },
- {
-  "seed": 1046,
-  "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 182,
-  "hash": "a96fff22"
+  "hash": "d15bc5a0"
  },
  {
   "seed": 1047,
@@ -477,187 +477,187 @@
   "tonnageSunk": 0,
   "rolls": 7,
   "draws": 157,
-  "hash": "1f772b1c"
+  "hash": "b7459f83"
  },
  {
   "seed": 1048,
-  "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 142,
-  "hash": "58556db2"
+  "outcome": "lost",
+  "turns": 4,
+  "shipsSunk": 1,
+  "tonnageSunk": 3,
+  "rolls": 37,
+  "draws": 230,
+  "hash": "de2507c8"
  },
  {
   "seed": 1049,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 26,
-  "draws": 225,
-  "hash": "9c0070f2"
+  "rolls": 25,
+  "draws": 206,
+  "hash": "2dccfbd1"
  },
  {
   "seed": 1050,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 23,
-  "draws": 232,
-  "hash": "48e45257"
+  "rolls": 19,
+  "draws": 213,
+  "hash": "a83ae4b5"
  },
  {
   "seed": 1051,
+  "outcome": "lost",
+  "turns": 2,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 19,
+  "draws": 197,
+  "hash": "bb2dc5a4"
+ },
+ {
+  "seed": 1052,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
-  "draws": 144,
-  "hash": "b0c28293"
- },
- {
-  "seed": 1052,
-  "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 13,
-  "draws": 164,
-  "hash": "e6a97a16"
+  "draws": 156,
+  "hash": "f170778e"
  },
  {
   "seed": 1053,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 9,
-  "draws": 148,
-  "hash": "088c5c2a"
+  "rolls": 31,
+  "draws": 200,
+  "hash": "e49a30c5"
  },
  {
   "seed": 1054,
-  "outcome": "lost",
-  "turns": 3,
+  "outcome": "returned",
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 25,
-  "draws": 231,
-  "hash": "1247134c"
+  "rolls": 15,
+  "draws": 194,
+  "hash": "d24fac71"
  },
  {
   "seed": 1055,
   "outcome": "returned",
   "turns": 5,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 9,
-  "draws": 141,
-  "hash": "e8c38ae2"
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 10,
+  "draws": 140,
+  "hash": "5a1f00dc"
  },
  {
   "seed": 1056,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 20,
-  "draws": 197,
-  "hash": "1fb9edc7"
+  "rolls": 12,
+  "draws": 162,
+  "hash": "307355c3"
  },
  {
   "seed": 1057,
-  "outcome": "returned",
-  "turns": 2,
+  "outcome": "lost",
+  "turns": 1,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 156,
-  "hash": "5ea0f51b"
+  "rolls": 5,
+  "draws": 136,
+  "hash": "5f55d75c"
  },
  {
   "seed": 1058,
   "outcome": "returned",
   "turns": 3,
+  "shipsSunk": 1,
+  "tonnageSunk": 5,
+  "rolls": 11,
+  "draws": 150,
+  "hash": "c8e07bf6"
+ },
+ {
+  "seed": 1059,
+  "outcome": "returned",
+  "turns": 2,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 5,
+  "draws": 123,
+  "hash": "ac77200d"
+ },
+ {
+  "seed": 1060,
+  "outcome": "returned",
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
   "draws": 156,
-  "hash": "af2eb342"
+  "hash": "6dac6a23"
  },
  {
-  "seed": 1059,
+  "seed": 1061,
+  "outcome": "returned",
+  "turns": 4,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 17,
+  "draws": 209,
+  "hash": "cf37a5bb"
+ },
+ {
+  "seed": 1062,
+  "outcome": "returned",
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 9,
+  "draws": 154,
+  "hash": "697cec79"
+ },
+ {
+  "seed": 1063,
+  "outcome": "lost",
+  "turns": 2,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 15,
+  "draws": 175,
+  "hash": "34ec7748"
+ },
+ {
+  "seed": 1064,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 13,
-  "draws": 152,
-  "hash": "9d86ba0c"
- },
- {
-  "seed": 1060,
-  "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 20,
-  "draws": 195,
-  "hash": "738e01f7"
- },
- {
-  "seed": 1061,
-  "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 7,
-  "draws": 175,
-  "hash": "330d32dd"
- },
- {
-  "seed": 1062,
-  "outcome": "lost",
-  "turns": 2,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 12,
-  "draws": 186,
-  "hash": "e039f379"
- },
- {
-  "seed": 1063,
-  "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 27,
-  "draws": 219,
-  "hash": "0bce26c5"
- },
- {
-  "seed": 1064,
-  "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 37,
-  "draws": 273,
-  "hash": "decd7c87"
+  "draws": 168,
+  "hash": "5eb52b8b"
  },
  {
   "seed": 1065,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 28,
-  "draws": 212,
-  "hash": "7f468b36"
+  "rolls": 8,
+  "draws": 135,
+  "hash": "fc77e33d"
  },
  {
   "seed": 1066,
@@ -672,12 +672,12 @@
  {
   "seed": 1067,
   "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 9,
-  "draws": 168,
-  "hash": "8f45c126"
+  "turns": 6,
+  "shipsSunk": 1,
+  "tonnageSunk": 3,
+  "rolls": 20,
+  "draws": 205,
+  "hash": "7cfff179"
  },
  {
   "seed": 1068,
@@ -685,19 +685,19 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 168,
-  "hash": "1701b22c"
+  "rolls": 10,
+  "draws": 151,
+  "hash": "f6738bb2"
  },
  {
   "seed": 1069,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 19,
-  "draws": 225,
-  "hash": "fb83e70e"
+  "rolls": 6,
+  "draws": 151,
+  "hash": "348dc7ef"
  },
  {
   "seed": 1070,
@@ -705,19 +705,19 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 177,
-  "hash": "c18c9e2c"
+  "rolls": 13,
+  "draws": 161,
+  "hash": "903b5e49"
  },
  {
   "seed": 1071,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 257,
-  "hash": "622161b7"
+  "rolls": 7,
+  "draws": 159,
+  "hash": "fbbdb2d1"
  },
  {
   "seed": 1072,
@@ -732,52 +732,52 @@
  {
   "seed": 1073,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 1,
-  "tonnageSunk": 20,
-  "rolls": 7,
-  "draws": 127,
-  "hash": "e2100636"
+  "turns": 5,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 8,
+  "draws": 132,
+  "hash": "847c61a3"
  },
  {
   "seed": 1074,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 1,
-  "tonnageSunk": 3,
-  "rolls": 16,
-  "draws": 173,
-  "hash": "c714fdb3"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 7,
+  "draws": 136,
+  "hash": "7531cbd1"
  },
  {
   "seed": 1075,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 23,
-  "draws": 208,
-  "hash": "c88adc5c"
+  "turns": 6,
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 22,
+  "draws": 214,
+  "hash": "efb2f8ef"
  },
  {
   "seed": 1076,
-  "outcome": "returned",
-  "turns": 3,
+  "outcome": "lost",
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 138,
-  "hash": "b8567ecd"
+  "rolls": 17,
+  "draws": 156,
+  "hash": "2e290f5d"
  },
  {
   "seed": 1077,
   "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 3,
-  "tonnageSunk": 11,
-  "rolls": 32,
-  "draws": 232,
-  "hash": "ec8b8c78"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 14,
+  "draws": 171,
+  "hash": "74d7956d"
  },
  {
   "seed": 1078,
@@ -785,9 +785,9 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 161,
-  "hash": "69453adb"
+  "rolls": 13,
+  "draws": 180,
+  "hash": "b74574e7"
  },
  {
   "seed": 1079,
@@ -795,19 +795,19 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 162,
-  "hash": "ad201070"
+  "rolls": 9,
+  "draws": 143,
+  "hash": "5be9f8ee"
  },
  {
   "seed": 1080,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 18,
-  "draws": 229,
-  "hash": "bd825276"
+  "rolls": 10,
+  "draws": 156,
+  "hash": "646bfeab"
  },
  {
   "seed": 1081,
@@ -822,32 +822,32 @@
  {
   "seed": 1082,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 21,
-  "draws": 198,
-  "hash": "f2b50e32"
+  "rolls": 7,
+  "draws": 127,
+  "hash": "e1e238a3"
  },
  {
   "seed": 1083,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 18,
-  "draws": 174,
-  "hash": "3f1ad459"
+  "rolls": 9,
+  "draws": 140,
+  "hash": "9b9d292c"
  },
  {
   "seed": 1084,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 43,
-  "draws": 293,
-  "hash": "368b722b"
+  "rolls": 25,
+  "draws": 190,
+  "hash": "3cb6fc44"
  },
  {
   "seed": 1085,
@@ -855,29 +855,29 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 148,
-  "hash": "ca373903"
+  "rolls": 8,
+  "draws": 133,
+  "hash": "50b943e2"
  },
  {
   "seed": 1086,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 148,
-  "hash": "94eb03a2"
+  "rolls": 18,
+  "draws": 166,
+  "hash": "70356036"
  },
  {
   "seed": 1087,
   "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 15,
-  "draws": 190,
-  "hash": "4f8d1bc0"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 7,
+  "draws": 142,
+  "hash": "379475bf"
  },
  {
   "seed": 1088,
@@ -886,8 +886,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 152,
-  "hash": "f032b487"
+  "draws": 142,
+  "hash": "378c97c6"
  },
  {
   "seed": 1089,
@@ -895,9 +895,9 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 153,
-  "hash": "0c5ebedb"
+  "rolls": 10,
+  "draws": 128,
+  "hash": "d3b1db45"
  },
  {
   "seed": 1090,
@@ -905,9 +905,9 @@
   "turns": 4,
   "shipsSunk": 1,
   "tonnageSunk": 1,
-  "rolls": 12,
-  "draws": 147,
-  "hash": "c9d5c748"
+  "rolls": 15,
+  "draws": 148,
+  "hash": "b5645dcb"
  },
  {
   "seed": 1091,
@@ -916,8 +916,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 5,
-  "draws": 134,
-  "hash": "4af5542d"
+  "draws": 116,
+  "hash": "133020cd"
  },
  {
   "seed": 1092,
@@ -925,9 +925,9 @@
   "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 153,
-  "hash": "0339b0e8"
+  "rolls": 14,
+  "draws": 149,
+  "hash": "b921c1fa"
  },
  {
   "seed": 1093,
@@ -942,12 +942,12 @@
  {
   "seed": 1094,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 16,
-  "draws": 174,
-  "hash": "37a24d2a"
+  "turns": 4,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 14,
+  "draws": 155,
+  "hash": "ff21f1c8"
  },
  {
   "seed": 1095,
@@ -955,9 +955,9 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 166,
-  "hash": "4c5591a0"
+  "rolls": 6,
+  "draws": 140,
+  "hash": "8c359489"
  },
  {
   "seed": 1096,
@@ -966,18 +966,18 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 8,
-  "draws": 153,
-  "hash": "e841c0a7"
+  "draws": 143,
+  "hash": "c9e6d47c"
  },
  {
   "seed": 1097,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 30,
-  "draws": 275,
-  "hash": "7ba621b9"
+  "rolls": 11,
+  "draws": 169,
+  "hash": "3db30e6b"
  },
  {
   "seed": 1098,
@@ -992,12 +992,12 @@
  {
   "seed": 1099,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 21,
-  "draws": 248,
-  "hash": "8d959081"
+  "rolls": 12,
+  "draws": 151,
+  "hash": "3a03dbbb"
  },
  {
   "seed": 1100,
@@ -1012,32 +1012,32 @@
  {
   "seed": 1101,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 25,
-  "draws": 215,
-  "hash": "f85de9c5"
+  "rolls": 14,
+  "draws": 163,
+  "hash": "770f483b"
  },
  {
   "seed": 1102,
   "outcome": "returned",
-  "turns": 2,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 152,
-  "hash": "1ce7a789"
+  "rolls": 28,
+  "draws": 206,
+  "hash": "767eddb6"
  },
  {
   "seed": 1103,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 20,
-  "draws": 187,
-  "hash": "33210e00"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 12,
+  "draws": 144,
+  "hash": "47c597c6"
  },
  {
   "seed": 1104,
@@ -1055,9 +1055,9 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 171,
-  "hash": "cbbd1b56"
+  "rolls": 15,
+  "draws": 161,
+  "hash": "74b71f82"
  },
  {
   "seed": 1106,
@@ -1072,12 +1072,12 @@
  {
   "seed": 1107,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 7,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 164,
-  "hash": "5a00cbaa"
+  "rolls": 38,
+  "draws": 204,
+  "hash": "5c93f44f"
  },
  {
   "seed": 1108,
@@ -1096,18 +1096,18 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 11,
-  "draws": 157,
-  "hash": "d0d64d92"
+  "draws": 142,
+  "hash": "f4e7e41e"
  },
  {
   "seed": 1110,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 176,
-  "hash": "5b9b617a"
+  "rolls": 14,
+  "draws": 181,
+  "hash": "55b92c94"
  },
  {
   "seed": 1111,
@@ -1115,9 +1115,9 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 171,
-  "hash": "c462eafe"
+  "rolls": 6,
+  "draws": 151,
+  "hash": "e1d48082"
  },
  {
   "seed": 1112,
@@ -1152,12 +1152,12 @@
  {
   "seed": 1115,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 15,
-  "draws": 181,
-  "hash": "0a6dc195"
+  "draws": 169,
+  "hash": "d9b1da48"
  },
  {
   "seed": 1116,
@@ -1165,9 +1165,9 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 15,
-  "draws": 179,
-  "hash": "cee310ff"
+  "rolls": 19,
+  "draws": 144,
+  "hash": "b68e0bff"
  },
  {
   "seed": 1117,
@@ -1176,8 +1176,8 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 8,
-  "draws": 163,
-  "hash": "5892ea67"
+  "draws": 149,
+  "hash": "e19816d6"
  },
  {
   "seed": 1118,
@@ -1195,9 +1195,9 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 11,
-  "draws": 166,
-  "hash": "22605b32"
+  "rolls": 6,
+  "draws": 146,
+  "hash": "e27c7610"
  },
  {
   "seed": 1120,
@@ -1205,19 +1205,19 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 6,
-  "draws": 154,
-  "hash": "4d926aba"
+  "rolls": 9,
+  "draws": 144,
+  "hash": "8be2dd16"
  },
  {
   "seed": 1121,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 14,
-  "draws": 152,
-  "hash": "4cebafb2"
+  "tonnageSunk": 1,
+  "rolls": 17,
+  "draws": 145,
+  "hash": "c4659b46"
  },
  {
   "seed": 1122,
@@ -1226,98 +1226,98 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 147,
-  "hash": "1c351a97"
+  "draws": 145,
+  "hash": "9cd31cd9"
  },
  {
   "seed": 1123,
-  "outcome": "returned",
-  "turns": 8,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 42,
-  "draws": 263,
-  "hash": "2f663eb7"
- },
- {
-  "seed": 1124,
   "outcome": "returned",
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 12,
-  "draws": 187,
-  "hash": "dcb973f8"
+  "draws": 149,
+  "hash": "e3d1351b"
+ },
+ {
+  "seed": 1124,
+  "outcome": "returned",
+  "turns": 2,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 7,
+  "draws": 151,
+  "hash": "90b99cf9"
  },
  {
   "seed": 1125,
-  "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 161,
-  "hash": "6ee5c5d6"
- },
- {
-  "seed": 1126,
-  "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 207,
-  "hash": "84f62f4a"
- },
- {
-  "seed": 1127,
-  "outcome": "returned",
-  "turns": 8,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 56,
-  "draws": 354,
-  "hash": "d363cd5a"
- },
- {
-  "seed": 1128,
-  "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 20,
-  "draws": 215,
-  "hash": "d26961fc"
- },
- {
-  "seed": 1129,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 147,
-  "hash": "3cebd759"
+  "draws": 127,
+  "hash": "759804ae"
+ },
+ {
+  "seed": 1126,
+  "outcome": "returned",
+  "turns": 5,
+  "shipsSunk": 1,
+  "tonnageSunk": 2,
+  "rolls": 22,
+  "draws": 207,
+  "hash": "b81f0cc6"
+ },
+ {
+  "seed": 1127,
+  "outcome": "returned",
+  "turns": 6,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 28,
+  "draws": 207,
+  "hash": "681e1090"
+ },
+ {
+  "seed": 1128,
+  "outcome": "returned",
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 14,
+  "draws": 164,
+  "hash": "5ff6818a"
+ },
+ {
+  "seed": 1129,
+  "outcome": "returned",
+  "turns": 3,
+  "shipsSunk": 2,
+  "tonnageSunk": 2,
+  "rolls": 11,
+  "draws": 140,
+  "hash": "3a799eb9"
  },
  {
   "seed": 1130,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 19,
-  "draws": 192,
-  "hash": "ddd77764"
+  "turns": 7,
+  "shipsSunk": 1,
+  "tonnageSunk": 3,
+  "rolls": 30,
+  "draws": 190,
+  "hash": "0faab9a6"
  },
  {
   "seed": 1131,
   "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 4,
-  "tonnageSunk": 13,
-  "rolls": 31,
-  "draws": 228,
-  "hash": "c5480247"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 12,
+  "draws": 166,
+  "hash": "6c432509"
  },
  {
   "seed": 1132,
@@ -1325,29 +1325,29 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 6,
-  "draws": 166,
-  "hash": "19202c32"
+  "rolls": 9,
+  "draws": 165,
+  "hash": "97c2f168"
  },
  {
   "seed": 1133,
-  "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 1,
-  "tonnageSunk": 1,
-  "rolls": 12,
-  "draws": 162,
-  "hash": "0f7f7156"
+  "outcome": "lost",
+  "turns": 1,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 8,
+  "draws": 149,
+  "hash": "21869771"
  },
  {
   "seed": 1134,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 172,
-  "hash": "fab83340"
+  "turns": 5,
+  "shipsSunk": 1,
+  "tonnageSunk": 3,
+  "rolls": 24,
+  "draws": 215,
+  "hash": "aa01331b"
  },
  {
   "seed": 1135,
@@ -1355,19 +1355,19 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 212,
-  "hash": "a78f5977"
+  "rolls": 17,
+  "draws": 184,
+  "hash": "5261f090"
  },
  {
   "seed": 1136,
   "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 2,
-  "tonnageSunk": 5,
-  "rolls": 22,
-  "draws": 188,
-  "hash": "8988f6ce"
+  "turns": 4,
+  "shipsSunk": 1,
+  "tonnageSunk": 10,
+  "rolls": 20,
+  "draws": 167,
+  "hash": "739e42cb"
  },
  {
   "seed": 1137,
@@ -1376,18 +1376,18 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
-  "draws": 164,
-  "hash": "7d744469"
+  "draws": 149,
+  "hash": "5c88a0af"
  },
  {
   "seed": 1138,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 242,
-  "hash": "37249e37"
+  "rolls": 9,
+  "draws": 146,
+  "hash": "1142ce7d"
  },
  {
   "seed": 1139,
@@ -1395,9 +1395,9 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 9,
-  "draws": 146,
-  "hash": "125f72da"
+  "rolls": 7,
+  "draws": 128,
+  "hash": "4a1d3264"
  },
  {
   "seed": 1140,
@@ -1405,29 +1405,29 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 160,
-  "hash": "f9444c9c"
+  "rolls": 10,
+  "draws": 151,
+  "hash": "58ab3d12"
  },
  {
   "seed": 1141,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 19,
-  "draws": 208,
-  "hash": "c272ea3c"
+  "rolls": 9,
+  "draws": 159,
+  "hash": "c1d83ab5"
  },
  {
   "seed": 1142,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 6,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 19,
-  "draws": 187,
-  "hash": "5cbbb8be"
+  "draws": 202,
+  "hash": "9755e43c"
  },
  {
   "seed": 1143,
@@ -1435,59 +1435,59 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 130,
-  "hash": "62fff533"
+  "rolls": 10,
+  "draws": 126,
+  "hash": "9fd3ed7e"
  },
  {
   "seed": 1144,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 135,
-  "hash": "5a3dbb5c"
+  "turns": 7,
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 37,
+  "draws": 198,
+  "hash": "625a7815"
  },
  {
   "seed": 1145,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 8,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 139,
-  "hash": "1b7d5e48"
+  "rolls": 27,
+  "draws": 190,
+  "hash": "fa1aa189"
  },
  {
   "seed": 1146,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 1,
-  "tonnageSunk": 2,
-  "rolls": 10,
-  "draws": 167,
-  "hash": "6975c1a8"
+  "turns": 5,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 15,
+  "draws": 188,
+  "hash": "003ac7a9"
  },
  {
   "seed": 1147,
-  "outcome": "returned",
-  "turns": 3,
+  "outcome": "lost",
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 172,
-  "hash": "eb9e80da"
+  "rolls": 17,
+  "draws": 217,
+  "hash": "a6b57b64"
  },
  {
   "seed": 1148,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 1,
-  "tonnageSunk": 15,
-  "rolls": 29,
-  "draws": 243,
-  "hash": "6859a8a1"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 5,
+  "draws": 124,
+  "hash": "1165a052"
  },
  {
   "seed": 1149,
@@ -1505,9 +1505,9 @@
   "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 23,
-  "draws": 194,
-  "hash": "dbccac55"
+  "rolls": 10,
+  "draws": 140,
+  "hash": "ccfc23c3"
  },
  {
   "seed": 1151,
@@ -1522,22 +1522,22 @@
  {
   "seed": 1152,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 33,
-  "draws": 217,
-  "hash": "536acaa0"
+  "rolls": 7,
+  "draws": 125,
+  "hash": "302b9e6e"
  },
  {
   "seed": 1153,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 188,
-  "hash": "c608c6c6"
+  "rolls": 7,
+  "draws": 157,
+  "hash": "ce88ba41"
  },
  {
   "seed": 1154,
@@ -1546,38 +1546,38 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
-  "draws": 166,
-  "hash": "fc555c91"
+  "draws": 142,
+  "hash": "d268c3b2"
  },
  {
   "seed": 1155,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 15,
-  "draws": 165,
-  "hash": "814fb033"
+  "rolls": 7,
+  "draws": 136,
+  "hash": "5165a0b6"
  },
  {
   "seed": 1156,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 6,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 14,
-  "draws": 185,
-  "hash": "586c14c9"
+  "rolls": 23,
+  "draws": 204,
+  "hash": "a600b384"
  },
  {
   "seed": 1157,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 16,
-  "draws": 147,
-  "hash": "e0158336"
+  "rolls": 5,
+  "draws": 118,
+  "hash": "0cfb2f43"
  },
  {
   "seed": 1158,
@@ -1592,12 +1592,12 @@
  {
   "seed": 1159,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 32,
-  "draws": 261,
-  "hash": "26ee3f43"
+  "rolls": 15,
+  "draws": 172,
+  "hash": "136051f8"
  },
  {
   "seed": 1160,
@@ -1605,49 +1605,49 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 8,
-  "draws": 177,
-  "hash": "b9f260dc"
+  "rolls": 6,
+  "draws": 149,
+  "hash": "bc663214"
  },
  {
   "seed": 1161,
+  "outcome": "returned",
+  "turns": 4,
+  "shipsSunk": 1,
+  "tonnageSunk": 5,
+  "rolls": 18,
+  "draws": 185,
+  "hash": "5e016199"
+ },
+ {
+  "seed": 1162,
+  "outcome": "returned",
+  "turns": 8,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 51,
+  "draws": 307,
+  "hash": "5fe0473a"
+ },
+ {
+  "seed": 1163,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 6,
-  "draws": 154,
-  "hash": "d214f0a9"
+  "draws": 156,
+  "hash": "d6d1954c"
  },
  {
-  "seed": 1162,
+  "seed": 1164,
   "outcome": "returned",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 159,
-  "hash": "24bdea13"
- },
- {
-  "seed": 1163,
-  "outcome": "returned",
-  "turns": 4,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 6,
-  "draws": 155,
-  "hash": "e094f191"
- },
- {
-  "seed": 1164,
-  "outcome": "returned",
-  "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 29,
-  "draws": 235,
-  "hash": "7e42a16e"
+  "draws": 145,
+  "hash": "dbaf4c27"
  },
  {
   "seed": 1165,
@@ -1662,12 +1662,12 @@
  {
   "seed": 1166,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 27,
-  "draws": 209,
-  "hash": "55319301"
+  "turns": 3,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 8,
+  "draws": 145,
+  "hash": "b30ac3a8"
  },
  {
   "seed": 1167,
@@ -1675,9 +1675,9 @@
   "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 9,
-  "draws": 174,
-  "hash": "d071974d"
+  "rolls": 5,
+  "draws": 140,
+  "hash": "06947f70"
  },
  {
   "seed": 1168,
@@ -1695,29 +1695,29 @@
   "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 13,
-  "draws": 157,
-  "hash": "7d1ac674"
+  "rolls": 10,
+  "draws": 141,
+  "hash": "c1d8661d"
  },
  {
   "seed": 1170,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 33,
-  "draws": 265,
-  "hash": "ec785d8f"
+  "turns": 7,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 29,
+  "draws": 228,
+  "hash": "4fc57b61"
  },
  {
   "seed": 1171,
-  "outcome": "returned",
-  "turns": 3,
+  "outcome": "lost",
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 189,
-  "hash": "f9b4e85b"
+  "rolls": 22,
+  "draws": 223,
+  "hash": "8e6760fd"
  },
  {
   "seed": 1172,
@@ -1736,48 +1736,48 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 9,
-  "draws": 159,
-  "hash": "bfd03001"
+  "draws": 143,
+  "hash": "6a1d9be0"
  },
  {
   "seed": 1174,
   "outcome": "returned",
   "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 154,
-  "hash": "f5d45248"
+  "shipsSunk": 2,
+  "tonnageSunk": 15,
+  "rolls": 19,
+  "draws": 164,
+  "hash": "ec583573"
  },
  {
   "seed": 1175,
-  "outcome": "returned",
+  "outcome": "lost",
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 145,
-  "hash": "4677eeed"
+  "rolls": 28,
+  "draws": 254,
+  "hash": "0cec777e"
  },
  {
   "seed": 1176,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 26,
-  "draws": 239,
-  "hash": "ef73f7c4"
+  "rolls": 8,
+  "draws": 130,
+  "hash": "1f5eba42"
  },
  {
   "seed": 1177,
   "outcome": "returned",
-  "turns": 3,
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 135,
-  "hash": "d7bf2a77"
+  "rolls": 21,
+  "draws": 163,
+  "hash": "0554a74b"
  },
  {
   "seed": 1178,
@@ -1785,9 +1785,9 @@
   "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 15,
-  "draws": 188,
-  "hash": "a70d917a"
+  "rolls": 19,
+  "draws": 179,
+  "hash": "a70b77dd"
  },
  {
   "seed": 1179,
@@ -1802,12 +1802,12 @@
  {
   "seed": 1180,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 24,
-  "draws": 202,
-  "hash": "9b86a5b2"
+  "turns": 4,
+  "shipsSunk": 1,
+  "tonnageSunk": 3,
+  "rolls": 21,
+  "draws": 187,
+  "hash": "6379a317"
  },
  {
   "seed": 1181,
@@ -1822,62 +1822,62 @@
  {
   "seed": 1182,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 5,
-  "draws": 136,
-  "hash": "01aaae00"
+  "turns": 5,
+  "shipsSunk": 2,
+  "tonnageSunk": 8,
+  "rolls": 34,
+  "draws": 234,
+  "hash": "f726365b"
  },
  {
   "seed": 1183,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 170,
-  "hash": "3c8383f2"
+  "turns": 4,
+  "shipsSunk": 1,
+  "tonnageSunk": 5,
+  "rolls": 24,
+  "draws": 216,
+  "hash": "e9f29ff7"
  },
  {
   "seed": 1184,
   "outcome": "returned",
-  "turns": 8,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 37,
-  "draws": 279,
-  "hash": "2456dd60"
+  "rolls": 13,
+  "draws": 151,
+  "hash": "7fe7b1f9"
  },
  {
   "seed": 1185,
   "outcome": "lost",
-  "turns": 1,
+  "turns": 4,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 12,
-  "draws": 179,
-  "hash": "5e5bbbe3"
+  "rolls": 32,
+  "draws": 240,
+  "hash": "238847d6"
  },
  {
   "seed": 1186,
   "outcome": "returned",
-  "turns": 7,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 40,
-  "draws": 282,
-  "hash": "1857385c"
+  "turns": 4,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 17,
+  "draws": 178,
+  "hash": "9db9fa49"
  },
  {
   "seed": 1187,
-  "outcome": "returned",
-  "turns": 5,
+  "outcome": "lost",
+  "turns": 2,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 22,
-  "draws": 200,
-  "hash": "0a249cce"
+  "rolls": 10,
+  "draws": 141,
+  "hash": "7cebef4e"
  },
  {
   "seed": 1188,
@@ -1886,48 +1886,48 @@
   "shipsSunk": 0,
   "tonnageSunk": 0,
   "rolls": 7,
-  "draws": 142,
-  "hash": "fb5f1152"
+  "draws": 135,
+  "hash": "bcc3a3e5"
  },
  {
   "seed": 1189,
   "outcome": "returned",
   "turns": 5,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 10,
-  "draws": 172,
-  "hash": "7dfbb055"
+  "shipsSunk": 1,
+  "tonnageSunk": 1,
+  "rolls": 11,
+  "draws": 164,
+  "hash": "7640f915"
  },
  {
   "seed": 1190,
-  "outcome": "lost",
-  "turns": 2,
+  "outcome": "returned",
+  "turns": 5,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 26,
-  "draws": 198,
-  "hash": "aa5b2e61"
+  "rolls": 27,
+  "draws": 204,
+  "hash": "a02b89a9"
  },
  {
   "seed": 1191,
   "outcome": "returned",
   "turns": 2,
-  "shipsSunk": 1,
-  "tonnageSunk": 2,
-  "rolls": 13,
-  "draws": 154,
-  "hash": "73fc20d7"
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 12,
+  "draws": 156,
+  "hash": "19f8d37e"
  },
  {
   "seed": 1192,
   "outcome": "returned",
-  "turns": 3,
-  "shipsSunk": 1,
-  "tonnageSunk": 5,
-  "rolls": 9,
-  "draws": 141,
-  "hash": "8001e0a9"
+  "turns": 5,
+  "shipsSunk": 0,
+  "tonnageSunk": 0,
+  "rolls": 28,
+  "draws": 245,
+  "hash": "7c6769d1"
  },
  {
   "seed": 1193,
@@ -1945,58 +1945,58 @@
   "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 7,
-  "draws": 168,
-  "hash": "71dead3f"
+  "rolls": 8,
+  "draws": 158,
+  "hash": "db661cab"
  },
  {
   "seed": 1195,
   "outcome": "returned",
-  "turns": 7,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 174,
-  "hash": "34ec57b5"
+  "rolls": 6,
+  "draws": 131,
+  "hash": "29148fb4"
  },
  {
   "seed": 1196,
   "outcome": "returned",
-  "turns": 5,
+  "turns": 7,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 20,
-  "draws": 192,
-  "hash": "74a45326"
+  "rolls": 34,
+  "draws": 249,
+  "hash": "a8ea520a"
  },
  {
   "seed": 1197,
   "outcome": "returned",
-  "turns": 6,
+  "turns": 3,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 23,
-  "draws": 221,
-  "hash": "6265af27"
+  "rolls": 5,
+  "draws": 121,
+  "hash": "b0e0d48a"
  },
  {
   "seed": 1198,
   "outcome": "returned",
-  "turns": 4,
+  "turns": 7,
   "shipsSunk": 0,
   "tonnageSunk": 0,
-  "rolls": 17,
-  "draws": 166,
-  "hash": "069971da"
+  "rolls": 37,
+  "draws": 237,
+  "hash": "9b1ca553"
  },
  {
   "seed": 1199,
   "outcome": "returned",
-  "turns": 6,
-  "shipsSunk": 0,
-  "tonnageSunk": 0,
-  "rolls": 26,
-  "draws": 231,
-  "hash": "4ea3ee63"
+  "turns": 5,
+  "shipsSunk": 1,
+  "tonnageSunk": 2,
+  "rolls": 11,
+  "draws": 163,
+  "hash": "6407dfef"
  }
 ]
