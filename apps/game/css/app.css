@@ -648,8 +648,12 @@ svg.wake line { stroke: var(--accent-2); stroke-width: 10; stroke-dasharray: 26 
 .board-wrap { padding-left: max(16px, var(--pal-left, 16px)); }
 /* A legal destination fills its whole OpArea disc, so it reads at any zoom. */
 .hotspot.oparea.legal-move {
-  width: 330px; height: 330px; border-width: 7px; border-color: var(--ok);
-  background: rgba(47,169,107,.18);
+  /* Size and place come from the printed disc (placeHotspot). A thick ring of
+   * constant on-screen weight, with a dark edge so it reads on pale and dark sea. */
+  border-width: calc(6px * var(--inv, 1)); border-color: #2bd67b;
+  background: rgba(47,169,107,.10);
+  box-shadow: 0 0 0 calc(2px * var(--inv, 1)) rgba(6,30,18,.75), inset 0 0 0 calc(2px * var(--inv, 1)) rgba(6,30,18,.55);
+  animation: none;
 }
 .hotspot.oparea.legal-move::after {
   content: 'MOVE HERE'; position: absolute; bottom: 18px; left: 50%;
@@ -657,7 +661,7 @@ svg.wake line { stroke: var(--accent-2); stroke-width: 10; stroke-dasharray: 26 
   font: 700 13px/1 var(--stencil); letter-spacing: .1em; color: #fff;
   background: var(--ok); padding: 4px 8px; border-radius: 3px; white-space: nowrap;
 }
-.hotspot.oparea.legal-move:hover { background: rgba(47,169,107,.36); border-color: var(--accent-2); }
+.hotspot.oparea.legal-move:hover { background: rgba(47,169,107,.30); border-color: var(--accent-2); }
 
 /* ---------- Lessons and rewind (2026-09-21) ---------- */
 .slot.lesson-next, .hotspot.lesson-next {

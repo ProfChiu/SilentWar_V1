@@ -1,25 +1,18 @@
 # Silent War — Progress
 
-## 2026-10-30 — title screen for the audience (v1, build 0.15.0)
+## 2026-10-30 — v1 made demo-ready for the workshop (build 0.15.0)
 
-- Accomplished: v1 now opens on a title screen in front of the main menu: the Compass Games box cover, the credit
-  (designer Brien J. Miller, developer Stephen Jackson, Compass Games, 2005; rulebook 1.1 © 2012), a "For private use only"
-  notice (unofficial, not affiliated or endorsed, not for sale or distribution), and a "Version 1" label for the evolution talk.
-  Enter, Space, Esc or the button dismisses it; About → "Show the title screen" brings it back. Text in data/sw_intro.js.
-- Title screen also says it was made with vibe coding (tools: Photoshop / Visual Studio / Claude AI).
-- Map zoom: zooming out stops when the sheet fills the window (no empty bands; Wan's call); the sheet can't be dragged
-  past its edges; a Zoom selector (Fill window, 150-600%) in the top button row. map_verify +5 checks.
-- Demo finishes the week: 2 constructed steps, Transit [15.0] and Conclude Turn [16.0] (week marker to 3), then an end card:
-  Replay the demo / Back to the start screen. Demo stays a separate mode; engine files untouched. live_verify 94.
-- Title screen: Enter replaced by three named ways in (Wan felt lost): Play -> menu at Play; Watch the demo; About the game.
-- Demo: an "Exit demo" button beside its play controls stops it anywhere and opens the menu at Play; the end card's
-  second button now goes there too (Main menu: play the game).
-- Play vs demo confusion fixed: at launch nothing runs (map dimmed, no controls) until Wan picks; closing the menu
-  without a choice returns to the title; the demo wears a DEMO / watch-only banner with "Play the game".
-- Decisions: skipped by ?brief=0 and ?seed= links, like the Welcome; the build number stays 0.15.0.
-- Verified: node --check; unit suites 0 failed; first_hour_verify 55 (3 new title checks), phase9 31, learn 233, 0 console errors.
-- GitHub: private repo ProfChiu/SilentWar_V1 (main + tag v1.0). For the demo: make public, enable Pages, delete repo after.
-- Next: v2 Gate 0 interview (unchanged).
+- Accomplished: title screen (Compass Games cover and credit, "For private use only", "Made with vibe coding" tools line,
+  Version 1 · build · date) with three named ways in: Play, Watch the demo, About. At launch nothing runs until a choice;
+  closing the menu returns to the title. The demo plays the whole week (+Transit [15.0], Conclude Turn [16.0], wk 3), wears
+  a DEMO / watch-only banner, has Exit demo, and ends on Replay / Main menu. Map: zoom-out stops when the sheet fills the
+  window, pan stops at its edges, Zoom selector in the top row. Move rings now sit on the printed OpArea discs (disc
+  geometry fitted from the map image into sw_map.js) with a thick, zoom-constant outline.
+- Decisions (Wan): demo is a separate mode, no hand-over to the engine; terse frank wording on the title; Play opens the
+  menu; v1's engine untouched (still byte-identical to v2's copy). Repo: private ProfChiu/SilentWar_V1; GitHub actions ask first.
+- Verified: node --check; 15 unit suites 0 failed; live first_hour 59, phase9 31, learn 233, map 43, career 28,
+  campaign 28, live 98 (server on :8765); 0 console errors. Rings checked by eye on all 23 discs (contact sheet).
+- Next: push the local commits (ask first); for the workshop make the repo public + Pages, private again after; v2 Gate 0.
 
 ## 2026-10-29 (cont.) — git; v1 frozen; Ambush V3 studied for v2
 

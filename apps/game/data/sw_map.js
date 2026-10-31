@@ -19,29 +19,29 @@
   // OpAreas: the circular areas that DO have an Area Activity Chart. [13.2A]
   // group = the AAC column header printed on the chart box.
   var OPAREAS = [
-    { id: 'kurile', name: 'Kurile Islands', group: 'NORTH PAC', x: 0.53363, y: 0.19303, aac: [0.53650, 0.17602] },
-    { id: 'aleutians', name: 'Aleutian Islands', group: 'NORTH PAC', x: 0.72386, y: 0.16030, aac: [0.73445, 0.14345] },
-    { id: 'north_pacific', name: 'North Pacific', group: 'NORTH PAC', x: 0.64233, y: 0.24879, aac: [0.64625, 0.28390] },
-    { id: 'hawaiian', name: 'Hawaiian Islands', group: 'MID PAC', x: 0.77153, y: 0.34576, aac: [0.78075, 0.32898] },
-    { id: 'sea_of_japan', name: 'Sea of Japan', group: 'EMPIRE', x: 0.37172, y: 0.21727, aac: [0.35721, 0.16905] },
-    { id: 'empire_pacific', name: 'Empire Pacific', group: 'EMPIRE', x: 0.46730, y: 0.26030, aac: [0.47294, 0.29557] },
-    { id: 'yellow_sea', name: 'Yellow Sea', group: 'CHINA', x: 0.31506, y: 0.27848, aac: [0.25322, 0.27617] },
-    { id: 'east_china_sea', name: 'East China Sea', group: 'CHINA', x: 0.36297, y: 0.39758, aac: [0.36297, 0.35936] },
-    { id: 'bonins', name: 'Bonins', group: 'CEN PAC', x: 0.55620, y: 0.38242, aac: [0.55965, 0.36527] },
-    { id: 'marshalls', name: 'Marshall Islands', group: 'MID PAC', x: 0.67688, y: 0.44182, aac: [0.69000, 0.47746] },
-    { id: 'scs1', name: 'South China Sea 1', group: 'INDOCHINA', x: 0.25196, y: 0.48667, aac: [0.24286, 0.46966] },
-    { id: 'n_phil_sea', name: 'North Philippine Sea', group: 'SW PAC', x: 0.37011, y: 0.50818, aac: [0.36665, 0.48996] },
-    { id: 'marianas', name: 'Marianas', group: 'CEN PAC', x: 0.52280, y: 0.45303, aac: [0.53293, 0.48799] },
-    { id: 'scs2', name: 'South China Sea 2', group: 'INDOCHINA', x: 0.21304, y: 0.54758, aac: [0.21257, 0.58830] },
-    { id: 's_phil_sea', name: 'South Philippine Sea', group: 'SW PAC', x: 0.36066, y: 0.58030, aac: [0.36757, 0.61572] },
-    { id: 'carolines', name: 'Carolines', group: 'CEN PAC', x: 0.56863, y: 0.57848, aac: [0.56852, 0.61420] },
-    { id: 'transfer_route', name: 'Transfer Route', group: 'MID PAC', x: 0.72824, y: 0.58061, aac: [0.73468, 0.62201] },
-    { id: 'bismarck_sea', name: 'Bismarck Sea', group: 'SOUTH PAC', x: 0.50392, y: 0.64879, aac: [0.47467, 0.69027] },
-    { id: 'java_sea', name: 'Java Sea', group: 'INDOCHINA', x: 0.21027, y: 0.71152, aac: [0.21614, 0.75269] },
-    { id: 'banda_sea', name: 'Banda Sea', group: 'SW PAC', x: 0.33257, y: 0.70909, aac: [0.34523, 0.75148] },
-    { id: 'solomons', name: 'Solomons', group: 'SOUTH PAC', x: 0.60801, y: 0.74303, aac: [0.61331, 0.72633] },
-    { id: 'gilberts', name: 'Gilbert Islands', group: 'SOUTH PAC', x: 0.69991, y: 0.76121, aac: [0.71580, 0.79663] },
-    { id: 'coral_sea', name: 'Coral Sea', group: 'SOUTH PAC', x: 0.51865, y: 0.80364, aac: [0.54318, 0.83913] }
+    { id: 'kurile', name: 'Kurile Islands', group: 'NORTH PAC', x: 0.53363, y: 0.19303, aac: [0.53650, 0.17602], disc: [0.53087, 0.16758, 180] },
+    { id: 'aleutians', name: 'Aleutian Islands', group: 'NORTH PAC', x: 0.72386, y: 0.16030, aac: [0.73445, 0.14345], disc: [0.72847, 0.13485, 186] },
+    { id: 'north_pacific', name: 'North Pacific', group: 'NORTH PAC', x: 0.64233, y: 0.24879, aac: [0.64625, 0.28390], disc: [0.64049, 0.27424, 186] },
+    { id: 'hawaiian', name: 'Hawaiian Islands', group: 'MID PAC', x: 0.77153, y: 0.34576, aac: [0.78075, 0.32898], disc: [0.77521, 0.32031, 180] },
+    { id: 'sea_of_japan', name: 'Sea of Japan', group: 'EMPIRE', x: 0.37172, y: 0.21727, aac: [0.35721, 0.16905], disc: [0.36435, 0.22333, 114] },
+    { id: 'empire_pacific', name: 'Empire Pacific', group: 'EMPIRE', x: 0.46730, y: 0.26030, aac: [0.47294, 0.29557], disc: [0.46730, 0.28697, 180] },
+    { id: 'yellow_sea', name: 'Yellow Sea', group: 'CHINA', x: 0.31506, y: 0.27848, aac: [0.25322, 0.27617], disc: [0.29779, 0.26030, 165] },
+    { id: 'east_china_sea', name: 'East China Sea', group: 'CHINA', x: 0.36297, y: 0.39758, aac: [0.36297, 0.35936], disc: [0.35652, 0.35031, 180] },
+    { id: 'bonins', name: 'Bonins', group: 'CEN PAC', x: 0.55620, y: 0.38242, aac: [0.55965, 0.36527], disc: [0.55436, 0.35575, 180] },
+    { id: 'marshalls', name: 'Marshall Islands', group: 'MID PAC', x: 0.67688, y: 0.44182, aac: [0.69000, 0.47746], disc: [0.68425, 0.46727, 180] },
+    { id: 'scs1', name: 'South China Sea 1', group: 'INDOCHINA', x: 0.25196, y: 0.48667, aac: [0.24286, 0.46966], disc: [0.23630, 0.46122, 180] },
+    { id: 'n_phil_sea', name: 'North Philippine Sea', group: 'SW PAC', x: 0.37011, y: 0.50818, aac: [0.36665, 0.48996], disc: [0.36090, 0.48273, 180] },
+    { id: 'marianas', name: 'Marianas', group: 'CEN PAC', x: 0.52280, y: 0.45303, aac: [0.53293, 0.48799], disc: [0.52741, 0.47848, 186] },
+    { id: 'scs2', name: 'South China Sea 2', group: 'INDOCHINA', x: 0.21304, y: 0.54758, aac: [0.21257, 0.58830], disc: [0.20751, 0.57788, 180] },
+    { id: 's_phil_sea', name: 'South Philippine Sea', group: 'SW PAC', x: 0.36066, y: 0.58030, aac: [0.36757, 0.61572], disc: [0.36250, 0.60575, 180] },
+    { id: 'carolines', name: 'Carolines', group: 'CEN PAC', x: 0.56863, y: 0.57848, aac: [0.56852, 0.61420], disc: [0.56310, 0.60515, 180] },
+    { id: 'transfer_route', name: 'Transfer Route', group: 'MID PAC', x: 0.72824, y: 0.58061, aac: [0.73468, 0.62201], disc: [0.72916, 0.61213, 186] },
+    { id: 'bismarck_sea', name: 'Bismarck Sea', group: 'SOUTH PAC', x: 0.50392, y: 0.64879, aac: [0.47467, 0.69027], disc: [0.46983, 0.67788, 180] },
+    { id: 'java_sea', name: 'Java Sea', group: 'INDOCHINA', x: 0.21027, y: 0.71152, aac: [0.21614, 0.75269], disc: [0.20935, 0.74304, 180] },
+    { id: 'banda_sea', name: 'Banda Sea', group: 'SW PAC', x: 0.33257, y: 0.70909, aac: [0.34523, 0.75148], disc: [0.33902, 0.74061, 180] },
+    { id: 'solomons', name: 'Solomons', group: 'SOUTH PAC', x: 0.60801, y: 0.74303, aac: [0.61331, 0.72633], disc: [0.60709, 0.71758, 180] },
+    { id: 'gilberts', name: 'Gilbert Islands', group: 'SOUTH PAC', x: 0.69991, y: 0.76121, aac: [0.71580, 0.79663], disc: [0.71004, 0.78666, 186] },
+    { id: 'coral_sea', name: 'Coral Sea', group: 'SOUTH PAC', x: 0.51865, y: 0.80364, aac: [0.54318, 0.83913], disc: [0.53707, 0.82909, 180] }
   ];
 
   // SMZs: "the circular areas on the map WITHOUT Area Activity Charts" [20.0].
@@ -102,6 +102,9 @@
 
   root.SWMap = {
     image: '../../Source/images/SW_map_final-50.png',
+    /* disc: each OpArea's printed disc, [x, y, radius in map px], fitted from
+     * the map image (rim matching, 2026-10-30; Yellow Sea, cut by the coast,
+     * set by hand). The move ring is drawn on it. x, y above stay as they were. */
     imageSize: { w: 4342, h: 3300 },
     geometryStatus: GEOMETRY_STATUS,
     /* One Area Activity Chart cell, in image pixels. Every printed AAC panel is

@@ -513,6 +513,15 @@
     setTimeout(function () { fitMap(); renderMapLayer(); }, 0);
   }
 
+  /* A legal destination's hotspot grows to its printed disc (data: disc), so
+   * the ring sits on the disc; otherwise it is the small click target. */
+  function placeHotspot(h, a, legal) {
+    var d = legal && a && a.disc;
+    h.style.left = pct(d ? d[0] : a.x);
+    h.style.top = pct(d ? d[1] : a.y);
+    h.style.width = d ? (2 * d[2]) + 'px' : '';
+    h.style.height = d ? (2 * d[2]) + 'px' : '';
+  }
   function areaHotspot(a, kind) {
     var moveAct = kind === 'oparea'
       ? (engineAction('move', a.id) || engineAction('transit', a.id)) : null;
@@ -531,6 +540,7 @@
      * auto-follow off). Found by map_verify.py, 2026-09-20. */
     node.onclick = moveAct ? function () { doAction(moveAct); }
                            : function () { selectArea(a, kind); };
+    if (kind === 'oparea') placeHotspot(node, a, !!moveAct);
     return node;
   }
 
@@ -864,6 +874,7 @@
       var mv = engineAction('move', id) || engineAction('transit', id) || engineAction('sail', id) ||
                engineAction('rtb_to', id) || engineAction('enter_smz', id);
       h.classList.toggle('legal-move', !!mv);
+      if (h.classList.contains('oparea')) placeHotspot(h, Map_.byId(id), !!mv);
       h.onclick = mv ? function () { doAction(mv); }
                      : function () { var ar = Map_.byId(id); selectArea(ar, h.classList.contains('base') ? 'base' : 'oparea'); };
       if (mv) h.title = mv.label + ' [' + mv.rule + ']';
