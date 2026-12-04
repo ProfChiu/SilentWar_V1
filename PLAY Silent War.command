@@ -23,8 +23,8 @@ echo "Silent War — v${VERSION:-unknown}"
 echo "Folder : $DIR"
 echo "Opening: apps/game/index.html${SEED:+?seed=$SEED}"
 echo
-echo "The main menu opens first (Play, The war, What you decide, How it teaches, About). The Menu button, top left, always brings you back."
-echo "The build is named under the title, top left; the patrol's seed is in the status strip."
+echo "Silent War 1.1, the guided game: New command, pick a boat, and the game takes you to each decision."
+echo "Your career saves after every decision; Continue on the title picks it up. The old v1.0 page is apps/classic/index.html."
 echo
 
 open "file://$PAGE${SEED:+?seed=$SEED}"

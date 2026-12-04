@@ -214,3 +214,10 @@ table.patrols td { padding: 6px 8px; border-bottom: 1px solid #e2d6bd; }
 .rollchip { position: absolute; transform: translateX(-50%); background: var(--red); color: #fff; font-weight: 700; padding: 4px 10px 4px 4px;
   border-radius: 16px; font-size: 14px; display: flex; gap: 8px; align-items: center; box-shadow: 0 3px 8px rgba(0,0,0,.5); white-space: nowrap; }
 .rollchip b { background: #fff; color: var(--red); border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; }
+
+.mbox.report { width: 640px; }
+.mbox .step { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); font-weight: 700; }
+.pr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
+.pr div { background: #fff; border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; }
+.pr b { font-size: 22px; color: var(--ink); }
+.pmb.all { width: auto; padding: 0 7px; font-size: 12px; }

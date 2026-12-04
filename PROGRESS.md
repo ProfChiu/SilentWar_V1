@@ -1,5 +1,16 @@
 # Silent War — Progress
 
+## 2026-12-03 (cont.) — Silent War 1.1, the guided game, built and played through
+
+- Accomplished: a new page on v1.0's unchanged engine. A Director frames each decision (map or combat board), one card asks it,
+  choices are on the board, every roll shows with its table (rolled AAC cell lit, Endurance/Transit panel framed, chart scans),
+  Continue between steps, patrol and career reports, save/resume. v1.0's page kept as apps/classic (tag v1.0-classic-ui).
+- Decisions (Wan): new game, old as backup; Continue button; 1600 x 900. Mine: career + one-patrol modes, coach's star kept,
+  single-legal steps auto-taken, fleet campaign / lessons / demo left in classic.
+- Verified: 15 node suites 0 failed (architecture updated to the new UI file); soaks 200/200 identical; play_verify --all:
+  all 10 boats played to the end through the page, 0 console errors (3 sweeps); resume replays exactly; classic first_hour 59/59.
+- Next: Wan plays a career; decide whether the fleet campaign and the lessons come over; push (ask first).
+
 ## 2026-12-03 — review for a guided experience; v1.1 plan (no code changes)
 
 - Accomplished: reviewed build 0.15.0's screens and UI code for a guided experience; wrote docs/21_v1_1_guided_review.md

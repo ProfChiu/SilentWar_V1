@@ -192,6 +192,7 @@
     G.seed = seed || (function () { var b = new Uint32Array(1); W.crypto.getRandomValues(b); return (b[0] % 900000) + 1000; })();
     G.dice = Dice.seeded(G.seed);
     G.s = Career.create(careerId, G.opts);
+    G.patrolsSeen = 0;
     G.teacher = Teacher.create(W);
     enterGame();
     // The opening records (career begins, deployment) are the first beat.
@@ -205,6 +206,7 @@
     G.dice = Dice.seeded(sv.seed);
     for (var i = 0; i < sv.draws; i++) G.dice.rollDie(10);
     G.s = sv.state; G.seen = G.s.log.length;
+    G.patrolsSeen = (G.s.career.patrols || []).length;
     G.teacher = Teacher.create(W);
     enterGame();
     next();
@@ -237,6 +239,8 @@
   function next() {
     var s = G.s;
     if (s.done) return showEnd();
+    var pats = s.career.patrols || [];
+    if (pats.length > (G.patrolsSeen || 0)) { G.patrolsSeen = pats.length; return showPatrolReport(pats[pats.length - 1]); }
     var legal = Career.legalActions(s);
     if (!legal.length) return fail(new Error('No legal action in phase ' + s.phase));
     if (legal.length === 1 && G.guard < 400) { G.guard++; return act(legal[0], true); }
@@ -467,7 +471,8 @@
       m.appendChild(svg('rect', { x: a1.x - 4, y: a1.y - 4, width: a2.x - a1.x + 8, height: a2.y - a1.y + 8, class: 'cell' }));
     }
     // the boat
-    var bp = D.boatPoint(G.s);
+    var sailing = G.mode === 'decide' && G.s.phase === 'base' && sh && Object.keys(sh.board.areas).length;
+    var bp = sailing ? D.place(G.s.career.base) : D.boatPoint(G.s);
     if (bp) {
       var q2 = toScreen(bp.x, bp.y), sz = Math.max(46, Math.min(84, 150 * k));
       var bu = Units.boat(G.s.career.boat), art = bu ? (G.s.sub.side === 'transit' || !G.s.career.atSea ? Units.transitArt(bu) : Units.art(bu)) : IMG + 'gato.gif';
@@ -592,6 +597,7 @@
           el('button', { class: 'pmb', disabled: !minus, onclick: minus ? function () { choose(minus); } : null, text: '−' }),
           el('b', { text: al.points }),
           el('button', { class: 'pmb', disabled: !plus, onclick: plus ? function () { choose(plus); } : null, text: '+' }),
+          el('button', { class: 'pmb all', disabled: !plus, title: 'Put every spare point on this ship', onclick: plus ? function () { allIn(al.unit); } : null, text: 'all' }),
           el('button', { class: 'pmb x', disabled: !drop, title: 'Drop this target', onclick: drop ? function () { choose(drop); } : null, text: '✕' })
         ])
       ]));
@@ -602,6 +608,19 @@
       box.appendChild(el('p', { class: 'risk', text: 'Then the escorts: sunk ' + D.pct(ca.sunk) + ', damaged ' + D.pct((ca.damaged || 0) + (ca.damaged_rtb || 0)) + ', spotted ' + D.pct(ca.spotted || 0) + '.' }));
     }
     return box;
+  }
+  /* "all": the + button pressed until no more is legal; each press is still
+   * one engine action, checked like any other. */
+  function allIn(uid) {
+    for (var n = 0; n < 20; n++) {
+      var p = Career.legalActions(G.s).filter(function (a) { return a.type === 'points' && a.unit === uid && a.delta === 1; })[0];
+      if (!p) break;
+      G.mode = 'busy';
+      try { if (!Career.isLegal(G.s, p)) break; } catch (e) { break; }
+      act(p);
+      if (G.mode !== 'decide') break;
+    }
+    if (G.mode === 'busy') next();
   }
   function findAct(type, unit, delta) {
     return G.legal.filter(function (a) { return a.type === type && a.unit === unit && (delta === undefined || a.delta === delta); })[0] || null;
@@ -722,6 +741,26 @@
     next();
   }
 
+  /* ================= between patrols ================= */
+  function showPatrolReport(p) {
+    G.mode = 'report';
+    render();
+    var def = careerDef(), v = Career.patrolVerdict ? Career.patrolVerdict(def, p) : null;
+    var left = (Data.careerPatrols || 5) - (G.s.career.patrols || []).length;
+    modal([
+      el('div', { class: 'step' }, ['Patrol report']),
+      el('h2', { text: 'Patrol ' + p.n + ': ' + (p.outcome === 'returned' ? 'home at ' + D.areaName(p.to) : p.outcome) }),
+      el('div', { class: 'pr' }, [
+        el('div', {}, [el('b', { text: String(p.weeks) }), 'weeks']),
+        el('div', {}, [el('b', { text: String(p.ships) }), 'ships sunk']),
+        el('div', {}, [el('b', { text: tons(p.tons) }), 'tonnage']),
+        el('div', {}, [el('b', { text: tons(Goal.rateCareer(G.s).tons) }), 'career so far'])
+      ]),
+      v && def.record ? el('p', { text: 'Against the real ' + (def.patrol || 'patrol') + ' (' + def.record.ships + ' ships, ' + def.record.tons + ',000 t): ' + v.label + '.' }) : null,
+      el('p', { class: 'more', text: G.opts.patrolGame ? '' : (left > 0 ? left + ' more patrol' + (left === 1 ? '' : 's') + ' in this career. The boat goes to the Base Display for repair and readying.' : '') })
+    ], [el('button', { class: 'btn primary', id: 'btn-report-continue', onclick: function () { closeModal(); G.mode = 'busy'; next(); }, text: 'Continue' })], 'report');
+  }
+
   /* ================= the end of a career ================= */
   function showEnd() {
     G.mode = 'end';
@@ -789,8 +828,13 @@
 
   /* ================= keys ================= */
   W.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') { closeDrawer(); if (G.mode !== 'end') closeModal(); }
+    if (ev.key === 'Escape') {
+      closeDrawer();
+      if (G.mode === 'report') { closeModal(); G.mode = 'busy'; next(); }
+      else if (G.mode !== 'end') closeModal();
+    }
     if ((ev.key === 'Enter' || ev.key === ' ') && G.mode === 'beat' && $('modal').hidden) { ev.preventDefault(); cont(); }
+    else if (ev.key === 'Enter' && G.mode === 'report') { ev.preventDefault(); closeModal(); G.mode = 'busy'; next(); }
   });
 
   /* ================= start ================= */

@@ -230,6 +230,9 @@
       of(legal, 'transit_on').forEach(function (a) { choice(a, a.label, '', true); });
       of(legal, 'rtb_to').forEach(function (a) { sh.focus.push(a.base); choice(a, a.label); });
     }
+    of(legal, 'form_pack').forEach(function (a) { choice(a, 'Form a wolfpack for this patrol', 'your boat and two more: they find more and share the escorts [24.1]'); });
+    of(legal, 'break_pack').forEach(function (a) { choice(a, 'Break up the wolfpack', 'each boat goes its own way [24.0]'); });
+    of(legal, 'wait').forEach(function (a) { choice(a, 'Stay in port this week', 'wait for a better moment'); });
     /* Anything the shot did not place is still offered: no dead ends. */
     legal.forEach(function (a) {
       if (!used.some(function (u) { return u === a; })) choice(a, a.label, '[' + a.rule + ']');

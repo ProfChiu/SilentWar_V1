@@ -69,6 +69,14 @@ def play(pw, career, seed, one, shots, verbose, resume_at=0):
             if verbose:
                 print("resumed at", keep)
             continue
+        if mode == "report":
+            if "report" not in seen_phase:
+                seen_phase.add("report")
+                pg.wait_for_timeout(300)
+                snap("patrol_report")
+            pg.click("#btn-report-continue")
+            presses += 1
+            continue
         if mode == "beat":
             beats += 1
             title = pg.inner_text("#card h2")
