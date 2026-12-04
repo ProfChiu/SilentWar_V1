@@ -1,5 +1,14 @@
 # Silent War — Progress
 
+## 2026-12-03 — review for a guided experience; v1.1 plan (no code changes)
+
+- Accomplished: reviewed build 0.15.0's screens and UI code for a guided experience; wrote docs/21_v1_1_guided_review.md
+  (11 findings, a Director layer that frames each decision, a shot per action type, 8 phases).
+- Main findings: 3 bars of always-on chrome, 3 columns on every screen, facts repeated, 6-block guide text, choices in
+  the side panel instead of on the board, camera never frames the decision, rolls land in the side column, whole
+  Combat Display for one column, dev text on screen. Keep: career report card, demo's roll choreography, refusals.
+- Next: Wan to decide (doc section 6): where v1.1 lives, first-pass scope, pace between decisions, canvas.
+
 ## 2026-10-31 (cont. 2) — War Mix fixed: the cups hold the box's own counters [3.11]
 
 - Accomplished: sw_ships.js now records the box's copies of each counter in the mixed rows (Vassal count, 5 sets / 5);
