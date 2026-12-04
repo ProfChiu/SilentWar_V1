@@ -27,3 +27,19 @@ The Rising Sun fleet campaign (42 boats), the lessons and the demo tape. They re
 ## Tests
 `python3 tools/play_verify.py --all` plays every boat through the page by its buttons (coach's choice), fails on any console
 error, stall, or a choice with nothing to press; `--resume-at N` reloads mid-career; `--shots DIR` saves each new screen.
+
+## 1.1.1 (2026-12-04): readability and a newcomer's book (Wan's playtest notes)
+- **How to play** is six pages in a large window (tabs, Next/Back): your job and the medals, the map (a crop of the printed
+  East China Sea with numbered callouts: disc, Operating/Done, the Area Activity Chart, colours, bands; what the rings and
+  `2 wk · 80%` labels mean; camera), a week at sea (the SOP as a table), the attack (to-hit sum with the book's example),
+  the counterattack (its sum, withdraw / re-attack, Super Skipper, endurance), and the screen. Text: `ui/sw_guidebook.js` (pure data).
+- **Choose your boat** sorts by Difficulty (default), Year of the war, or Kind of game, with a heading and a line per group.
+  Each boat shows a difficulty pill, its class, a reason, its class ratings, torpedo value, and a **Tested** line: the
+  coach played it 100 times (seeds 5000-5099, book rules); Silver/Gold, any medal and boat-lost counts. Tirante is marked
+  "first command" (43 Silver/Gold, 18 lost). Easier: Tirante, Rasher, Tang, Flasher. Medium: Wahoo, Harder, the wolfpack.
+  Hard: Sculpin, S-38, K-XIV.
+- **Text size**: four sizes (1, 1.15, 1.3, 1.5) on the title, the Menu and the `Aa` button on the top bar; remembered
+  (`silentwar.v11.prefs`). CSS zoom on the card, windows, log; the top bar, picker and title grow less (max 1.2 / 1.25).
+- **Drag** the card and any window by its top bar (grip, step line or heading); double-click the grip to put it back. The
+  card's place is remembered; the camera stops reserving room on the right once the card has been moved.
+- **Contrast**: the grey texts were raised (muted ink #4a4236 on paper; light text on navy #d3dde6; the week track #b7c6d4).

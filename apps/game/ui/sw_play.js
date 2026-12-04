@@ -12,11 +12,12 @@
 
   var W = window, Map_ = W.SWMap, Career = W.SWCareer, Combat = W.SWCombat, Patrol = W.SWPatrol,
       Units = W.SWUnits, Guide = W.SWGuide, Goal = W.SWGoal, Data = W.SWCampaignData,
-      Dice = W.SWDice, D = W.SWDirector, Teacher = W.SWTeacher;
+      Dice = W.SWDice, D = W.SWDirector, Teacher = W.SWTeacher, Book = W.SWGuidebook;
 
   var STAGE_W = 1600, STAGE_H = 900, STRIP_H = 52, CARD_W = 430;
   var MAP_W = Map_.imageSize.w, MAP_H = Map_.imageSize.h;
-  var SAVE_KEY = 'silentwar.v11.save2';
+  var SAVE_KEY = 'silentwar.v11.save2', PREFS_KEY = 'silentwar.v11.prefs';
+  var SIZES = [1, 1.15, 1.3, 1.5], SIZE_NAMES = ['Normal', 'Large', 'Larger', 'Largest'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var IMG = '../../Source/images/';
 
@@ -61,6 +62,65 @@
     var st = $('stage');
     st.style.transform = 'translate(' + ((W.innerWidth - STAGE_W * k) / 2) + 'px,' + ((W.innerHeight - STAGE_H * k) / 2) + 'px) scale(' + k + ')';
     G.stageK = k;
+  }
+
+  /* ---------------- player settings: text size, where the panels sit ---------------- */
+  var PREFS = (function () {
+    try { var x = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null'); if (x && typeof x === 'object') return x; } catch (e) { /* ignore */ }
+    return {};
+  }());
+  if (SIZES.indexOf(PREFS.ts) < 0) PREFS.ts = 1;
+  PREFS.pos = PREFS.pos || {};
+  function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { /* ignore */ } }
+  /* One number scales every panel of text (CSS zoom on the panels, never the
+   * stage). Wide things that must stay on the 1600 x 900 stage (the top bar,
+   * the picker, the title) grow less. */
+  function applyTextSize() {
+    var st = $('stage'), ts = PREFS.ts;
+    st.style.setProperty('--ts', ts);
+    st.style.setProperty('--tsS', Math.min(ts, 1.2));
+    st.style.setProperty('--tsP', Math.min(ts, 1.25));
+    Array.prototype.forEach.call(document.querySelectorAll('.tsize button'), function (b) { b.classList.toggle('on', Number(b.getAttribute('data-ts')) === ts); });
+    placePanel($('card'), PREFS.pos.card);
+  }
+  function setTextSize(ts) { PREFS.ts = ts; savePrefs(); applyTextSize(); }
+  function cycleTextSize() { setTextSize(SIZES[(SIZES.indexOf(PREFS.ts) + 1) % SIZES.length]); }
+  function sizeControl() {
+    return el('div', { class: 'tsize' }, [el('span', { text: 'Text size' })].concat(SIZES.map(function (z, i) {
+      return el('button', { class: 'tsb' + (z === PREFS.ts ? ' on' : ''), 'data-ts': z, title: SIZE_NAMES[i], style: { fontSize: Math.round(14 * z) + 'px' },
+        onclick: function () { setTextSize(z); }, text: 'A' });
+    })));
+  }
+
+  /* Drag a card or a window by its top bar (the grip, step line or heading),
+   * so the map under it can be read. Offsets are in the panel's own (zoomed)
+   * pixels; double-click the grip to put it back. */
+  function placePanel(n, off) {
+    if (!n) return;
+    n.style.transform = off && (off[0] || off[1]) ? 'translate(' + off[0] + 'px,' + off[1] + 'px)' : '';
+  }
+  function grip(onReset) {
+    return el('div', { class: 'grip', title: 'Drag to move. Double-click to put it back.', ondblclick: onReset }, [el('i'), el('span', { text: 'drag to move' })]);
+  }
+  function makeDraggable(n, get, set) {
+    n.addEventListener('mousedown', function (ev) {
+      if (ev.button !== 0 || !ev.target.closest || !ev.target.closest('.grip, .step, h2')) return;
+      if (ev.target.closest('button, a, input, summary')) return;
+      ev.preventDefault();
+      var z = (G.stageK || 1) * PREFS.ts, o = (get() || [0, 0]).slice(), x0 = ev.clientX, y0 = ev.clientY;
+      var r0 = n.getBoundingClientRect(), sr = $('stage').getBoundingClientRect();
+      n.classList.add('dragging');
+      function mv(e) {
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        // keep at least 90 screen px of the panel on the stage
+        dx = Math.max(sr.left + 90 - r0.right, Math.min(sr.right - 90 - r0.left, dx));
+        dy = Math.max(sr.top - r0.top, Math.min(sr.bottom - 60 - r0.top, dy));
+        var p = [Math.round(o[0] + dx / z), Math.round(o[1] + dy / z)];
+        set(p); placePanel(n, p);
+      }
+      function up() { W.removeEventListener('mousemove', mv); W.removeEventListener('mouseup', up); n.classList.remove('dragging'); }
+      W.addEventListener('mousemove', mv); W.addEventListener('mouseup', up);
+    });
   }
 
   /* ---------------- saves ---------------- */
@@ -122,61 +182,115 @@
         sv ? el('button', { class: 'btn primary big', id: 'btn-continue', onclick: function () { resume(sv); } },
           ['Continue: ' + sv.state.sub.name.replace(/ \(.*\)/, ''), el('small', { text: dateText(sv.state.career.date) })]) : null,
         el('button', { class: 'btn big' + (sv ? '' : ' primary'), id: 'btn-new', onclick: showPicker }, ['New command', el('small', { text: 'pick a boat and a captain' })]),
-        el('button', { class: 'btn big', id: 'btn-how', onclick: showHow }, ['How it plays', el('small', { text: 'two minutes' })])
+        el('button', { class: 'btn big', id: 'btn-how', onclick: function () { showHow(0); } }, ['How to play', el('small', { text: 'the map, a week, a fight: six short pages' })])
       ]),
+      sizeControl(),
       el('p', { class: 'credit', text: 'Silent War © Compass Games, designed by Brien J. Miller. A digital translation for private study only. Version ' + (W.SW_VERSION || '') + '.' })
     ]));
     show('title', true); show('picker', false);
   }
 
-  function showHow() {
-    modal([
-      el('h2', { text: 'How it plays' }),
-      el('ol', { class: 'how' }, [
-        el('li', { html: '<b>The game takes you to each decision.</b> The map zooms to where it happens and a card on the right asks one question. Choices are on the map too: ringed areas, columns, ships.' }),
-        el('li', { html: '<b>Then it shows what happened.</b> Every die is rolled for you and named with its table. Press <b>Continue</b> (or Enter) to go on.' }),
-        el('li', { html: '<b>A week</b>: the war moves on, you move (or stay), you search, you fight what you find, the week ends. In port the boat is repaired and readied.' }),
-        el('li', { html: '<b>A fight</b>: pick a column, reveal some counters, put TDC markers on the ships you want, share your attack points, fire. Then the escorts hunt you.' }),
-        el('li', { html: '<b>The coach</b> marks one choice with ★ and says why. You do not have to follow it.' }),
-        el('li', { html: '<b>Why?</b> on any card opens the rule behind it. <b>Log</b>, top right, has every roll of the career.' })
-      ]),
-      el('p', { text: 'Medals at the end of a career: Bronze for any ship sunk, Silver at 25,000 t, Gold at 40,000 t, and the boat must come home.' })
-    ], [el('button', { class: 'btn primary', onclick: closeModal, text: 'Got it' })]);
+  /* How to play: six pages from the guidebook, tabs across the top. */
+  function showHow(at) {
+    var pages = Book.how, i = Math.max(0, Math.min(pages.length - 1, at || 0)), pg = pages[i];
+    var tabs = el('div', { class: 'howtabs' }, pages.map(function (p, j) {
+      return el('button', { class: 'howtab' + (j === i ? ' on' : ''), 'data-page': p.id, onclick: function () { showHow(j); }, text: p.tab });
+    }));
+    var body = el('div', { class: 'howbody', html: pg.html });
+    var content = pg.fig ? el('div', { class: 'howfig' }, [mapFigure(pg.fig), body]) : body;
+    modal([tabs, el('h2', { text: pg.title }), content], [
+      i > 0 ? el('button', { class: 'btn', onclick: function () { showHow(i - 1); }, text: '← ' + pages[i - 1].tab }) : null,
+      el('button', { class: 'btn', onclick: closeModal, text: 'Close' }),
+      i < pages.length - 1 ? el('button', { class: 'btn primary', id: 'btn-how-next', onclick: function () { showHow(i + 1); }, text: 'Next: ' + pages[i + 1].tab + ' →' })
+                           : el('button', { class: 'btn primary', onclick: closeModal, text: 'Got it' })
+    ].filter(Boolean), 'how');
+  }
+  /* A piece of the printed map with numbered callouts (the map page). */
+  function mapFigure(id) {
+    var f = Book.figs[id], c = f.crop;
+    var box = el('div', { class: 'mapfig', style: { width: c[2] + 'px', height: c[3] + 'px',
+      backgroundImage: 'url("' + Map_.image + '")', backgroundPosition: (-c[0]) + 'px ' + (-c[1]) + 'px',
+      backgroundSize: MAP_W + 'px ' + MAP_H + 'px' } });
+    f.spots.forEach(function (sp) { box.appendChild(el('b', { class: 'spot', style: { left: sp[1] + 'px', top: sp[2] + 'px' }, text: String(sp[0]) })); });
+    return el('figure', {}, [box, el('figcaption', { text: 'The East China Sea, as printed on the map.' })]);
   }
 
+  /* Choose your boat: grouped by difficulty, year of the war or kind of game. */
+  var TORP = { '-1': 'faulty (-1)', '0': 'fixed (0)', '1': 'reliable (+1)', '2': 'the best (+2)' };
+  function classOf(boat) {
+    var u = Units.boat(boat), cls = W.SWSubClasses && W.SWSubClasses.classes;
+    return u && cls ? cls.filter(function (x) { return x.art === u.art; })[0] || null : null;
+  }
+  function diffPill(id) {
+    var b = Book.boats[id];
+    return b ? el('em', { class: 'diff ' + b.diff, text: Book.diffLabel[b.diff] }) : null;
+  }
   function showPicker() {
     G.screen = 'picker';
     var p = $('picker'); clear(p);
     var careers = Data.careers;
-    var pick = { id: careers[2] ? careers[2].id : careers[0].id, one: false };
+    var first = careers.filter(function (c) { return Book.boats[c.id] && Book.boats[c.id].first; })[0] || careers[0];
+    var pick = { id: first.id, one: false, by: PREFS.pickBy || 'diff' };
     var detail = el('div', { class: 'pick-detail' });
-    var grid = el('div', { class: 'pick-grid' });
+    var list = el('div', { class: 'pick-list' });
+    var sorts = el('div', { class: 'sortby' });
     function draw() {
-      clear(grid); clear(detail);
-      careers.forEach(function (c) {
-        grid.appendChild(el('button', { class: 'pick' + (c.id === pick.id ? ' on' : ''), 'data-career': c.id,
-          onclick: function () { pick.id = c.id; draw(); } }, [
-          el('img', { src: boatArt(c.boat), alt: '' }),
-          el('b', { text: c.boat }), el('span', { text: MONTHS[c.start.m].slice(0, 3) + ' ' + c.start.y + (c.patrolOnly ? ' · one patrol' : '') })
-        ]));
+      clear(list); clear(detail); clear(sorts);
+      sorts.appendChild(el('span', { text: 'Sort by' }));
+      Object.keys(Book.groups).forEach(function (k) {
+        sorts.appendChild(el('button', { class: 'sortb' + (pick.by === k ? ' on' : ''), 'data-by': k,
+          onclick: function () { pick.by = k; PREFS.pickBy = k; savePrefs(); draw(); }, text: Book.groups[k].label }));
       });
-      var c = careers.filter(function (x) { return x.id === pick.id; })[0];
+      var gr = Book.groups[pick.by], rank = { easier: 0, medium: 1, hard: 2 };
+      gr.order.forEach(function (gid) {
+        var inG = careers.filter(function (c) { return Book.boats[c.id] && Book.boats[c.id][gr.key] === gid; });
+        if (!inG.length) return;
+        inG.sort(function (x, y) { return (rank[Book.boats[x.id].diff] - rank[Book.boats[y.id].diff]) || (x.start.y * 12 + x.start.m) - (y.start.y * 12 + y.start.m); });
+        var head = gr.heads[gid];
+        list.appendChild(el('div', { class: 'ghead' }, [el('b', { text: head[0] }), el('span', { text: head[1] })]));
+        var grid = el('div', { class: 'pick-grid' });
+        inG.forEach(function (c) {
+          var bk = Book.boats[c.id];
+          grid.appendChild(el('button', { class: 'pick' + (c.id === pick.id ? ' on' : ''), 'data-career': c.id,
+            onclick: function () { pick.id = c.id; draw(); } }, [
+            el('img', { src: boatArt(c.boat), alt: '' }),
+            el('b', {}, [c.boat.replace(/^USS /, ''), bk.first ? el('i', { class: 'firstb', text: '★ first command' }) : null]),
+            el('span', {}, [diffPill(c.id), ' ' + MONTHS[c.start.m].slice(0, 3) + ' ' + c.start.y + (c.cls ? ' · ' + c.cls : '') +
+              (bk.kind === 'pack' ? ' · 3 boats' : c.patrolOnly ? ' · one patrol' : '')])
+          ]));
+        });
+        list.appendChild(grid);
+      });
+
+      var c = careers.filter(function (x) { return x.id === pick.id; })[0], bk = Book.boats[c.id] || {}, cl = classOf(c.boat);
       var one = c.patrolOnly || pick.one;
       detail.appendChild(el('h2', { text: c.label }));
       detail.appendChild(el('p', { class: 'who', text: c.skipper + ' · from ' + D.areaName(c.base) + ' · ' + MONTHS[c.start.m] + ' ' + c.start.y }));
-      detail.appendChild(el('p', { text: c.story || '' }));
+      detail.appendChild(el('div', { class: 'dline' }, [diffPill(c.id), el('span', { text: bk.why || '' })]));
+      var facts = el('ul', { class: 'facts' });
+      if (cl) facts.appendChild(el('li', { html: '<b>' + (c.cls || cl.name) + ' class</b>: attack ' + cl.attack + ' · defence ' + cl.defense +
+        ' · tactical ' + cl.tactical + ' · endurance ' + cl.endurance + ' · range ' + cl.range }));
+      facts.appendChild(el('li', { html: '<b>Torpedoes at the start</b>: ' + (TORP[String(c.torpedo)] || c.torpedo) }));
+      detail.appendChild(facts);
+      detail.appendChild(el('p', { class: 'story', text: c.story || '' }));
       if (c.record) detail.appendChild(el('p', { class: 'rec', text: 'The real ' + (c.patrol || 'patrol') + ': ' + c.record.ships + ' ships, ' + c.record.tons + ',000 t in ' + c.record.weeks + ' weeks. Beat it.' }));
+      var tt = bk.tested && bk.tested[one ? 'patrol' : 'career'];
+      if (tt) detail.appendChild(el('p', { class: 'tested', html: '<b>Tested:</b> the coach played this ' + (one ? 'patrol' : 'career') + ' 100 times. ' +
+        'Came home with Silver or Gold: <b>' + tt.sg + '</b>. Any medal: <b>' + tt.medal + '</b>. Boat lost: <b>' + tt.lost + '</b>.' }));
       detail.appendChild(el('div', { class: 'len' }, [
         el('label', {}, [el('input', { type: 'radio', name: 'len', checked: !one, disabled: c.patrolOnly, onchange: function () { pick.one = false; draw(); } }), ' A career: five patrols, the war goes on around you']),
         el('label', {}, [el('input', { type: 'radio', name: 'len', checked: one, onchange: function () { pick.one = true; draw(); } }), ' One patrol only (shorter)'])
       ]));
       detail.appendChild(el('div', { class: 'row' }, [
         el('button', { class: 'btn', onclick: showTitle, text: 'Back' }),
+        el('button', { class: 'btn', onclick: function () { showHow(0); }, text: 'How to play' }),
         el('button', { class: 'btn primary big', id: 'btn-command', onclick: function () { start(c.id, { patrolGame: !!one }); } }, ['Take command'])
       ]));
     }
-    p.appendChild(el('h1', { text: 'Choose your boat' }));
-    p.appendChild(el('div', { class: 'pick-wrap' }, [grid, detail]));
+    p.appendChild(el('div', { class: 'pick-body' }, [
+      el('div', { class: 'pick-top' }, [el('h1', { text: 'Choose your boat' }), sorts]),
+      el('div', { class: 'pick-wrap' }, [list, detail])
+    ]));
     draw();
     show('title', false); show('picker', true);
   }
@@ -308,6 +422,7 @@
     ]));
     st.appendChild(el('div', { class: 'patrol' }, [el('b', { text: 'Patrol ' + Math.max(1, patrolN + (c.atSea ? 1 : 0)) }),
       el('span', { text: c.atSea ? 'at sea' : 'in port' })]));
+    st.appendChild(el('button', { class: 'tbtn', id: 'btn-text', title: 'Text size: ' + SIZE_NAMES[SIZES.indexOf(PREFS.ts)] + ' (click for the next size)', onclick: function () { cycleTextSize(); renderStrip(); }, text: 'Aa' }));
     st.appendChild(el('button', { class: 'tbtn', id: 'btn-log', onclick: openLog, text: 'Log' }));
     st.appendChild(el('button', { class: 'tbtn', id: 'btn-menu', onclick: openMenu, text: 'Menu' }));
   }
@@ -336,7 +451,7 @@
 
   /* ---------------- the map camera ---------------- */
   function viewRect() {
-    var right = G.screen === 'game' && G.mode !== 'end' ? CARD_W + 30 : 0;
+    var right = G.screen === 'game' && G.mode !== 'end' && !PREFS.pos.card ? CARD_W * PREFS.ts + 30 : 0;
     return { x: 0, y: STRIP_H, w: STAGE_W - right, h: STAGE_H - STRIP_H };
   }
   function kMin() { return Math.max(STAGE_W / MAP_W, STAGE_H / MAP_H); }
@@ -554,6 +669,7 @@
   /* ================= the card ================= */
   function renderCard() {
     var c = $('card'); clear(c);
+    if (G.mode === 'decide' || G.mode === 'beat') c.appendChild(grip(function () { PREFS.pos.card = null; savePrefs(); placePanel(c, null); }));
     if (G.mode === 'decide') decisionCard(c);
     else if (G.mode === 'beat') beatCard(c);
   }
@@ -810,9 +926,11 @@
   function openMenu() {
     modal([
       el('h2', { text: 'Menu' }),
-      el('p', { text: 'Your career is saved after every decision. Seed ' + G.seed + '.' })
+      el('p', { text: 'Your career is saved after every decision. Seed ' + G.seed + '.' }),
+      sizeControl(),
+      el('p', { class: 'more', text: 'Cards and windows can be dragged by their top bar; double-click the bar to put one back.' })
     ], [
-      el('button', { class: 'btn', onclick: function () { closeModal(); showHow(); }, text: 'How it plays' }),
+      el('button', { class: 'btn', onclick: function () { closeModal(); showHow(0); }, text: 'How to play' }),
       el('button', { class: 'btn', onclick: function () { closeModal(); showTitle(); }, text: 'Main menu' }),
       el('button', { class: 'btn primary', onclick: closeModal, text: 'Back to the game' })
     ]);
@@ -820,8 +938,13 @@
 
   function modal(body, buttons, cls) {
     var m = $('modal'); clear(m);
-    var box = el('div', { class: 'mbox ' + (cls || '') }, body.concat([el('div', { class: 'row' }, buttons || [])]));
+    var key = (cls || 'box').split(' ')[0];
+    G.modalPos = G.modalPos || {};
+    var box = el('div', { class: 'mbox ' + (cls || '') }, [grip(function () { G.modalPos[key] = null; placePanel(box, null); })]
+      .concat(body, [el('div', { class: 'row' }, buttons || [])]));
     m.appendChild(box);
+    placePanel(box, G.modalPos[key]);
+    makeDraggable(box, function () { return G.modalPos[key]; }, function (p) { G.modalPos[key] = p; });
     show('modal', true);
   }
   function closeModal() { show('modal', false); }
@@ -840,6 +963,8 @@
   /* ================= start ================= */
   W.addEventListener('resize', fitStage);
   fitStage();
+  applyTextSize();
+  makeDraggable($('card'), function () { return PREFS.pos.card; }, function (p) { PREFS.pos.card = p; savePrefs(); });
   bindLook();
   var q = new URLSearchParams(W.location.search);
   if (q.get('career')) start(q.get('career'), { patrolGame: q.get('one') === '1' }, Number(q.get('seed')) || 0);

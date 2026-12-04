@@ -1,5 +1,17 @@
 # Silent War — Progress
 
+## 2026-12-04 — 1.1.1: readability, a real How to play, a boat picker that guides
+
+- Accomplished (Wan's playtest notes): How to play is now six large pages (your job, the map with an annotated crop of the
+  printed map, a week at sea, the attack, the counterattack, the screen), from the rulebook with its worked examples.
+  Choose your boat sorts by difficulty / year of the war / kind of game, with a reason and tested odds per boat.
+  Text size (4 steps, remembered); cards and windows drag by their top bar; low-contrast grey text darkened/lightened.
+- Decisions: difficulty is measured, not guessed (coach, 100 careers per boat); Tirante marked "first command".
+  "Callback" in the notes read as the combat/counterattack; page 5 covers it.
+- Verified: node --check; 15 node suites 0 failed; Chromium drive of title, all How pages, picker sorts, drag, Largest text,
+  combat at Largest, 0 console errors; play_verify --all: all 10 boats played to the end through the page, 0 errors.
+- Next: Wan plays with the new picker and How to play; push (ask first).
+
 ## 2026-12-03 (cont.) — Silent War 1.1, the guided game, built and played through
 
 - Accomplished: a new page on v1.0's unchanged engine. A Director frames each decision (map or combat board), one card asks it,
