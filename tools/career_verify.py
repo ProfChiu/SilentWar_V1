@@ -16,7 +16,7 @@ import os, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = "file://" + os.path.join(ROOT, "apps", "game", "index.html") + "?brief=0&detail=full&coach=0"
+PAGE = "file://" + os.path.join(ROOT, "apps", "classic", "index.html") + "?brief=0&detail=full&coach=0"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 CAREER = sys.argv[2] if len(sys.argv) > 2 else "wahoo"
 SEED = int(sys.argv[3]) if len(sys.argv) > 3 else 31

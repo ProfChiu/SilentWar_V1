@@ -20,7 +20,7 @@ import json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = "file://" + os.path.join(ROOT, "apps", "game", "index.html")
+PAGE = "file://" + os.path.join(ROOT, "apps", "classic", "index.html")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 fails, checks = [], 0
 

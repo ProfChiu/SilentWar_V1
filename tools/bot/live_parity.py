@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-PAGE = "file://" + os.path.join(ROOT, "apps", "game", "index.html")
+PAGE = "file://" + os.path.join(ROOT, "apps", "classic", "index.html")
 seeds = [int(a) for a in sys.argv[1:]] or list(range(1000, 1006))
 
 FINGERPRINT = """() => {

@@ -7,7 +7,7 @@ Then:  python3 tools/live_verify.py [outdir]
 import sys, os
 from playwright.sync_api import sync_playwright
 
-URL = "http://localhost:8765/apps/game/index.html?seed=1&brief=0&detail=full&coach=0"  # seeded: the patrol always reaches combat, so every check runs
+URL = "http://localhost:8765/apps/classic/index.html?seed=1&brief=0&detail=full&coach=0"  # seeded: the patrol always reaches combat, so every check runs
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 fails, checks = [], 0
 
