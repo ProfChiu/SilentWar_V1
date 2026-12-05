@@ -1,5 +1,11 @@
 # Silent War — Progress
 
+## 2026-12-04 (cont.) — this game's lessons written into the new-boardgame skill
+- Accomplished: the shared new-boardgame skill now carries Silent War's process: standing defaults instead of
+  questions, a build playbook (references/build_playbook.md) and the guided-Director and readability sections of
+  the experience bar. No change to this game's code.
+- Next: unchanged from below (Wan plays 1.1.1; push, ask first).
+
 ## 2026-12-04 — 1.1.1: readability, a real How to play, a boat picker that guides
 
 - Accomplished (Wan's playtest notes): How to play is now six large pages (your job, the map with an annotated crop of the
