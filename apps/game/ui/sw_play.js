@@ -12,7 +12,7 @@
 
   var W = window, Map_ = W.SWMap, Career = W.SWCareer, Combat = W.SWCombat, Patrol = W.SWPatrol,
       Units = W.SWUnits, Guide = W.SWGuide, Goal = W.SWGoal, Data = W.SWCampaignData,
-      Dice = W.SWDice, D = W.SWDirector, Teacher = W.SWTeacher, Book = W.SWGuidebook;
+      Dice = W.SWDice, D = W.SWDirector, Teacher = W.SWTeacher, Book = W.SWGuidebook, Tokens = W.SWTokens;
 
   var STAGE_W = 1600, STAGE_H = 900, STRIP_H = 52, CARD_W = 430;
   var MAP_W = Map_.imageSize.w, MAP_H = Map_.imageSize.h;
@@ -330,6 +330,7 @@
     show('title', false); show('picker', false); closeModal();
     var img = $('mapimg');
     if (!img.getAttribute('src')) img.src = Map_.image;
+    G.tkInstant = true;
     frameIds([D.boatPlace(G.s)], { instant: true, min: 1400 });
   }
 
@@ -352,6 +353,7 @@
 
   function next() {
     var s = G.s;
+    G.cardAway = false; $('card').classList.remove('away');
     if (s.done) return showEnd();
     var pats = s.career.patrols || [];
     if (pats.length > (G.patrolsSeen || 0)) { G.patrolsSeen = pats.length; return showPatrolReport(pats[pats.length - 1]); }
@@ -367,7 +369,7 @@
     G.mode = 'decide';
     G.whyOpen = false;
     render();
-    frameShot();
+    afterMove(frameShot);
   }
 
   function beatTitle(a) {
@@ -395,6 +397,7 @@
   function render() {
     renderStrip();
     renderScene();
+    renderTokens();
     renderCard();
     renderTicker();
   }
@@ -443,6 +446,7 @@
   function renderScene() {
     var combat = inCombat();
     show('combat', combat);
+    show('looks', G.screen === 'game' && !combat);
     $('world').style.visibility = combat ? 'hidden' : '';
     $('marks').style.visibility = combat ? 'hidden' : '';
     $('chips').style.visibility = combat ? 'hidden' : '';
@@ -458,7 +462,7 @@
   function clampCam(c) {
     var k = Math.max(kMin(), Math.min(1.0, c.k));
     var tx = Math.min(0, Math.max(STAGE_W - MAP_W * k, c.tx));
-    var ty = Math.min(0, Math.max(STAGE_H - MAP_H * k, c.ty));
+    var ty = Math.min(STRIP_H, Math.max(STAGE_H - MAP_H * k, c.ty));
     return { k: k, tx: tx, ty: ty };
   }
   function camFor(box) {
@@ -508,6 +512,7 @@
   function applyCam() {
     var c = G.cam;
     $('world').style.transform = 'translate(' + c.tx + 'px,' + c.ty + 'px) scale(' + c.k + ')';
+    if (TK) TK.scale(c.k);
     if (!inCombat()) renderMarks();
   }
   function toScreen(x, y) { return { x: x * G.cam.k + G.cam.tx, y: y * G.cam.k + G.cam.ty }; }
@@ -540,9 +545,51 @@
     }, { passive: false });
     $('recentre').addEventListener('click', function () { frameShot(); if (G.mode === 'beat') frameBeat(); });
   }
+  /* Quick looks at the printed board: the war's tracks, the bases, then back to the boat. */
+  var LOOKS = [
+    ['The war', 'date, war period, torpedo, tonnage, ships, subs lost', { x: 60, y: 60, w: 2900, h: 1520 }],
+    ['The bases', 'ready, repair and hold boxes', { x: 3620, y: 40, w: 700, h: 2130 }],
+    ['My boat', 'back to where the decision is', null]
+  ];
+  function renderLooks() {
+    var box = $('looks'); clear(box);
+    LOOKS.forEach(function (l) {
+      box.appendChild(el('button', { title: l[1], 'data-look': l[0], onclick: function () {
+        if (inCombat()) return;
+        G.cardAway = l[0] === 'The bases'; $('card').classList.toggle('away', G.cardAway);
+        if (l[2]) { moveCam(camFor(l[2])); lookedAround(); } else { frameShot(); if (G.mode === 'beat') frameBeat(); }
+      }, text: l[0] }));
+    });
+  }
   function lookedAround() { if (!G.looked) { G.looked = true; show('recentre', true); } }
 
-  /* ---------------- map marks: rings, chips, the boat ---------------- */
+  /* ---------------- the board's counters: dates, war, tallies, bases, the boat ---------------- */
+  var TK = null;
+  function neighbors(id) {
+    var out = (Map_.adjacency[id] || []).slice(), B = Data.bases;
+    if (B[id]) B[id].links.forEach(function (a) { if (out.indexOf(a) < 0) out.push(a); });
+    Object.keys(B).forEach(function (b) { if (B[b].links.indexOf(id) > -1 && out.indexOf(b) < 0) out.push(b); });
+    return out;
+  }
+  /* When the boat has just been moved, the camera follows it first; the decision's own view comes after. */
+  function afterMove(fn) {
+    var mv = TK && TK.moved();
+    G.moveSeq = (G.moveSeq || 0) + 1;
+    if (!mv || PREFS.motion === false) { fn(); return; }
+    var id = G.moveSeq;
+    moveCam(camFor(boxOf(mv.pts.map(function (p) { return { x: p.x, y: p.y, r: 150 }; }), 1100)));
+    setTimeout(function () { if (G.moveSeq === id && G.screen === 'game') fn(); }, mv.ms + 350);
+  }
+  function renderTokens() {
+    if (!TK) TK = W.SWTokenLayer.create($('tokens'), { place: D.place, graph: neighbors });
+    if (!G.s || G.screen !== 'game') { TK.clear(); return; }
+    TK.scale(G.cam.k);
+    TK.sync(Tokens.desired(G.s, { Units: Units, boatPoint: D.boatPoint, place: D.place, areaName: D.areaName, baseName: D.areaName }),
+      { instant: G.tkInstant || PREFS.motion === false });
+    G.tkInstant = false;
+  }
+
+  /* ---------------- map marks: rings and chips ---------------- */
   function renderMarks() {
     var m = $('marks'), chips = $('chips');
     clear(m); clear(chips);
@@ -584,15 +631,6 @@
     if (G.panelHi && G.mode === 'beat') {
       var rr = G.panelHi.rect, a1 = toScreen(rr[0] * MAP_W, rr[1] * MAP_H), a2 = toScreen(rr[2] * MAP_W, rr[3] * MAP_H);
       m.appendChild(svg('rect', { x: a1.x - 4, y: a1.y - 4, width: a2.x - a1.x + 8, height: a2.y - a1.y + 8, class: 'cell' }));
-    }
-    // the boat
-    var sailing = G.mode === 'decide' && G.s.phase === 'base' && sh && Object.keys(sh.board.areas).length;
-    var bp = sailing ? D.place(G.s.career.base) : D.boatPoint(G.s);
-    if (bp) {
-      var q2 = toScreen(bp.x, bp.y), sz = Math.max(46, Math.min(84, 150 * k));
-      var bu = Units.boat(G.s.career.boat), art = bu ? (G.s.sub.side === 'transit' || !G.s.career.atSea ? Units.transitArt(bu) : Units.art(bu)) : IMG + 'gato.gif';
-      chips.appendChild(el('div', { class: 'boat', style: { left: (q2.x - sz / 2) + 'px', top: (q2.y - sz / 2 - (bp.onDisplay ? 0 : bp.r * k * 0.78)) + 'px', width: sz + 'px', height: sz + 'px' } },
-        [el('img', { src: art, alt: boatShort(), onerror: function () { this.src = Units.art(bu); } })]));
     }
   }
 
@@ -762,7 +800,7 @@
       if (pn && pn.rect) { G.panelHi = pn; break; }
     }
     render();
-    frameBeat();
+    afterMove(frameBeat);
   }
   function frameBeat() {
     if (inCombat()) return;
@@ -923,11 +961,20 @@
   }
   function closeDrawer() { show('drawer', false); }
 
+  function motionControl() {
+    var on = PREFS.motion !== false;
+    var b = el('button', { class: 'btn', id: 'btn-motion', onclick: function () {
+      PREFS.motion = !(PREFS.motion !== false); savePrefs();
+      b.textContent = 'Counter motion: ' + (PREFS.motion === false ? 'off' : 'on');
+    }, text: 'Counter motion: ' + (on ? 'on' : 'off') });
+    return el('p', { class: 'more' }, [b, ' The board\'s counters slide from space to space.']);
+  }
   function openMenu() {
     modal([
       el('h2', { text: 'Menu' }),
       el('p', { text: 'Your career is saved after every decision. Seed ' + G.seed + '.' }),
       sizeControl(),
+      motionControl(),
       el('p', { class: 'more', text: 'Cards and windows can be dragged by their top bar; double-click the bar to put one back.' })
     ], [
       el('button', { class: 'btn', onclick: function () { closeModal(); showHow(0); }, text: 'How to play' }),
@@ -966,6 +1013,7 @@
   applyTextSize();
   makeDraggable($('card'), function () { return PREFS.pos.card; }, function (p) { PREFS.pos.card = p; savePrefs(); });
   bindLook();
+  renderLooks();
   var q = new URLSearchParams(W.location.search);
   if (q.get('career')) start(q.get('career'), { patrolGame: q.get('one') === '1' }, Number(q.get('seed')) || 0);
   else showTitle();

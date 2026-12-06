@@ -43,3 +43,25 @@ error, stall, or a choice with nothing to press; `--resume-at N` reloads mid-car
 - **Drag** the card and any window by its top bar (grip, step line or heading); double-click the grip to put it back. The
   card's place is remembered; the camera stops reserving room on the right once the card has been moved.
 - **Contrast**: the grey texts were raised (muted ink #4a4236 on paper; light text on navy #d3dde6; the week track #b7c6d4).
+
+## 1.2.0 (2026-12-06): the board shows the war (Wan: "place all the tokens on the board and animate them")
+The printed spaces now hold the game's own counters, so the status reads off the board. The top bar stays as a second
+reading, so a wrong counter shows up as a disagreement. The engine is untouched.
+- **Date**: Month, Year and Week markers on their tracks. **War Period** and **Torpedo value** markers on theirs. Positions
+  are the Vassal module's own regions (`Source/Silent_War.vmod`, buildFile), so they are exact.
+- **Tallies** (all boats, as printed): tons sunk (x1000 / x100 / x10 / x1), ships sunk (x100 / x10 / x1) and subs lost
+  (x10 / x1) on the four tally columns; each counter carries its digit in a small label because it covers the printed one.
+  Ships wrap past 999 (the track has no thousands). Columns/rows were measured off the scan.
+- **Bases**: your boat sits in its Ready for Sea / Pier Side / Broom / Repair 3-2-1 / Hold box on the five base panels (zones
+  from the module); a base that is not open (or has fallen) is veiled "NOT OPEN". The West Coast box for overhaul.
+- **On the boat**: Spotted, Damaged (x2), RTB, Super Skipper (+n) and wolfpack mates ride with the counter and drop on when they apply.
+- **On the map**: an ULTRA counter on each ULTRA area [7.0]; a tender counter at each forward base [21.2].
+- **Motion**: markers slide to the next box (CSS transition); the boat follows its trip (base box, harbour, each area along the
+  pale lines, found by the map's adjacency) and the camera follows it first, then goes to the decision's own view. New counters
+  drop in. Menu: "Counter motion" on/off (also off under reduced-motion). A saved game or a new career places counters at once.
+- **Looks**: three buttons on the map, The war (tracks), The bases (the card slides away) and My boat.
+- The boat is no longer redrawn per camera step; it lives in the map layer (`ui/sw_tokens.js` pure placement,
+  `ui/sw_tokenlayer.js` drawing). `tools/test_sw_tokens.js` plays four careers and reads every counter back off its space
+  against the state (6,696 checks).
+- Not on the board: Wolfpack Experience (this map has no printed track for it), the other fleet boats (a tally by design),
+  and the Graveyard (its own tab).

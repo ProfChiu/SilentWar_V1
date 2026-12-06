@@ -1,5 +1,19 @@
 # Silent War — Progress
 
+## 2026-12-06 — 1.2.0: the status lives on the board, and the counters move
+
+- Accomplished: the printed spaces now hold the game's counters: Month/Year/Week, War Period, Torpedo value, the tons / ships /
+  subs-lost tally columns, your boat in its base box (Ready, Pier Side, Broom, Repair 1-3, Hold) with Spotted / Damaged / RTB /
+  Super Skipper on it, ULTRA on its areas, tenders at forward bases, a "NOT OPEN" veil on closed bases. Everything slides: the week
+  marker steps, tally counters move to the next row, the boat travels base -> areas with the camera following, then the decision.
+  Menu has Counter motion on/off. Three look buttons: The war, The bases, My boat. Top bar kept as a cross-check.
+- Decisions (Wan): all of it in one pass; the rest of the fleet stays a tally. Mine: positions come from the Vassal module's own
+  regions/zones (exact), tallies measured off the scan; counters carry a digit label because they cover the printed number.
+- Verified: node --check; 16 node suites 0 failed (new test_sw_tokens: 6,696 checks reading every counter back against the state);
+  live Chromium drives (tracks, bases, boat trip, 0 console errors); play_verify tang PASS. Full --all sweep run at the end.
+- Next: Wan plays 1.2 and checks the counters against the top bar; no printed Wolfpack Experience track on this map (left off);
+  decide whether the fleet campaign / scenarios come over from classic; push (ask first).
+
 ## 2026-12-04 (cont.) — this game's lessons written into the new-boardgame skill
 - Accomplished: the shared new-boardgame skill now carries Silent War's process: standing defaults instead of
   questions, a build playbook (references/build_playbook.md) and the guided-Director and readability sections of

@@ -7,7 +7,8 @@ var strip = require('./_strip.js');
 t.suite('architecture');
 
 var GAME = path.join(__dirname, '..', 'apps', 'game');
-var UI = 'ui/sw_play.js';   // v1.1: the guided game (v1.0's swui.js is in apps/classic)
+var UI = 'ui/sw_play.js';
+var UI_LAYERS = ['ui/sw_tokenlayer.js'];   // the board's counters: the other file that draws   // v1.1: the guided game (v1.0's swui.js is in apps/classic)
 
 function walk(dir, out) {
   fs.readdirSync(dir).forEach(function (f) {
@@ -24,7 +25,7 @@ t.ok(files.length >= 11, 'found the module set (' + files.length + ' js files)')
 files.forEach(function (full) {
   var rel = path.relative(GAME, full);
   var src = strip(fs.readFileSync(full, 'utf8'));
-  var isUI = rel === UI;
+  var isUI = rel === UI || UI_LAYERS.indexOf(rel) > -1;
   if (isUI) return;
   t.ok(src.indexOf('Math.random') === -1, rel + ' has no Math.random');
   t.ok(src.indexOf('document.') === -1, rel + ' does not touch document');

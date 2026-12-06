@@ -11,7 +11,7 @@
 <div id="stage">
 
   <!-- The sea: the printed map, the camera moves it. -->
-  <div id="world"><img id="mapimg" alt="Silent War map" draggable="false"></div>
+  <div id="world"><img id="mapimg" alt="Silent War map" draggable="false"><div id="tokens"></div></div>
   <svg id="marks" width="1600" height="900"></svg>
   <div id="chips"></div>
 
@@ -22,6 +22,7 @@
   <aside id="card"></aside>
   <div id="ticker"></div>
   <button id="recentre" hidden>Back to the decision</button>
+  <div id="looks" hidden></div>
   <aside id="drawer" hidden></aside>
 
   <section id="title" class="screen"></section>
@@ -64,6 +65,8 @@
 <script src="version.js"></script>
 <script src="ui/sw_director.js"></script>
 <script src="ui/sw_guidebook.js"></script>
+<script src="ui/sw_tokens.js"></script>
+<script src="ui/sw_tokenlayer.js"></script>
 <script src="ui/sw_play.js"></script>
 </body>
 </html>
