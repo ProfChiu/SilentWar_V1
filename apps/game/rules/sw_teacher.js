@@ -108,15 +108,22 @@
             var near = Combat.eligibleColumns({ sub: { column: a.column } });
             var inReach = state.units.filter(function (u) { return near.indexOf(u.column) > -1; });
             var n = inReach.length, sc = n;
-            if (opts.careful && T_.colOn) {
+            /* opts.flags (the guided page): the same reading of the flags, lightly
+             * weighted, and never a column with nothing in reach. */
+            if (opts.flags || (opts.careful && T_.colOn)) {
               /* Phase 9: the boat must reveal up to its Tactical rating, and every
                * escort revealed adds its ASW [14.2A1]: place where the merchant
                * flags are, away from the battle flags. */
               var m = inReach.filter(function (u) { return Combat.backOf(u) === 'merchant'; }).length;
-              sc = Math.min(m, state.sub.tactical) * 2 + m * 0.5 - (n - m) * T_.col;
+              sc = n === 0 ? -1e6 : Math.min(m, state.sub.tactical) * 2 + m * 0.5 - (n - m) * (opts.flags ? 0.25 : T_.col);
             }
             if (sc > bestS + 1e-9) { bestS = sc; bestN = n; bestCol = a; }
           });
+          if (opts.flags) {
+            var near2 = Combat.eligibleColumns({ sub: { column: bestCol.column } });
+            var cargo = state.units.filter(function (u) { return near2.indexOf(u.column) > -1 && Combat.backOf(u) === 'merchant'; }).length;
+            return { action: bestCol, why: 'Column ' + bestCol.column + ': merchant flags in reach ' + cargo + ', war flags ' + (bestN - cargo) + '.' };
+          }
           return { action: bestCol, why: 'Column ' + bestCol.column + ': it reaches ' + bestN + ' of the ' + state.units.length +
                    ' counters (its own column and the ones beside it).' };
         }
@@ -313,6 +320,20 @@
       if (t === 'rtb' && !state.sub.damaged) {
         return { grade: 'poor', say: 'Heading home ends the patrol\'s chances to score. The Endurance roll will send the boat home when it must.',
                  better: 'Search' };
+      }
+      if (t === 'place' && opts.flags) {
+        var look = function (col) {
+          var near = Combat.eligibleColumns({ sub: { column: col } });
+          var u = state.units.filter(function (x) { return near.indexOf(x.column) > -1; });
+          var m = u.filter(function (x) { return Combat.backOf(x) === 'merchant'; }).length;
+          return { n: u.length, m: m, war: u.length - m };
+        };
+        var mine = look(action.column);
+        var bestM = Math.max.apply(null, ['A', 'B', 'C', 'D'].map(function (c) { return look(c).m; }));
+        if (mine.n === 0) return { grade: 'poor', say: 'From column ' + action.column + ' nothing is in reach: this fight is over before it starts.' };
+        if (bestM - mine.m >= 2) return { grade: mine.m * 2 <= bestM ? 'poor' : 'hint', say: 'Column ' + action.column + ' reaches ' + mine.m +
+          ' merchant flags and ' + mine.war + ' war flags; another column reaches ' + bestM + ' merchant flags.' };
+        return { grade: 'good', say: null };
       }
       if (t === 'place') {
         var reach = function (col) {

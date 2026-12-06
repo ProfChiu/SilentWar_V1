@@ -65,3 +65,11 @@ reading, so a wrong counter shows up as a disagreement. The engine is untouched.
   against the state (6,696 checks).
 - Not on the board: Wolfpack Experience (this map has no printed track for it), the other fleet boats (a tally by design),
   and the Graveyard (its own tab).
+
+## 1.3.0: one card per result
+
+- `ui/sw_story.js` (pure) turns an action's records into cards: title, result, the Chief's line and hint, what to draw, what
+  changes on the board while the card is up, and where the camera looks. `tools/test_sw_story.js` checks coverage.
+- `assets/guide/` holds copies of CPO Edith Johanson sprites from `~/_CLAUDE/_ASSETS/Characters/WW2/Allies/`.
+- Face-down counters show the merchant or war flag on their backs. The coach option `flags` (guided page only) reads them.
+- The decision and result panel is fixed at 760 x 826 and no longer draggable.

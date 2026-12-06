@@ -14,12 +14,14 @@
       Units = W.SWUnits, Guide = W.SWGuide, Goal = W.SWGoal, Data = W.SWCampaignData,
       Dice = W.SWDice, D = W.SWDirector, Teacher = W.SWTeacher, Book = W.SWGuidebook, Tokens = W.SWTokens;
 
-  var STAGE_W = 1600, STAGE_H = 900, STRIP_H = 52, CARD_W = 430;
+  var STAGE_W = 1600, STAGE_H = 900, STRIP_H = 52, CARD_W = 760;
   var MAP_W = Map_.imageSize.w, MAP_H = Map_.imageSize.h;
   var SAVE_KEY = 'silentwar.v11.save2', PREFS_KEY = 'silentwar.v11.prefs';
   var SIZES = [1, 1.15, 1.3, 1.5], SIZE_NAMES = ['Normal', 'Large', 'Larger', 'Largest'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var IMG = '../../Source/images/';
+  var Story = W.SWStory, GUIDE_ART = 'assets/guide/';
+  var GUIDE_NAME = 'Chief Johanson';
 
   var G = {
     screen: 'title', s: null, dice: null, seed: 0, careerId: null, opts: {}, teacher: null,
@@ -81,7 +83,6 @@
     st.style.setProperty('--tsS', Math.min(ts, 1.2));
     st.style.setProperty('--tsP', Math.min(ts, 1.25));
     Array.prototype.forEach.call(document.querySelectorAll('.tsize button'), function (b) { b.classList.toggle('on', Number(b.getAttribute('data-ts')) === ts); });
-    placePanel($('card'), PREFS.pos.card);
   }
   function setTextSize(ts) { PREFS.ts = ts; savePrefs(); applyTextSize(); }
   function cycleTextSize() { setTextSize(SIZES[(SIZES.indexOf(PREFS.ts) + 1) % SIZES.length]); }
@@ -307,7 +308,7 @@
     G.dice = Dice.seeded(G.seed);
     G.s = Career.create(careerId, G.opts);
     G.patrolsSeen = 0;
-    G.teacher = Teacher.create(W);
+    G.teacher = Teacher.create(W, { flags: true });
     enterGame();
     // The opening records (career begins, deployment) are the first beat.
     var recs = G.s.log.slice();
@@ -321,7 +322,7 @@
     for (var i = 0; i < sv.draws; i++) G.dice.rollDie(10);
     G.s = sv.state; G.seen = G.s.log.length;
     G.patrolsSeen = (G.s.career.patrols || []).length;
-    G.teacher = Teacher.create(W);
+    G.teacher = Teacher.create(W, { flags: true });
     enterGame();
     next();
   }
@@ -336,7 +337,7 @@
 
   /* ================= the loop ================= */
   function act(a, quiet) {
-    var before = G.s.log.length, phase0 = G.s.phase;
+    var before = G.s.log.length, phase0 = G.s.phase, was = snapshot(G.s);
     try {
       if (!Career.isLegal(G.s, a)) throw new Error('not a legal action: ' + JSON.stringify(a));
       Career.apply(G.s, a, G.dice);
@@ -347,9 +348,15 @@
     G.seen = G.s.log.length;
     save();
     var recs = G.s.log.slice(before);
-    if (D.pauses(a, recs)) showBeat(beatTitle(a), recs, a, phase0);
+    if (D.pauses(a, recs)) showBeat(beatTitle(a), recs, a, phase0, was);
     else next();
   }
+
+  function snapshot(s) {
+    return JSON.parse(JSON.stringify(s, function (k, v) { return k === 'log' ? undefined : v; }));
+  }
+  /* While a card is up the board shows the war as far as the cards have told it. */
+  function shownState() { return G.mode === 'beat' && G.beat && G.beat.view ? G.beat.view : G.s; }
 
   function next() {
     var s = G.s;
@@ -403,7 +410,7 @@
   }
 
   function renderStrip() {
-    var s = G.s, st = $('strip'); clear(st);
+    var s = shownState(), st = $('strip'); clear(st);
     if (!s) return;
     var c = s.career, rate = Goal.rateCareer(s);
     var patrolN = (c.patrols || []).length + (c.atSea ? 0 : 0);
@@ -432,7 +439,7 @@
 
   function renderTicker() {
     var s = G.s, t = $('ticker'); clear(t);
-    if (!s || !s.log.length || inCombat()) return;
+    if (!s || !s.log.length || inCombat() || G.mode === 'beat') return;
     var r = s.log[s.log.length - 1];
     t.appendChild(el('span', { text: words(r.context) + ': ' + words(r.result) }));
   }
@@ -455,13 +462,15 @@
 
   /* ---------------- the map camera ---------------- */
   function viewRect() {
-    var right = G.screen === 'game' && G.mode !== 'end' && !PREFS.pos.card ? CARD_W * PREFS.ts + 30 : 0;
+    var right = G.screen === 'game' && G.mode !== 'end' && !G.cardAway ? CARD_W + 30 : 0;
     return { x: 0, y: STRIP_H, w: STAGE_W - right, h: STAGE_H - STRIP_H };
   }
-  function kMin() { return Math.max(STAGE_W / MAP_W, STAGE_H / MAP_H); }
+  /* The card covers the right of the stage: the map only has to fill what is left of it, and may slide that
+   * much further, so an area on the map's east side can still be brought out from under the card. */
+  function kMin() { return Math.max(viewRect().w / MAP_W, STAGE_H / MAP_H); }
   function clampCam(c) {
     var k = Math.max(kMin(), Math.min(1.0, c.k));
-    var tx = Math.min(0, Math.max(STAGE_W - MAP_W * k, c.tx));
+    var tx = Math.min(0, Math.max(viewRect().w - MAP_W * k, c.tx));
     var ty = Math.min(STRIP_H, Math.max(STAGE_H - MAP_H * k, c.ty));
     return { k: k, tx: tx, ty: ty };
   }
@@ -584,7 +593,7 @@
     if (!TK) TK = W.SWTokenLayer.create($('tokens'), { place: D.place, graph: neighbors });
     if (!G.s || G.screen !== 'game') { TK.clear(); return; }
     TK.scale(G.cam.k);
-    TK.sync(Tokens.desired(G.s, { Units: Units, boatPoint: D.boatPoint, place: D.place, areaName: D.areaName, baseName: D.areaName }),
+    TK.sync(Tokens.desired(shownState(), { Units: Units, boatPoint: D.boatPoint, place: D.place, areaName: D.areaName, baseName: D.areaName }),
       { instant: G.tkInstant || PREFS.motion === false });
     G.tkInstant = false;
   }
@@ -648,7 +657,7 @@
       var stack = el('div', { class: 'stack' });
       s.units.filter(function (u) { return u.column === col && !u.returned; }).forEach(function (u) { stack.appendChild(counter(u, sh)); });
       lane.appendChild(stack);
-      var boats = (s.pc && s.pc.order ? s.pc.order : [s.sub]).filter(function (m) { return m.column === col && !m.sunk; });
+      var boats = (s.pc && s.pc.order ? s.pc.order : [shownState().sub.column ? shownState().sub : s.sub]).filter(function (m) { return m.column === col && !m.sunk; });
       if (boats.length) {
         var row = el('div', { class: 'subrow' });
         boats.forEach(function (m) { row.appendChild(subToken(m)); });
@@ -661,11 +670,22 @@
   function counter(u, sh) {
     var s = G.s, pc = Combat.piece(u), acts = sh && sh.board.units[u.uid];
     var al = (s.allocations || []).filter(function (a) { return a.unit === u.uid; })[0];
-    var cls = 'ctr' + (u.revealed ? ' up' : ' down') + (u.sunk ? ' sunk' : '') + (u.damaged ? ' dmg' : '') + (acts ? ' live' : '') + (al ? ' aimed' : '');
+    /* A result still to be told is not stamped on the board yet; the ship being told about is lit. */
+    var now = false;
+    if (G.mode === 'beat' && G.beat) {
+      var about = function (k) { return k.record && k.show.some(function (v) { return v.type === 'ship' && v.unit === u.uid; }); };
+      now = about(G.beat.cards[G.beat.i]);
+      if (G.beat.cards.slice(G.beat.i + 1).some(function (k) { return about(k) && /^Attack Results|^Enemy Sub/.test(k.record.table); })) {
+        var old = (G.beat.was.units || []).filter(function (x) { return x.uid === u.uid; })[0] || {};
+        u = Object.assign({}, u, { sunk: !!old.sunk, damaged: !!old.damaged });
+      }
+    }
+    var cls = 'ctr' + (now ? ' told' : '') + (u.revealed ? ' up' : ' down') + (u.sunk ? ' sunk' : '') + (u.damaged ? ' dmg' : '') + (acts ? ' live' : '') + (al ? ' aimed' : '');
     var n = el('div', { class: cls, 'data-uid': u.uid, title: D.shipName(u),
       onclick: acts ? function () { choose(acts[0]); } : null });
     if (u.revealed && pc && pc.art) n.appendChild(el('img', { src: pc.art, alt: D.shipName(u) }));
-    else n.appendChild(el('div', { class: 'back' }, [el('span', { text: '?' }), el('small', { text: 'cup ' + (u.cup || '') })]));
+    else n.appendChild(el('div', { class: 'back' }, [el('img', { class: 'flag', alt: Combat.backOf(u) === 'merchant' ? 'merchant flag' : 'war flag', src: IMG + 'flag_' + Combat.backOf(u) + '.gif' }),
+      el('small', { text: (Combat.backOf(u) === 'merchant' ? 'cargo' : 'warship') + (u.cup ? ' · cup ' + u.cup : '') })]));
     if (u.revealed && pc) n.appendChild(el('div', { class: 'cap', text: capOf(pc) }));
     if (u.tdc !== null && u.tdc !== undefined) {
       n.appendChild(el('img', { class: 'tdc', alt: 'TDC', src: u.tdcRevealed ? tdcArt(u.tdc) : IMG + 'tdc_front.png' }));
@@ -707,32 +727,61 @@
   /* ================= the card ================= */
   function renderCard() {
     var c = $('card'); clear(c);
-    if (G.mode === 'decide' || G.mode === 'beat') c.appendChild(grip(function () { PREFS.pos.card = null; savePrefs(); placePanel(c, null); }));
     if (G.mode === 'decide') decisionCard(c);
     else if (G.mode === 'beat') beatCard(c);
   }
 
+  function guide(pose, say, hint, mood) {
+    return el('div', { class: 'guide ' + (mood || '') }, [
+      el('img', { class: 'chief', src: GUIDE_ART + pose + '.png', alt: GUIDE_NAME }),
+      el('div', { class: 'bubble' }, [el('span', { class: 'by', text: GUIDE_NAME }),
+        say ? el('p', { class: 'say', text: say }) : null, hint ? el('p', { class: 'hint', text: hint }) : null])
+    ]);
+  }
+  var DECIDE_POSE = [[/^14\.11|^12|^15\.[0-9]$|^5/, 'chart-point'], [/^13/, 'periscope'], [/^14\.7/, 'bust-gesturing'], [/^14/, 'torpedo-maintenance'],
+                     [/^1[89]/, 'damage-control'], [/^(8|9|10|base)/, 'speaking-clipboard']];
+
   function decisionCard(c) {
     var sh = G.shot, s = G.s;
     c.className = 'decide';
-    c.appendChild(el('div', { class: 'step' }, [sh.step[0], el('span', { text: '[' + sh.step[1] + ']' })]));
-    c.appendChild(el('h2', { text: sh.title }));
-    if (s.career.atSea) c.appendChild(condition());
-    if (sh.text) c.appendChild(el('p', { class: 'lead', text: sh.text }));
-    if (sh.attack) c.appendChild(attackPanel());
-    var list = el('div', { class: 'choices' });
+    var body = el('div', { class: 'dbody' });
+    body.appendChild(el('div', { class: 'step' }, [sh.step[0], el('span', { text: 'your decision [' + sh.step[1] + ']' })]));
+    body.appendChild(el('h2', { text: sh.title }));
+    var pose = 'bust-speaking';
+    for (var i = 0; i < DECIDE_POSE.length; i++) if (DECIDE_POSE[i][0].test(s.phase)) { pose = DECIDE_POSE[i][1]; break; }
+    var column = s.phase === '14.11';
+    var advice = sh.teach && sh.teach.why;
+    if (sh.text || advice) body.appendChild(guide(pose, column ? 'Look at the flags. A merchant flag is cargo: a prize that cannot shoot back. A war flag is a warship, maybe an escort.' : sh.text,
+      advice ? '★ I would: ' + advice : null));
+    if (s.career.atSea) body.appendChild(condition());
+    if (sh.attack) body.appendChild(attackPanel());
+    var list = el('div', { class: 'choices' + (column ? ' columns' : sh.choices.length > 4 ? ' pairs' : '') });
     sh.choices.forEach(function (ch, i) {
+      var inner = column && ch.action.column ? columnTile(ch) :
+        [el('b', { text: (ch.suggested ? '★ ' : '') + ch.label }), ch.sub ? el('small', { text: ch.sub }) : null];
       list.appendChild(el('button', { class: 'choice' + (ch.primary ? ' primary' : '') + (ch.suggested ? ' sug' : ''), 'data-i': i,
-        'data-type': ch.action.type, onclick: function () { choose(ch.action); } }, [
-        el('b', { text: (ch.suggested ? '★ ' : '') + ch.label }), ch.sub ? el('small', { text: ch.sub }) : null
-      ]));
+        'data-type': ch.action.type, onclick: function () { choose(ch.action); } }, inner));
     });
-    c.appendChild(list);
-    if (sh.more) c.appendChild(el('p', { class: 'more', text: sh.more }));
-    sh.refused.forEach(function (r) { c.appendChild(el('p', { class: 'refused', text: '✕ ' + r.why })); });
-    if (sh.teach && sh.teach.why) c.appendChild(el('p', { class: 'coach' }, [el('b', { text: 'Coach ★ ' }), sh.teach.why]));
-    var why = el('details', { class: 'why' }, [el('summary', { text: 'Why? The rule' }), el('p', { text: sh.why || 'See rule ' + sh.step[1] + '.' })]);
-    c.appendChild(why);
+    body.appendChild(list);
+    if (column) body.appendChild(el('p', { class: 'more', text: 'You can reveal and attack your own column and the ones beside it. A shot into a neighbouring column is 1 harder. Escorts in those same columns shoot back.' }));
+    if (sh.more) body.appendChild(el('p', { class: 'more', text: sh.more }));
+    sh.refused.forEach(function (r) { body.appendChild(el('p', { class: 'refused', text: '✕ ' + r.why })); });
+    body.appendChild(el('details', { class: 'why' }, [el('summary', { text: 'Why? The rule' }), el('p', { text: sh.why || 'See rule ' + sh.step[1] + '.' })]));
+    c.appendChild(body);
+  }
+  /* What a column gets you: the flags on the backs of everything it reaches. */
+  function columnTile(ch) {
+    var col = ch.action.column, near = Combat.eligibleColumns({ sub: { column: col } });
+    var inReach = G.s.units.filter(function (u) { return near.indexOf(u.column) > -1; });
+    var cargo = inReach.filter(function (u) { return Combat.backOf(u) === 'merchant'; }).length;
+    var here = inReach.filter(function (u) { return u.column === col; }).length;
+    function flags(kind, n, label) {
+      var row = el('span', { class: 'flagrow' }, [el('img', { src: IMG + 'flag_' + kind + '.gif', alt: '' }), el('em', { text: '× ' + n }), el('span', { text: label })]);
+      return row;
+    }
+    return [el('b', { text: (ch.suggested ? '★ ' : '') + 'Column ' + col }),
+            flags('merchant', cargo, 'cargo to sink'), flags('battle', inReach.length - cargo, 'may shoot back'),
+            el('small', { text: here + ' straight ahead, ' + (inReach.length - here) + ' to the side (+1 harder)' })];
   }
 
   function attackPanel() {
@@ -786,11 +835,24 @@
   }
 
   /* ---------------- beats: what happened, then Continue ---------------- */
-  function showBeat(title, recs, action, phase0) {
+  function showBeat(title, recs, action, phase0, was) {
     G.mode = 'beat';
     G.beat = { title: title, recs: recs, action: action, phase: phase0 || G.s.phase,
                mapFirst: !!(action && (action.type === 'search' || action.type === 'quick')) };
-    var ac = recs.filter(function (r) { return /Area Activity/.test(r.table) && r.die !== null; })[0];
+    was = was || snapshot(G.s);
+    G.beat.cards = Story.cards(recs, was, G.s, { words: words, areaName: D.areaName,
+      unitName: function (uid) { var u = Combat.unit(G.s, uid) || was.units && was.units.filter(function (x) { return x.uid === uid; })[0]; return u ? D.shipName(u) : null; } });
+    G.beat.was = was;
+    G.beat.view = snapshot(was);
+    showStep(0);
+  }
+  /* Card i of the beat: move the counters it talks about, light what it read, look there. */
+  function showStep(i) {
+    var card = G.beat.cards[i], recs = card.record ? [card.record] : [];
+    G.beat.i = i;
+    Story.apply(G.beat.view, card.patch, snapshot(G.s));
+    var ac = G.beat.recs.filter(function (r) { return /Area Activity/.test(r.table) && r.die !== null; })[0];
+    if (card.record && !/Area Activity|Contact Table|Engagement/.test(card.record.table)) ac = null;
     G.hilite = ac ? { area: (/— (\w+)/.exec(ac.context) || [])[1] || G.s.area, row: ['W1', 'W2', 'W3', 'W4'].indexOf(G.s.warPeriod), die: ac.die } : null;
     if (G.hilite && G.hilite.row < 0) G.hilite = null;
     G.panelHi = null;
@@ -803,7 +865,21 @@
     afterMove(frameBeat);
   }
   function frameBeat() {
-    if (inCombat()) return;
+    if (inCombat() || !G.beat) return;
+    var card = G.beat.cards[G.beat.i], look = card && card.look, v = G.beat.view;
+    if (look && !G.hilite) {
+      if (look.kind === 'date') return moveCam(camFor({ x: 1330, y: 40, w: 1520, h: 330 }));
+      if (look.kind === 'war') return moveCam(camFor({ x: 700, y: 200, w: 900, h: 480 }));
+      if (look.kind === 'torp') return moveCam(camFor({ x: 700, y: 480, w: 620, h: 220 }));
+      if (look.kind === 'tally') return moveCam(camFor({ x: 40, y: 220, w: 660, h: 1400 }));
+      if (look.kind === 'bases') return moveCam(camFor({ x: 3000, y: 40, w: 1300, h: 2100 }));
+      if (look.kind === 'areas' && look.ids.length) return frameIds(look.ids, { min: 900 });
+      if (look.kind === 'boat') {
+        var bx = !v.career.atSea && D.displayBox(v.career.base);
+        if (bx) return moveCam(camFor({ x: bx.x - 60, y: bx.y - 60, w: bx.w + 120, h: bx.h + 120 }));
+        return frameIds([D.boatPlace(v)], { min: 900 });
+      }
+    }
     if (G.hilite) { frameIds([G.hilite.area], { min: 460 }); return; }
     if (G.panelHi) {
       var pr = G.panelHi.rect, px = { x: pr[0] * MAP_W, y: pr[1] * MAP_H, w: (pr[2] - pr[0]) * MAP_W, h: (pr[3] - pr[1]) * MAP_H };
@@ -814,29 +890,62 @@
     frameIds([D.boatPlace(G.s)], { min: 1100 });
   }
 
-  function important(r) {
-    return /sunk|Sunk|SUNK|damaged|Damage|Contact|Large|Convoy|TF|lost|Lost|relieved|ends|Event/.test(r.result + ' ' + r.context) && !/no |No Event|none/.test(r.result);
-  }
-
   function beatCard(c) {
-    var b = G.beat;
-    c.className = 'beat';
-    c.appendChild(el('div', { class: 'step' }, [D.stepOf(b.phase)[0], el('span', { text: 'what happened' })]));
-    c.appendChild(el('h2', { text: b.title }));
-    var list = el('ol', { class: 'recs' });
-    var shown = b.recs.filter(function (r) { return !/^Fleet \(design\)/.test(r.table) || true; });
-    var MAX = 9;
-    shown.slice(0, MAX).forEach(function (r, i) { list.appendChild(recRow(r, i)); });
-    c.appendChild(list);
-    if (shown.length > MAX) {
-      var rest = el('details', { class: 'rest' }, [el('summary', { text: (shown.length - MAX) + ' more' })]);
-      var l2 = el('ol', { class: 'recs' });
-      shown.slice(MAX).forEach(function (r, i) { l2.appendChild(recRow(r, i + MAX)); });
-      rest.appendChild(l2); c.appendChild(rest);
+    var b = G.beat, n = b.cards.length, card = b.cards[b.i], r = card.record;
+    c.className = 'beat ' + card.mood;
+    var body = el('div', { class: 'dbody' });
+    body.appendChild(el('div', { class: 'step' }, [D.stepOf(b.phase)[0] + ' · ' + b.title, el('span', { text: (b.i + 1) + ' of ' + n })]));
+    var dots = el('div', { class: 'dots' });
+    b.cards.forEach(function (_, i) { dots.appendChild(el('i', { class: i < b.i ? 'past' : i === b.i ? 'on' : '' })); });
+    body.appendChild(dots);
+    body.appendChild(el('h2', { text: card.title }));
+    var row = el('div', { class: 'outcome' });
+    if (card.die !== null) { var chip = el('span', { class: 'die', text: String(card.die) }); row.appendChild(chip); rollChip(chip, card.die, 0); }
+    row.appendChild(el('span', { class: 'res', text: card.result }));
+    body.appendChild(row);
+    if (card.show.length) {
+      var shows = el('div', { class: 'shows' });
+      card.show.forEach(function (v, i) { var node = showPiece(v); if (node) { node.style.animationDelay = (0.45 + i * 0.18) + 's'; shows.appendChild(node); } });
+      body.appendChild(shows);
     }
-    var nb = el('button', { class: 'btn primary big', id: 'btn-continue-beat', onclick: cont }, ['Continue ', el('small', { text: '(Enter)' })]);
+    body.appendChild(guide(card.pose, card.say, card.hint, card.mood));
+    if (r) {
+      var die = card.die !== null;
+      var ref = el('div', { class: 'ref' }, [el('span', { text: r.table + (die && r.modifiedDie !== r.die ? ' · modified ' + r.modifiedDie : '') + (r.target !== null && r.target !== undefined && die ? ' · target ' + r.target : '') })]);
+      var ch = die && lookup(CHART_OF, r.table);
+      if (ch) ref.appendChild(el('button', { class: 'tablebtn', onclick: function () { showChart(ch, r.table); }, text: 'See the table' }));
+      body.appendChild(ref);
+    }
+    c.appendChild(body);
+    var nb = el('button', { class: 'btn primary big', id: 'btn-continue-beat', onclick: cont },
+      [(b.i < n - 1 ? 'Next ' : 'Continue '), el('small', { text: '(Enter)' })]);
     c.appendChild(nb);
     setTimeout(function () { try { nb.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30);
+  }
+  /* The consequence, drawn: a before and after, a counter, a stamp, a ship. */
+  function showPiece(v) {
+    if (v.type === 'change') return el('div', { class: 'pc change' + (v.from === v.to ? ' same' : '') }, [
+      el('span', { class: 'lab', text: v.label }),
+      el('div', {}, [el('s', { text: v.from }), el('i', { text: '→' }), el('b', { text: v.to })])]);
+    if (v.type === 'token') return el('div', { class: 'pc tok' }, [el('img', { src: v.img, alt: '' }), el('span', { text: v.label })]);
+    if (v.type === 'stamp') return el('div', { class: 'pc stampbig ' + v.tone, text: v.text });
+    if (v.type === 'areas') return el('div', { class: 'pc areas' }, v.names.map(function (n) { return el('span', { text: n }); }));
+    if (v.type === 'columns') return el('div', { class: 'pc cols' }, v.cols.map(function (k) {
+      return el('div', {}, [el('span', { text: 'Column ' + k.col }), el('b', { text: k.n })]);
+    }));
+    if (v.type === 'boats') {
+      var box = el('div', { class: 'pc boats' });
+      for (var i = 0; i < v.count; i++) box.appendChild(el('div', { class: 'gone' }, [el('img', { src: IMG + 'gato.gif', alt: '' }), el('em', { text: v.stamp })]));
+      box.appendChild(el('div', { class: 'stays' }, [el('img', { src: boatArt(G.s.career.boat), alt: '' }), el('em', { text: 'OURS STAYS' })]));
+      return box;
+    }
+    if (v.type === 'ship' && v.unit) {
+      var u = Combat.unit(G.s, v.unit) || G.beat.was.units && G.beat.was.units.filter(function (x) { return x.uid === v.unit; })[0];
+      var pc = u && Combat.piece(u);
+      if (!pc || !u.revealed || !pc.art) return null;
+      return el('div', { class: 'pc ship' }, [el('img', { src: pc.art, alt: D.shipName(u) }), el('span', { text: capOf(pc) })]);
+    }
+    return null;
   }
   /* The printed chart a record was read from (a scan from the rulebook), and
    * the panel printed on the map, where there is one. */
@@ -859,22 +968,6 @@
     });
   }
 
-  function recRow(r, i) {
-    var die = r.die !== null && r.die !== undefined;
-    var row = el('li', { class: important(r) ? 'imp' : '' });
-    var chip = el('span', { class: 'die' + (die ? '' : ' none'), text: die ? String(r.die) : '·' });
-    row.appendChild(chip);
-    var body = el('div', { class: 'rb' }, [
-      el('span', { class: 'ctx', text: words(r.context) }),
-      el('span', { class: 'res', text: words(r.result) }),
-      el('span', { class: 'tbl', text: r.table + (die && r.modifiedDie !== r.die ? ' · modified ' + r.modifiedDie : '') + (r.target !== null && r.target !== undefined && die ? ' · target ' + r.target : '') })
-    ]);
-    row.appendChild(body);
-    var ch = die && lookup(CHART_OF, r.table);
-    if (ch) row.appendChild(el('button', { class: 'tablebtn', title: 'See the printed table', onclick: function () { showChart(ch, r.table); }, text: 'table' }));
-    if (die) rollChip(chip, r.die, i * 140);
-    return row;
-  }
   function rollChip(node, final, delay) {
     node.classList.add('rolling');
     var t0 = null;
@@ -890,6 +983,7 @@
 
   function cont() {
     if (G.mode !== 'beat') return;
+    if (G.beat.i < G.beat.cards.length - 1) return showStep(G.beat.i + 1);
     G.hilite = null; G.panelHi = null;
     G.mode = 'busy';
     next();
@@ -1011,7 +1105,6 @@
   W.addEventListener('resize', fitStage);
   fitStage();
   applyTextSize();
-  makeDraggable($('card'), function () { return PREFS.pos.card; }, function (p) { PREFS.pos.card = p; savePrefs(); });
   bindLook();
   renderLooks();
   var q = new URLSearchParams(W.location.search);

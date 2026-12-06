@@ -1,5 +1,17 @@
 # Silent War — Progress
 
+## 2026-12-06 — 1.3.0: one big card per result, Chief Johanson, flags on the backs
+
+- Accomplished: every result is now its own half-screen card with large type, what it means and what to do, spoken by CPO
+  Johanson, and the consequence drawn (before -> after, counter, stamp, ship, boats leaving); counters move as their card is
+  read. Decisions use the same big card. Column choice shows merchant / war flags reached per column, and face-down ships now
+  show their flag.
+- Decisions (Wan): Johanson guides; desktop only, just bigger; every result gets its own card. Mine: the guided page's coach now
+  picks columns by flags (classic app and lessons unchanged).
+- Verified: 17 node suites 0 failed (new test_sw_story: every result across 10 boats has one card); live Chromium drive, 0 console
+  errors; play_verify --all.
+- Next: Wan plays 1.3 and judges the number of taps in combat and port; push (ask first).
+
 ## 2026-12-06 — 1.2.0: the status lives on the board, and the counters move
 
 - Accomplished: the printed spaces now hold the game's counters: Month/Year/Week, War Period, Torpedo value, the tons / ships /
