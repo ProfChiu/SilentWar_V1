@@ -1,5 +1,12 @@
 # Silent War — Progress
 
+## 2026-12-06 (evening) — 1.3.1: pop-ups move; text sizes under review
+
+- Accomplished: the result/decision panel and the Log drag by their top edge or title (double-click puts them back); the map
+  reframes beside the panel. Three type scales rendered for Wan (A now, B medium, C compact); sizes not changed yet.
+- Verified: node suites 0 failed; drag check at two text sizes, 0 console errors; play_verify wahoo PASS (not --all).
+- Next: Wan picks A / B / C and whether to reset the saved "Aa" size; push (ask first).
+
 ## 2026-12-06 — 1.3.0: one big card per result, Chief Johanson, flags on the backs
 
 - Accomplished: every result is now its own half-screen card with large type, what it means and what to do, spoken by CPO

@@ -395,3 +395,8 @@ table.patrols td { padding: 6px 8px; border-bottom: 1px solid #e2d6bd; }
 #card .choices.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #card .choices.pairs .choice b { font-size: 20px; }
 #card.decide .dbody { gap: 10px; }
+/* pop-ups can be moved: the card fits what it holds, so there is room to move it up and down */
+#card { height: auto; min-height: calc(600px / var(--ts)); max-height: calc(826px / var(--ts)); }
+#card .grip { flex: none; margin: 0; padding: 6px 0 0; border-radius: 0; }
+#card .dbody { padding-top: 6px; }
+#card .step, #card h2, #drawer h2 { cursor: move; }

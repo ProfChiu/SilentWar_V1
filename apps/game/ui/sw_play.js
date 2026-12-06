@@ -103,7 +103,7 @@
   function grip(onReset) {
     return el('div', { class: 'grip', title: 'Drag to move. Double-click to put it back.', ondblclick: onReset }, [el('i'), el('span', { text: 'drag to move' })]);
   }
-  function makeDraggable(n, get, set) {
+  function makeDraggable(n, get, set, done) {
     n.addEventListener('mousedown', function (ev) {
       if (ev.button !== 0 || !ev.target.closest || !ev.target.closest('.grip, .step, h2')) return;
       if (ev.target.closest('button, a, input, summary')) return;
@@ -119,7 +119,7 @@
         var p = [Math.round(o[0] + dx / z), Math.round(o[1] + dy / z)];
         set(p); placePanel(n, p);
       }
-      function up() { W.removeEventListener('mousemove', mv); W.removeEventListener('mouseup', up); n.classList.remove('dragging'); }
+      function up() { W.removeEventListener('mousemove', mv); W.removeEventListener('mouseup', up); n.classList.remove('dragging'); if (done) done(); }
       W.addEventListener('mousemove', mv); W.addEventListener('mouseup', up);
     });
   }
@@ -462,15 +462,20 @@
 
   /* ---------------- the map camera ---------------- */
   function viewRect() {
-    var right = G.screen === 'game' && G.mode !== 'end' && !G.cardAway ? CARD_W + 30 : 0;
-    return { x: 0, y: STRIP_H, w: STAGE_W - right, h: STAGE_H - STRIP_H };
+    var x = 0, w = STAGE_W;
+    if (G.screen === 'game' && G.mode !== 'end' && !G.cardAway) {
+      var at = STAGE_W - 16 - CARD_W + (PREFS.pos.card ? PREFS.pos.card[0] * PREFS.ts : 0);
+      var before = at - 14, after = STAGE_W - (at + CARD_W) - 14;
+      if (Math.max(before, after) >= 420) { x = after > before ? at + CARD_W + 14 : 0; w = Math.max(before, after); }
+    }
+    return { x: x, y: STRIP_H, w: w, h: STAGE_H - STRIP_H };
   }
   /* The card covers the right of the stage: the map only has to fill what is left of it, and may slide that
    * much further, so an area on the map's east side can still be brought out from under the card. */
   function kMin() { return Math.max(viewRect().w / MAP_W, STAGE_H / MAP_H); }
   function clampCam(c) {
     var k = Math.max(kMin(), Math.min(1.0, c.k));
-    var tx = Math.min(0, Math.max(viewRect().w - MAP_W * k, c.tx));
+    var R = viewRect(), tx = Math.min(R.x, Math.max(R.x + R.w - MAP_W * k, c.tx));
     var ty = Math.min(STRIP_H, Math.max(STAGE_H - MAP_H * k, c.ty));
     return { k: k, tx: tx, ty: ty };
   }
@@ -727,6 +732,8 @@
   /* ================= the card ================= */
   function renderCard() {
     var c = $('card'); clear(c);
+    if (G.mode === 'decide' || G.mode === 'beat') c.appendChild(grip(function () { PREFS.pos.card = null; savePrefs(); placePanel(c, null); reframe(); }));
+    placePanel(c, PREFS.pos.card);
     if (G.mode === 'decide') decisionCard(c);
     else if (G.mode === 'beat') beatCard(c);
   }
@@ -740,6 +747,11 @@
   }
   var DECIDE_POSE = [[/^14\.11|^12|^15\.[0-9]$|^5/, 'chart-point'], [/^13/, 'periscope'], [/^14\.7/, 'bust-gesturing'], [/^14/, 'torpedo-maintenance'],
                      [/^1[89]/, 'damage-control'], [/^(8|9|10|base)/, 'speaking-clipboard']];
+
+  function reframe() {
+    if (G.screen !== 'game') return;
+    if (G.mode === 'beat') frameBeat(); else if (G.mode === 'decide') frameShot();
+  }
 
   function decisionCard(c) {
     var sh = G.shot, s = G.s;
@@ -1040,6 +1052,8 @@
   /* ================= drawers and modals ================= */
   function openLog() {
     var d = $('drawer'); clear(d);
+    d.appendChild(grip(function () { G.drawerPos = null; placePanel(d, null); }));
+    placePanel(d, G.drawerPos);
     d.appendChild(el('div', { class: 'dh' }, [el('h2', { text: 'Log' }), el('button', { class: 'tbtn', onclick: closeDrawer, text: 'Close' })]));
     var list = el('ol', { class: 'log' });
     var lastDate = null;
@@ -1105,6 +1119,8 @@
   W.addEventListener('resize', fitStage);
   fitStage();
   applyTextSize();
+  makeDraggable($('card'), function () { return PREFS.pos.card; }, function (p) { PREFS.pos.card = p; savePrefs(); }, reframe);
+  makeDraggable($('drawer'), function () { return G.drawerPos; }, function (p) { G.drawerPos = p; });
   bindLook();
   renderLooks();
   var q = new URLSearchParams(W.location.search);
