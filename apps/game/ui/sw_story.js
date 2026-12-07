@@ -25,7 +25,7 @@
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 
   /* The mood picks the guide's face when a card does not name a pose of its own. */
-  var POSE = { good: 'bust-winking', bad: 'bust-shocked', warn: 'bust-gesturing', calm: 'bust-gentle', news: 'bust-speaking' };
+  var POSE = { good: 'face-happy', bad: 'face-shocked', warn: 'face-worried', calm: 'face-gentle', news: 'face-calm' };
 
   function cards(records, before, after, ctx) {
     ctx = ctx || {};
@@ -94,14 +94,14 @@
       var yes = /an Event/.test(res);
       set(c, yes ? 'warn' : 'calm', yes ? 'Headquarters has news' : 'No war news this week',
         yes ? 'A roll of 3 or less means something happens in the war. Next we roll to see what.' : 'A 4 or higher: nothing new from headquarters.',
-        '', yes ? 'radar-monitoring' : 'bust-gentle');
+        '', yes ? 'sonar-station' : 'face-gentle');
       c.look = { kind: 'war' };
       return;
     }
     if (/^War Events Table/.test(t)) {
       var name = res.split(' (')[0];
       c.title = 'War Event'; c.result = x.words(name); c.look = { kind: 'war' };
-      if (/Roll twice on the ULTRA/.test(name)) set(c, 'good', null, 'The codebreakers are on a hot streak: two intelligence reports this week.', 'The next two cards show where the convoys are.', 'radar-monitoring');
+      if (/Roll twice on the ULTRA/.test(name)) set(c, 'good', null, 'The codebreakers are on a hot streak: two intelligence reports this week.', 'The next two cards show where the convoys are.', 'sonar-station');
       else if (/No roll on the ULTRA/.test(name)) set(c, 'warn', null, 'The codebreakers are in the dark: no intelligence this week.', 'No area is hot. Search where the Area Activity Chart is richest.');
       else if (/Relegation/.test(name)) set(c, 'news', null, 'Old boats are being sent home to train new crews.', 'The next card shows whether we are one of them.');
       else if (/Special Mission/.test(name)) set(c, 'warn', null, 'Headquarters wants boats for a special job. If we are close enough, it becomes our order.', 'Watch for the orders card.', 'chart-point');
@@ -129,7 +129,7 @@
       var up = war1.torpedo > war0.torpedo;
       set(c, up ? 'good' : 'calm', up ? 'Better torpedoes!' : 'The torpedoes stay as they are',
         up ? 'The Mk-XIV faults are being fixed. Every hit is now more likely to sink.' : 'No fix yet. A bad torpedo still hits and does nothing.',
-        up ? '' : 'Put enough points on a target: a hit is only half the job.', 'torpedo-maintenance');
+        up ? '' : 'Put enough points on a target: a hit is only half the job.', up ? 'face-joyful' : 'inspect');
       c.show = [change('Torpedo value', signed(war0.torpedo), signed(war1.torpedo)), token('torp', 'Torpedo marker')];
       c.patch.torp = true; c.look = { kind: 'torp' };
       return;
@@ -176,7 +176,7 @@
       var out = /not your boat/.test(res);
       set(c, out ? 'calm' : 'warn', out ? 'A mission, but not ours' : 'Orders for our boat',
         out ? 'We are too far away or excused. The rest of the fleet handles it.' : 'Headquarters has tasked us. This is where we go this week.',
-        out ? 'Carry on with our own patrol.' : 'The marked areas on the map are the order.', out ? 'bust-gentle' : 'chart-point');
+        out ? 'Carry on with our own patrol.' : 'The marked areas on the map are the order.', out ? 'face-gentle' : 'chart-point');
       return;
     }
     if (/^War Event \[5\.0\]/.test(t)) { set(c, 'warn', 'We may not attack that one', 'Our orders this week rule that contact out.', 'Search again next week.'); return; }
@@ -186,7 +186,7 @@
       var ready = /Ready for Sea/.test(res);
       set(c, ready ? 'good' : 'calm', ready ? 'Ready for sea' : 'Refitting at the pier',
         ready ? 'Stores aboard, torpedoes loaded. She can sail.' : 'The crew rests while the yard works.', ready ? 'Next: choose where to patrol.' : '',
-        ready ? 'ceremony-salute' : 'repair');
+        ready ? 'ceremony-salute' : 'inspect');
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
@@ -195,21 +195,21 @@
       set(c, /no progress/.test(res) ? 'warn' : done ? 'good' : 'calm', /no progress/.test(res) ? 'No progress in the yard' : /^Repair/.test(t) ? 'Repairs' : 'Back in port',
         /Repair Box/.test(res) ? 'The boat goes up the repair boxes: 3 is worst, 1 is nearly done. One roll a week.' :
         /no progress/.test(res) ? 'The yard could not finish this week. We try again next week.' : 'The boat’s counter moves to its next box on the base panel.',
-        '', 'repair');
+        '', 'inspect');
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
     if (/^Reinforcements/.test(t)) {
       var back = /Return/.test(cx);
       set(c, back ? 'good' : 'news', back ? 'Back from overhaul' : 'Ordered home for overhaul',
-        back ? 'Fresh from the yard and back in the Broom Box.' : 'The fleet’s schedule takes us off the line for a few months.', '', back ? 'ceremony-salute' : 'repair');
+        back ? 'Fresh from the yard and back in the Broom Box.' : 'The fleet’s schedule takes us off the line for a few months.', '', back ? 'ceremony-salute' : 'inspect');
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
 
     /* ---------------- at sea ---------------- */
     if (/^Deployment/.test(t)) {
-      set(c, 'good', cx, 'We cast off. Watch the boat travel on the map.', '', 'bust-gesturing');
+      set(c, 'good', cx, 'We cast off. Watch the boat travel on the map.', '', 'ceremony-salute');
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
@@ -236,7 +236,7 @@
     if (/Procedure \[15\.1\]|Procedure \[19\.11\]|Procedure \[20\.5\]|Procedure \[21\.23\]/.test(t)) {
       var home = /RTB|DONE/.test(res) && !/Patrol side up/.test(res);
       set(c, home ? 'warn' : 'good', home ? 'The move ends' : 'On station',
-        home ? 'The boat is done for this week and marked on the map.' : 'We are on patrol. Next week we search these waters.', '', home ? 'bust-gentle' : 'periscope');
+        home ? 'The boat is done for this week and marked on the map.' : 'We are on patrol. Next week we search these waters.', '', home ? 'face-gentle' : 'periscope');
       if (/RTB/.test(res)) c.show = [token('rtb', 'Return to base')];
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
@@ -281,7 +281,7 @@
     }
     if (/^Procedure \[14\.12\]/.test(t)) { set(c, 'calm', 'One surprise is enough', 'A second event marker goes back in the cup.', ''); return; }
     if (/^Radar/.test(t)) {
-      set(c, 'good', 'Radar helps', 'Radar lets us look away from an escort and reveal something else instead.', '', 'radar-monitoring');
+      set(c, 'good', 'Radar helps', 'Radar lets us look away from an escort and reveal something else instead.', '', 'sonar-station');
       return;
     }
     if (/^To-hit/.test(t)) {
@@ -289,7 +289,7 @@
       set(c, hit ? 'good' : 'bad', hit ? 'Torpedo hit!' : 'Miss',
         hit ? 'It struck. Now the torpedo has to work: the next roll says what it did.' :
         auto ? 'Too few points: that shot could never hit.' : 'The torpedoes ran wide.',
-        hit ? '' : 'More attack points on one target means a better chance.', 'torpedo-maintenance');
+        hit ? '' : 'More attack points on one target means a better chance.', hit ? 'face-joyful' : 'face-sad');
       c.title = (hit ? 'Hit on ' : 'Missed ') + who;
       c.result = hit ? 'HIT' : 'Miss';
       c.show = [{ type: 'ship', unit: x.unit }, stamp(hit ? 'HIT' : 'MISS', hit ? 'good' : 'calm')];
@@ -301,7 +301,7 @@
       var sunk = /SUNK/i.test(res) || (/damaged/i.test(res) && !!(was && was.damaged)), dmg = !sunk && /damaged/i.test(res), ship = x.ship() || 'the target';
       set(c, sunk ? 'good' : dmg ? 'warn' : 'bad', sunk ? 'She is going down!' : dmg ? 'Damaged, still afloat' : 'A dud',
         sunk ? 'That tonnage is ours. It counts toward your medals.' : dmg ? 'A damaged ship sinks with one more good hit. Its escort value is gone.' : 'The torpedo struck and failed. The Mk-XIV does that.',
-        dmg ? 'A Re-Attack could finish it.' : '', sunk ? 'bust-winking' : 'torpedo-maintenance');
+        dmg ? 'A Re-Attack could finish it.' : '', sunk ? 'face-laughing' : dmg ? 'face-smug' : 'face-confused');
       c.title = sunk ? ship + ' sunk' : dmg ? ship + ' damaged' : 'No effect on ' + ship;
       c.show = [{ type: 'ship', unit: x.unit }, stamp(sunk ? 'SUNK' : dmg ? 'DAMAGED' : 'DUD', sunk ? 'good' : dmg ? 'warn' : 'calm')];
       if (sunk) c.show.push(change('Your tonnage', num((b.tonnageSunk || war0.mine.tons) * 1000), num((a.tonnageSunk || war1.mine.tons) * 1000)));
@@ -314,7 +314,7 @@
         down ? 'The escorts got her.' : hurt ? 'Depth charges did real damage. She needs the yard.' :
         seen ? 'No damage, but a spotted boat gets a stronger counterattack next time (+1).' : 'The depth charges fell wide. Silent running worked.',
         hurt ? 'Think about heading home before a second Damage marker.' : seen ? 'A quiet week clears the marker on most rolls.' : '',
-        down ? 'bust-shocked' : hurt ? 'damage-control' : seen ? 'sonar-station' : 'bust-winking');
+        down ? 'face-sad' : hurt ? 'face-shocked' : seen ? 'face-worried' : 'face-happy');
       c.result = safe ? 'No harm' : x.words(res);
       c.show = down ? [stamp('SUNK')] : hurt ? [token('damaged', 'Damaged')].concat(/rtb/i.test(res) ? [token('rtb', 'Return to base')] : []) :
                seen ? [token('spotted', 'Spotted')] : [stamp('SAFE', 'good')];
@@ -323,13 +323,13 @@
     }
     if (/^Procedure \[14\.16\]|^Procedure \[14\.14\]/.test(t)) { set(c, 'warn', 'The attack', words2(res), ''); return; }
     if (/^Submarine Damage/.test(t)) {
-      set(c, 'bad', 'How bad is it?', 'The damage level decides how long the yard needs: light, medium or heavy.', 'Repairs start when we reach port.', 'damage-control');
+      set(c, 'bad', 'How bad is it?', 'The damage level decides how long the yard needs: light, medium or heavy.', 'Repairs start when we reach port.', 'face-worried');
       c.show = [token('damaged', words2(res))]; c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
     if (/^Damaged Submarines/.test(t)) {
       set(c, 'bad', cx, /SUNK|loss/i.test(res) ? 'She cannot survive this.' : 'Two Damage markers: two repair rolls. A third would sink her.',
-        /SUNK|loss/i.test(res) ? '' : 'Get home.', 'damage-control');
+        /SUNK|loss/i.test(res) ? '' : 'Get home.', 'face-worried');
       c.show = [/SUNK|loss/i.test(res) ? stamp('LOST') : token('damaged2', 'Damaged twice')]; c.patch.boat = true; c.look = { kind: 'boat' };
       return;
     }
@@ -337,7 +337,7 @@
       var rtb = /RTB/.test(res);
       set(c, rtb ? 'warn' : 'good', rtb ? 'Time to go home' : 'We can stay out',
         rtb ? 'Fuel and torpedoes are running low. The Return To Base marker goes on the boat.' : 'Fuel and torpedoes are holding.',
-        rtb ? 'Next: the voyage home.' : '', rtb ? 'bust-gesturing' : 'torpedo-maintenance');
+        rtb ? 'Next: the voyage home.' : '', rtb ? 'face-stern' : 'face-happy');
       c.show = rtb ? [token('rtb', 'Return to base')] : [stamp('STAY', 'good')];
       c.patch.boat = true; c.look = { kind: 'boat' };
       return;
@@ -359,11 +359,17 @@
       return;
     }
     if (/^Wolfpack|Procedure \[24\./.test(t)) {
-      set(c, /disband|leaves|loses/.test(res) ? 'warn' : 'news', 'Wolfpack', words2(res), '', 'radar-monitoring');
+      set(c, /disband|leaves|loses/.test(res) ? 'warn' : 'news', 'Wolfpack', words2(res), '', 'sonar-station');
       c.patch.boat = true;
       return;
     }
-    if (/^Career/.test(t)) { set(c, /Lost/.test(res) ? 'bad' : 'good', 'The career ends', words2(res), '', /Lost/.test(res) ? 'bust-shocked' : 'ceremony-salute'); return; }
+    if (/^Career/.test(t)) {
+      if (/career ends/.test(cx)) { set(c, /Lost/.test(res) ? 'bad' : 'good', 'The career ends', words2(res), '', /Lost/.test(res) ? 'face-sad' : 'ceremony-salute'); return; }
+      var parts = x.words(res).split('. ');
+      set(c, 'news', 'Your command', parts.slice(1).join('. ') || 'Welcome aboard, Captain.', '', 'ceremony-salute');
+      c.result = parts[0];
+      return;
+    }
 
     set(c, 'news', null, 'Noted in the log.', '');
 

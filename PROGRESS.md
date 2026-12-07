@@ -1,5 +1,14 @@
 # Silent War — Progress
 
+## 2026-12-06 (night) — 1.4.0: two card layouts, smaller type
+
+- Accomplished: tall Johanson poses take the whole left side with the result or decision to the right (jobs: chart, periscope,
+  sonar, orders); square face close-ups are featured large beside her words (reactions). Type scale B; Aa steps 0.9 / 1 / 1.1 /
+  1.25 with a one-time reset. Fixed: a career's opening card was titled "The career ends" (from 1.3).
+- Decisions (Wan): composition follows the image shape; all my size proposals taken.
+- Verified: node suites 0 failed; live drive of both layouts and the size reset, 0 console errors; play_verify --all.
+- Next: Wan plays 1.4; push (ask first).
+
 ## 2026-12-06 (evening) — 1.3.1: pop-ups move; text sizes under review
 
 - Accomplished: the result/decision panel and the Log drag by their top edge or title (double-click puts them back); the map

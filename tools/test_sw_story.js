@@ -40,6 +40,7 @@ t.suite('sw_story');
 
 var snap = function (s) { return JSON.parse(JSON.stringify(s, function (k, v) { return k === 'log' ? undefined : v; })); };
 var ctx = { Units: Units, boatPoint: Dir.boatPoint, place: Dir.place, areaName: Dir.areaName, baseName: Dir.areaName };
+var art = function (p) { return require('fs').existsSync(G + 'assets/guide/' + p + '.png'); }, noArt = {};
 var total = 0, cardsN = 0, unknown = {}, silent = {}, count = 0, drift = {};
 Data.careers.forEach(function (c, i) {
   var dice = Dice.seeded(7 + i), teacher = Teacher.create(global, { flags: i % 2 === 0 }), s = Career.create(c.id, {}), n = 0;
@@ -54,6 +55,7 @@ Data.careers.forEach(function (c, i) {
     total += recs.length; cardsN += own.length;
     if (own.length !== recs.length || recs.some(function (r) { return own.filter(function (k) { return k.record === r; }).length !== 1; })) count++;
     cards.forEach(function (k) {
+      if (!art(k.pose)) noArt[k.pose] = 1;
       if (k.say === 'Noted in the log.') unknown[k.record.table] = 1;
       if (!k.say || !k.title || !k.result || !k.pose) silent[k.record ? k.record.table : 'week'] = 1;
     });
@@ -65,6 +67,7 @@ Data.careers.forEach(function (c, i) {
     ['week', 'tons_x1', 'ships_x1', 'war', 'torp'].forEach(function (key) { if (got[key] !== want[key]) drift[key + ' after ' + recs.map(function (r) { return r.table; })[0]] = 1; });
   }
 });
+t.eq(Object.keys(noArt), [], 'every card’s picture exists');
 t.eq(count, 0, 'every result has exactly one card');
 t.eq(Object.keys(unknown), [], 'no result falls through to the blank card');
 t.eq(Object.keys(silent), [], 'every card has a title, a result, a face and something to say');
@@ -78,4 +81,6 @@ var seq = Story.cards([rec('War Events Table [5.0]', 'War Events Table — W4', 
   { table: 'Procedure [5.0]', context: 'Relegation to Training Duty', result: 'the fleet gives up 3 older boats; yours stays in service [5.0]', die: null }], snap(s0), s0, {});
 t.eq(seq.map(function (k) { return k.record.table; }), ['War Events Table [5.0]', 'Procedure [5.0]', 'ULTRA Table [7.0]'], 'the event, then what it does, then ULTRA');
 t.eq(seq[1].show[0].count, 3, 'the relegation card draws three boats leaving');
+var open1 = Story.cards(s0.log.slice(0, 1), null, s0, {})[0];
+t.ok(open1.title !== 'The career ends', 'a career does not open by saying it has ended: ' + open1.title);
 t.done();

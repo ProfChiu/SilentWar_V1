@@ -17,7 +17,7 @@
   var STAGE_W = 1600, STAGE_H = 900, STRIP_H = 52, CARD_W = 760;
   var MAP_W = Map_.imageSize.w, MAP_H = Map_.imageSize.h;
   var SAVE_KEY = 'silentwar.v11.save2', PREFS_KEY = 'silentwar.v11.prefs';
-  var SIZES = [1, 1.15, 1.3, 1.5], SIZE_NAMES = ['Normal', 'Large', 'Larger', 'Largest'];
+  var SIZES = [0.9, 1, 1.1, 1.25], SIZE_NAMES = ['Small', 'Normal', 'Large', 'Larger'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var IMG = '../../Source/images/';
   var Story = W.SWStory, GUIDE_ART = 'assets/guide/';
@@ -71,7 +71,8 @@
     try { var x = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null'); if (x && typeof x === 'object') return x; } catch (e) { /* ignore */ }
     return {};
   }());
-  if (SIZES.indexOf(PREFS.ts) < 0) PREFS.ts = 1;
+  /* 1.4 resized the type: a size saved for the old, smaller type starts again at Normal, once. */
+  if (PREFS.sizes !== 2 || SIZES.indexOf(PREFS.ts) < 0) { PREFS.ts = 1; PREFS.sizes = 2; savePrefs(); }
   PREFS.pos = PREFS.pos || {};
   function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { /* ignore */ } }
   /* One number scales every panel of text (CSS zoom on the panels, never the
@@ -738,15 +739,24 @@
     else if (G.mode === 'beat') beatCard(c);
   }
 
-  function guide(pose, say, hint, mood) {
-    return el('div', { class: 'guide ' + (mood || '') }, [
-      el('img', { class: 'chief', src: GUIDE_ART + pose + '.png', alt: GUIDE_NAME }),
-      el('div', { class: 'bubble' }, [el('span', { class: 'by', text: GUIDE_NAME }),
-        say ? el('p', { class: 'say', text: say }) : null, hint ? el('p', { class: 'hint', text: hint }) : null])
-    ]);
+  /* The Chief comes in two shapes, and the card is composed around the one in use:
+   *   a square face close-up is the feature: large, beside what she says;
+   *   a tall figure takes the whole left side, and everything else sits to its right. */
+  function isFace(pose) { return /^face-/.test(pose); }
+  function guideImg(pose, cls) { return el('img', { class: cls, src: GUIDE_ART + pose + '.png', alt: GUIDE_NAME }); }
+  function guide(pose, say, hint) {
+    var bubble = el('div', { class: 'bubble' }, [el('span', { class: 'by', text: GUIDE_NAME }),
+      say ? el('p', { class: 'say', text: say }) : null, hint ? el('p', { class: 'hint', text: hint }) : null]);
+    return el('div', { class: 'guide' }, [isFace(pose) ? guideImg(pose, 'face') : null, bubble]);
   }
-  var DECIDE_POSE = [[/^14\.11|^12|^15\.[0-9]$|^5/, 'chart-point'], [/^13/, 'periscope'], [/^14\.7/, 'bust-gesturing'], [/^14/, 'torpedo-maintenance'],
-                     [/^1[89]/, 'damage-control'], [/^(8|9|10|base)/, 'speaking-clipboard']];
+  function compose(c, pose, body, button) {
+    var tall = !isFace(pose);
+    c.classList.add(tall ? 'tall' : 'close');
+    var side = el('div', { class: 'side' }, [body, button || null]);
+    c.appendChild(el('div', { class: 'main' }, [tall ? el('div', { class: 'figure' }, [guideImg(pose, 'full')]) : null, side]));
+  }
+  var DECIDE_POSE = [[/^14\.11|^12|^15\.[0-9]$|^5/, 'chart-point'], [/^13/, 'periscope'], [/^14\.7/, 'face-stern'], [/^14/, 'periscope'],
+                     [/^1[89]/, 'face-worried'], [/^(8|9|10|base)/, 'speaking-clipboard']];
 
   function reframe() {
     if (G.screen !== 'game') return;
@@ -759,11 +769,12 @@
     var body = el('div', { class: 'dbody' });
     body.appendChild(el('div', { class: 'step' }, [sh.step[0], el('span', { text: 'your decision [' + sh.step[1] + ']' })]));
     body.appendChild(el('h2', { text: sh.title }));
-    var pose = 'bust-speaking';
+    var pose = 'speaking-clipboard';
     for (var i = 0; i < DECIDE_POSE.length; i++) if (DECIDE_POSE[i][0].test(s.phase)) { pose = DECIDE_POSE[i][1]; break; }
     var column = s.phase === '14.11';
+    if (s.career.atSea && s.sub.damaged && /^1[23]/.test(s.phase)) pose = 'face-worried';
     var advice = sh.teach && sh.teach.why;
-    if (sh.text || advice) body.appendChild(guide(pose, column ? 'Look at the flags. A merchant flag is cargo: a prize that cannot shoot back. A war flag is a warship, maybe an escort.' : sh.text,
+    if (isFace(pose) || sh.text || advice) body.appendChild(guide(pose, column ? 'Look at the flags. A merchant flag is cargo: a prize that cannot shoot back. A war flag is a warship, maybe an escort.' : sh.text,
       advice ? '★ I would: ' + advice : null));
     if (s.career.atSea) body.appendChild(condition());
     if (sh.attack) body.appendChild(attackPanel());
@@ -779,7 +790,7 @@
     if (sh.more) body.appendChild(el('p', { class: 'more', text: sh.more }));
     sh.refused.forEach(function (r) { body.appendChild(el('p', { class: 'refused', text: '✕ ' + r.why })); });
     body.appendChild(el('details', { class: 'why' }, [el('summary', { text: 'Why? The rule' }), el('p', { text: sh.why || 'See rule ' + sh.step[1] + '.' })]));
-    c.appendChild(body);
+    compose(c, pose, body);
   }
   /* What a column gets you: the flags on the backs of everything it reaches. */
   function columnTile(ch) {
@@ -911,6 +922,8 @@
     b.cards.forEach(function (_, i) { dots.appendChild(el('i', { class: i < b.i ? 'past' : i === b.i ? 'on' : '' })); });
     body.appendChild(dots);
     body.appendChild(el('h2', { text: card.title }));
+    var speaks = guide(card.pose, card.say, card.hint);
+    if (isFace(card.pose)) body.appendChild(speaks);
     var row = el('div', { class: 'outcome' });
     if (card.die !== null) { var chip = el('span', { class: 'die', text: String(card.die) }); row.appendChild(chip); rollChip(chip, card.die, 0); }
     row.appendChild(el('span', { class: 'res', text: card.result }));
@@ -920,7 +933,7 @@
       card.show.forEach(function (v, i) { var node = showPiece(v); if (node) { node.style.animationDelay = (0.45 + i * 0.18) + 's'; shows.appendChild(node); } });
       body.appendChild(shows);
     }
-    body.appendChild(guide(card.pose, card.say, card.hint, card.mood));
+    if (!isFace(card.pose)) body.appendChild(speaks);
     if (r) {
       var die = card.die !== null;
       var ref = el('div', { class: 'ref' }, [el('span', { text: r.table + (die && r.modifiedDie !== r.die ? ' · modified ' + r.modifiedDie : '') + (r.target !== null && r.target !== undefined && die ? ' · target ' + r.target : '') })]);
@@ -928,10 +941,9 @@
       if (ch) ref.appendChild(el('button', { class: 'tablebtn', onclick: function () { showChart(ch, r.table); }, text: 'See the table' }));
       body.appendChild(ref);
     }
-    c.appendChild(body);
     var nb = el('button', { class: 'btn primary big', id: 'btn-continue-beat', onclick: cont },
       [(b.i < n - 1 ? 'Next ' : 'Continue '), el('small', { text: '(Enter)' })]);
-    c.appendChild(nb);
+    compose(c, card.pose, body, nb);
     setTimeout(function () { try { nb.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30);
   }
   /* The consequence, drawn: a before and after, a counter, a stamp, a ship. */
