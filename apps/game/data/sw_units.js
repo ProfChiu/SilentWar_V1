@@ -41,11 +41,11 @@
     artFixups: { patrol: { cachelot: 'cachalot' }, transit: {} },
     art: function (u) {
       var k = this.artFixups.patrol[u.art] || u.art;
-      return '../../Source/images/' + k + '.gif';
+      return 'assets/img/' + k + '.gif';
     },
     transitArt: function (u) {
       var k = this.artFixups.transit[u.art] || u.art;
-      return '../../Source/images/' + k + '_transit.gif';
+      return 'assets/img/' + k + '_transit.gif';
     },
     boat: function (name) {
       for (var i = 0; i < SUBMARINES.length; i++) {
@@ -56,15 +56,15 @@
     /* Counter art for a TDC marker value. The pool runs -3..+3, and the
      * printed zero marker is "+0". */
     tdcArtFiles: [
-      '../../Source/images/tdc_-3.gif', '../../Source/images/tdc_-2.gif',
-      '../../Source/images/tdc_-1.gif', '../../Source/images/tdc_+0.gif',
-      '../../Source/images/tdc_+1.gif', '../../Source/images/tdc_+2.gif',
-      '../../Source/images/tdc_+3.gif'
+      'assets/img/tdc_-3.gif', 'assets/img/tdc_-2.gif',
+      'assets/img/tdc_-1.gif', 'assets/img/tdc_+0.gif',
+      'assets/img/tdc_+1.gif', 'assets/img/tdc_+2.gif',
+      'assets/img/tdc_+3.gif'
     ],
-    tdcBackArt: '../../Source/images/tdc_front.png',
+    tdcBackArt: 'assets/img/tdc_front.png',
     tdcArt: function (value) {
       var key = value < 0 ? String(value) : '+' + value;
-      return '../../Source/images/tdc_' + key + '.gif';
+      return 'assets/img/tdc_' + key + '.gif';
     },
     tdcLabel: function (value) { return value < 0 ? String(value) : '+' + value; },
 

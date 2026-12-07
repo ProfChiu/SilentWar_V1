@@ -12,7 +12,7 @@
   'use strict';
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var IMG = '../../Source/images/';
+  var IMG = 'assets/img/';
   var TOKEN = { ultra: 'ultra.gif', spotted: 'spotted.gif', damaged: 'damaged.gif', damaged2: 'damaged2.gif', rtb: 'rtb.gif',
                 tender: 'sub_tender_icon.gif', skipper: 'super_skipper.gif', week: 'week.gif', torp: 'torp_status.gif',
                 merchant: 'flag_merchant.gif', battle: 'flag_battle.gif' };

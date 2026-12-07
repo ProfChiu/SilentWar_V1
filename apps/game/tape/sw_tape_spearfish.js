@@ -43,8 +43,8 @@
   var SUB = {
     id: 'spearfish', name: 'USS Spearfish', cls: 'Sargo',
     attack: 6, defense: 3, tactical: 4, endurance: 'B',
-    art: '../../Source/images/new_s2.gif',
-    artTransit: '../../Source/images/new_s2_transit.gif',
+    art: 'assets/img/new_s2.gif',
+    artTransit: 'assets/img/new_s2_transit.gif',
     speed: 2, range: 6, base: 'pearl',
     superSkipper: { name: 'Whitaker', value: 1 }
   };
@@ -54,13 +54,13 @@
    * true values here but the UI must route every total through SWFog. */
   var UNITS = [
     { id: 'j_a1', column: 'A', kind: 'M',  label: 'Cargo maru #1', defense: 2, asw: 0, tonnage: 5,
-      art: '../../Source/images/m5t20.gif', back: '../../Source/images/flag_merchant.gif', revealed: false },
+      art: 'assets/img/m5t20.gif', back: 'assets/img/flag_merchant.gif', revealed: false },
     { id: 'j_b1', column: 'B', kind: 'M',  label: 'Cargo maru #2', defense: 2, asw: 0, tonnage: 5,
-      art: '../../Source/images/m5t20.gif', back: '../../Source/images/flag_merchant.gif', revealed: false },
+      art: 'assets/img/m5t20.gif', back: 'assets/img/flag_merchant.gif', revealed: false },
     { id: 'j_b2', column: 'B', kind: 'M',  label: 'Cargo maru #3', defense: 1, asw: 0, tonnage: 3,
-      art: '../../Source/images/m3t10.gif', back: '../../Source/images/flag_merchant.gif', revealed: false },
+      art: 'assets/img/m3t10.gif', back: 'assets/img/flag_merchant.gif', revealed: false },
     { id: 'j_b3', column: 'B', kind: 'DD', label: 'Destroyer',     defense: 7, asw: 1, tonnage: 2,
-      art: '../../Source/images/dd2t71.gif', back: '../../Source/images/flag_battle.gif', revealed: false }
+      art: 'assets/img/dd2t71.gif', back: 'assets/img/flag_battle.gif', revealed: false }
   ];
 
   var STEPS = [

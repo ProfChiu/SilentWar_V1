@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  var IMG = '../../Source/images/', GEO = root.SWTokens.GEO;
+  var IMG = 'assets/img/', GEO = root.SWTokens.GEO;
 
   function create(layer, opts) {
     opts = opts || {};

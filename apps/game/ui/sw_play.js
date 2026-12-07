@@ -19,7 +19,7 @@
   var SAVE_KEY = 'silentwar.v11.save2', PREFS_KEY = 'silentwar.v11.prefs';
   var SIZES = [0.9, 1, 1.1, 1.25], SIZE_NAMES = ['Small', 'Normal', 'Large', 'Larger'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var IMG = '../../Source/images/';
+  var IMG = 'assets/img/';
   var Story = W.SWStory, GUIDE_ART = 'assets/guide/';
   var GUIDE_NAME = 'Chief Johanson';
 

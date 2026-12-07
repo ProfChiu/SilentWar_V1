@@ -106,7 +106,7 @@
 
   root.SWLayout = {
     combatDisplay: {
-      image: '../../Source/images/combat_display.png',
+      image: 'assets/img/combat_display.png',
       imageSize: { w: 1620, h: 1218 },
       geometryStatus: 'exact',
       source: 'Silent_War.vmod buildFile',
@@ -116,21 +116,21 @@
       tdcSlots: TDC_SLOTS
     },
     tenderDisplay: {
-      image: '../../Source/images/sub_tender_display.png',
+      image: 'assets/img/sub_tender_display.png',
       imageSize: { w: 1480, h: 1160 },
       zones: ['Sub Base Surabaya', 'Holland', 'Canopus', 'Fulton', 'Sperry',
               'Bushnell', 'Orion', 'Proteus', 'Gilmore']
     },
     graveyard: {
-      image: '../../Source/images/sunk.jpg',
+      image: 'assets/img/sunk.jpg',
       imageSize: { w: 1600, h: 1108 }
     },
     cupBoards: [
-      { id: 'w1',   label: 'War Period 1', image: '../../Source/images/cups_w1.gif' },
-      { id: 'w2',   label: 'War Period 2', image: '../../Source/images/cups_w2.gif' },
-      { id: 'w3',   label: 'War Period 3', image: '../../Source/images/cups_w3.gif' },
-      { id: 'w4',   label: 'War Period 4', image: '../../Source/images/cups_w4.gif' },
-      { id: 'y32',  label: '1932 Scenario', image: '../../Source/images/cups_32.gif' }
+      { id: 'w1',   label: 'War Period 1', image: 'assets/img/cups_w1.gif' },
+      { id: 'w2',   label: 'War Period 2', image: 'assets/img/cups_w2.gif' },
+      { id: 'w3',   label: 'War Period 3', image: 'assets/img/cups_w3.gif' },
+      { id: 'w4',   label: 'War Period 4', image: 'assets/img/cups_w4.gif' },
+      { id: 'y32',  label: '1932 Scenario', image: 'assets/img/cups_32.gif' }
     ],
     views: VIEWS,
     phaseView: PHASE_VIEW,

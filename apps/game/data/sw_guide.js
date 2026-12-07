@@ -120,7 +120,7 @@
   /* Reading the submarine counter. Positions are fractions of the counter art
    * (195 x 100), read off the enlarged scans of new_s2.gif / new_s2_transit.gif. */
   var BOAT = {
-    patrol: { art: '../../Source/images/new_s2.gif', side: 'Patrol side (grey): used while hunting', marks: [
+    patrol: { art: 'assets/img/new_s2.gif', side: 'Patrol side (grey): used while hunting', marks: [
       { x: 0.70, y: 0.83, label: 'Attack 6', d: 'Points you share out among targets each attack round [14.14].' },
       { x: 0.81, y: 0.83, label: 'Defense 3', d: 'Your side of the counterattack sum: higher is safer [14.2B].' },
       { x: 0.93, y: 0.83, label: 'Tactical 4', d: 'How many counters you may reveal, and TDC markers you may place, each round [14.12].' },
@@ -128,7 +128,7 @@
       { x: 0.91, y: 0.16, label: 'Endurance B', d: 'Fuel, food, torpedoes: each week one die decides whether it can stay out [14.7].' },
       { x: 0.20, y: 0.83, label: 'Class', d: 'The boat\'s class, NEW S2. Spearfish is one of them.' }
     ] },
-    transit: { art: '../../Source/images/new_s2_transit.gif', side: 'Transit side (blue): used while travelling', marks: [
+    transit: { art: 'assets/img/new_s2_transit.gif', side: 'Transit side (blue): used while travelling', marks: [
       { x: 0.76, y: 0.83, label: 'Speed 2', d: 'Areas it may move in one Transit phase, e.g. when heading home [15.0].' },
       { x: 0.89, y: 0.83, label: 'Range 6', d: 'The same leash from base as on the patrol side.' },
       { x: 0.91, y: 0.16, label: 'Readiness 4', d: 'The roll to get the boat ready for sea at base [9.0]: in a Career, roll this or less and it sails next week.' }

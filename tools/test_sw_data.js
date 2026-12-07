@@ -88,9 +88,9 @@ Units.submarines.forEach(function (u) {
 t.eq(Array.from(new Set(missingArt)).sort(), [], 'every submarine patrol/transit art file exists');
 
 /* TDC art, also built at runtime. */
-t.eq(Units.tdcArt(-2), '../../Source/images/tdc_-2.gif', 'negative TDC art path');
-t.eq(Units.tdcArt(0), '../../Source/images/tdc_+0.gif', 'the printed zero marker is "+0"');
-t.eq(Units.tdcArt(3), '../../Source/images/tdc_+3.gif', 'positive TDC art path');
+t.eq(Units.tdcArt(-2), 'assets/img/tdc_-2.gif', 'negative TDC art path');
+t.eq(Units.tdcArt(0), 'assets/img/tdc_+0.gif', 'the printed zero marker is "+0"');
+t.eq(Units.tdcArt(3), 'assets/img/tdc_+3.gif', 'positive TDC art path');
 t.eq(Units.tdcArtFiles.concat([Units.tdcBackArt]).filter(function (f) {
   return !fs.existsSync(path.resolve(gameDir, f));
 }), [], 'every TDC art file exists');

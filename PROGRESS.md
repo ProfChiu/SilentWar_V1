@@ -1,5 +1,13 @@
 # Silent War — Progress
 
+## 2026-12-06 (late) — 1.4.1: apps/game deploys on its own (Vercel)
+
+- Accomplished: the game's pictures now live in apps/game/assets/img (copy of Source/images), so a deploy rooted at apps/game
+  serves everything. 1.4.0 was pushed to GitHub at Wan's request.
+- Verified: apps/game served as web root: 0 failed requests (was 35: map and counters); node suites 0 failed; play_verify wahoo
+  PASS. Wan reported the mascot missing; that did not reproduce (14/14 loaded), so confirm on the live site.
+- Next: push 1.4.1 (ask first), Wan redeploys; if the Chief is still missing, check the deployed URL.
+
 ## 2026-12-06 (night) — 1.4.0: two card layouts, smaller type
 
 - Accomplished: tall Johanson poses take the whole left side with the result or decision to the right (jobs: chart, periscope,

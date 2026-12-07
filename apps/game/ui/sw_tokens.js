@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
 
-  var IMG = '../../Source/images/';
+  var IMG = 'assets/img/';
 
   /* ---- the printed spaces (map pixels) ---- */
   var MONTH_X0 = 1395, MONTH_STEP = 126.1, MONTH_Y = 147;      // Jan..Dec

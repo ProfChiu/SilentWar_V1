@@ -101,7 +101,7 @@
   ];
 
   root.SWMap = {
-    image: '../../Source/images/SW_map_final-50.png',
+    image: 'assets/img/SW_map_final-50.png',
     /* disc: each OpArea's printed disc, [x, y, radius in map px], fitted from
      * the map image (rim matching, 2026-10-30; Yellow Sea, cut by the coast,
      * set by hand). The move ring is drawn on it. x, y above stay as they were. */
