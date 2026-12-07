@@ -1,5 +1,10 @@
 # Silent War — Progress
 
+## 2026-12-06 (late, cont.) — 1.4.2: disclaimer on the start screen
+- Accomplished: small print at the foot of the start screen: unofficial, not affiliated with Compass Games, rights, private study.
+- Verified: start screen at the smallest and largest text size, no overflow, 0 console errors; node suites 0 failed.
+- Next: push 1.4.1 + 1.4.2 (ask first), Wan redeploys.
+
 ## 2026-12-06 (late) — 1.4.1: apps/game deploys on its own (Vercel)
 
 - Accomplished: the game's pictures now live in apps/game/assets/img (copy of Source/images), so a deploy rooted at apps/game

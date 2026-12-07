@@ -186,9 +186,16 @@
         el('button', { class: 'btn big' + (sv ? '' : ' primary'), id: 'btn-new', onclick: showPicker }, ['New command', el('small', { text: 'pick a boat and a captain' })]),
         el('button', { class: 'btn big', id: 'btn-how', onclick: function () { showHow(0); } }, ['How to play', el('small', { text: 'the map, a week, a fight: six short pages' })])
       ]),
-      sizeControl(),
-      el('p', { class: 'credit', text: 'Silent War © Compass Games, designed by Brien J. Miller. A digital translation for private study only. Version ' + (W.SW_VERSION || '') + '.' })
+      sizeControl()
     ]));
+    var foot = el('div', { class: 'credit' }, [
+        el('p', { text: 'Unofficial fan-made digital adaptation. Not affiliated with, endorsed by or sponsored by Compass Games, LLC.' }),
+        el('p', { text: 'Silent War, designed by Brien J. Miller, and its map, counters, charts, rules and box art are © Compass Games, LLC; all rights remain with their owners. ' +
+          'For private study only, not for sale. It does not replace the printed game and may contain rules errors; the rulebook is the authority.' }),
+        el('p', { text: 'Version ' + (W.SW_VERSION || '') + '.' })
+      ]);
+    t.appendChild(foot);
+    show('title', true);
     show('title', true); show('picker', false);
   }
 
