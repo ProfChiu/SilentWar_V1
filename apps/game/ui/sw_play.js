@@ -172,31 +172,47 @@
   function careerDef() { return G.s && G.s.career && G.s.career.def; }
 
   /* ================= SCREENS: title and picker ================= */
+  /* The front page, laid out as AMBUSH! V3's: the Chief over the box cover, then the title, who made the
+   * board game, the terms, how this was made, and the buttons. */
   function showTitle() {
     G.screen = 'title';
     var t = $('title'); clear(t);
     var sv = loadSave();
-    t.appendChild(el('div', { class: 'title-art' }, [el('img', { src: IMG + 'cover.jpg', alt: 'Silent War box cover' })]));
-    t.appendChild(el('div', { class: 'title-copy' }, [
-      el('h1', { text: 'SILENT WAR' }),
-      el('p', { class: 'tag', text: 'You command one US submarine in the Pacific, 1941-1945. Find the convoys, sink the tonnage, bring the boat home.' }),
-      el('div', { class: 'menu' }, [
-        sv ? el('button', { class: 'btn primary big', id: 'btn-continue', onclick: function () { resume(sv); } },
-          ['Continue: ' + sv.state.sub.name.replace(/ \(.*\)/, ''), el('small', { text: dateText(sv.state.career.date) })]) : null,
-        el('button', { class: 'btn big' + (sv ? '' : ' primary'), id: 'btn-new', onclick: showPicker }, ['New command', el('small', { text: 'pick a boat and a captain' })]),
-        el('button', { class: 'btn big', id: 'btn-how', onclick: function () { showHow(0); } }, ['How to play', el('small', { text: 'the map, a week, a fight: six short pages' })])
-      ]),
-      sizeControl()
+    function panel(cls, head, lines) {
+      return el('section', { class: 'tpanel ' + cls }, [el('h3', { text: head })].concat(lines));
+    }
+    function tbtn(id, cls, label, sub, go) {
+      return el('button', { class: 'tmenu ' + cls, id: id, onclick: go }, [el('b', { text: label }), el('small', { text: sub })]);
+    }
+    t.appendChild(el('div', { class: 'title-art' }, [
+      el('img', { class: 'cover', src: IMG + 'cover.jpg', alt: 'Silent War box cover' }),
+      el('img', { class: 'chiefsalute', src: GUIDE_ART + 'ceremony-salute.png', alt: GUIDE_NAME + ' salutes' })
     ]));
-    var foot = el('div', { class: 'credit' }, [
-        el('p', { text: 'Unofficial fan-made digital adaptation. Not affiliated with, endorsed by or sponsored by Compass Games, LLC.' }),
-        el('p', { text: 'Silent War, designed by Brien J. Miller, and its map, counters, charts, rules and box art are © Compass Games, LLC; all rights remain with their owners. ' +
-          'For private study only, not for sale. It does not replace the printed game and may contain rules errors; the rulebook is the authority.' }),
-        el('p', { text: 'Version ' + (W.SW_VERSION || '') + '.' })
-      ]);
-    t.appendChild(foot);
-    show('title', true);
+    t.appendChild(el('div', { class: 'title-copy' }, [
+      el('p', { class: 'kicker', text: 'A digital study edition · Version 1' }),
+      el('h1', { text: 'SILENT WAR' }),
+      el('p', { class: 'tag', text: 'Solitaire submarine warfare · The Pacific, 1941-1945' }),
+      panel('orig', 'The original board game', [
+        el('p', { text: 'Solitaire board wargame. Designed by Brien J. Miller, developed by Stephen Jackson. Published by Compass Games, LLC: first edition 2005, rulebook 1.1 © 2012.' }),
+        el('p', { class: 'fine', text: 'Game design, map, counters, charts, rules text and box art: all Compass Games. Follows their printed rulebook 1.1; results cite the book’s section. The rulebook is the authority.' })
+      ]),
+      panel('private', 'For private use only', [
+        el('p', { text: 'Unofficial, non-commercial translation for study and teaching. Not affiliated with, licensed or endorsed by Compass Games, LLC. Not for sale, publication or distribution.' })
+      ]),
+      panel('vibe', 'Made with vibe coding', [el('p', { text: 'Tools: Photoshop / Visual Studio / Claude AI.' })]),
+      el('div', { class: 'tmenus' }, [
+        sv ? tbtn('btn-continue', 'primary', '▶ Continue', sv.state.sub.name.replace(/ \(.*\)/, '') + ' · ' + dateText(sv.state.career.date), function () { resume(sv); }) : null,
+        tbtn('btn-new', sv ? '' : 'primary', sv ? 'New command' : '▶ Play', 'Pick a boat and a captain', showPicker),
+        tbtn('btn-how', '', 'How to play', 'Six short pages', function () { showHow(0); }),
+        tbtn('btn-settings', '', 'Settings', 'Text size and motion', showSettings)
+      ]),
+      el('p', { class: 'ver', text: 'Version ' + (W.SW_VERSION || '') + (W.SW_DATE ? ' · ' + W.SW_DATE : '') })
+    ]));
     show('title', true); show('picker', false);
+  }
+  function showSettings() {
+    modal([el('h2', { text: 'Settings' }), sizeControl(), motionControl()],
+      [el('button', { class: 'btn primary', onclick: closeModal, text: 'Close' })], 'report');
   }
 
   /* How to play: six pages from the guidebook, tabs across the top. */

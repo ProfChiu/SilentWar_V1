@@ -1,5 +1,11 @@
 # Silent War — Progress
 
+## 2026-12-06 (late, cont.) — 1.5.0: new front page
+- Accomplished: start screen follows AMBUSH! V3: Chief Johanson saluting over the box cover; title; panels for the original
+  game, private use, vibe coding; Play / How to play / Settings (text size, motion); version and date line.
+- Verified: live drive (fresh and saved game, Settings, Continue), 0 console errors; node suites 0 failed; play_verify wahoo PASS.
+- Next: Wan reviews; push 1.5.0 (ask first).
+
 ## 2026-12-06 (late, cont.) — 1.4.2: disclaimer on the start screen
 - Accomplished: small print at the foot of the start screen: unofficial, not affiliated with Compass Games, rights, private study.
 - Verified: start screen at the smallest and largest text size, no overflow, 0 console errors; node suites 0 failed.
